@@ -2,6 +2,8 @@ package tech.iotait.asiacup.activities;
 
 import android.app.AlertDialog;
 import android.content.Context;
+import android.support.v4.app.Fragment;
+import android.support.v4.app.FragmentTransaction;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.support.v7.widget.LinearLayoutManager;
@@ -22,10 +24,11 @@ import tech.iotait.asiacup.R;
 import tech.iotait.asiacup.RetrofitConfig.DataApi;
 import tech.iotait.asiacup.RetrofitConfig.RetrofitClient;
 import tech.iotait.asiacup.adapters.CountryListAdapter;
+import tech.iotait.asiacup.fragments.TeamListFragment;
 import tech.iotait.asiacup.models.countryList.Countries;
 import tech.iotait.asiacup.models.countryList.Country;
 
-public class TeamListActivity extends BaseActivity implements View.OnClickListener {
+public class TeamListActivity extends BaseActivity implements View.OnClickListener, ResponseCallback<Countries> {
 
     private Context context;
     private RecyclerView countryLists;
@@ -41,34 +44,17 @@ public class TeamListActivity extends BaseActivity implements View.OnClickListen
         setContentView(R.layout.activity_team_list);
         this.context = this;
 
-        init();
+        countryLists = findViewById(R.id.countryLists);
 
         countryLists.setHasFixedSize(true);
-        countryLists.setLayoutManager(new LinearLayoutManager(this));
+        countryLists.setLayoutManager(new LinearLayoutManager(context));
 
-        httpsHelper = new HttpsHelper(this);
-        loadingDialog = new SpotsDialog(this, R.style.Custom);
-        httpsHelper = new HttpsHelper(this);
+        httpsHelper = new HttpsHelper(context);
+        loadingDialog = new SpotsDialog(context, R.style.Custom);
+        httpsHelper = new HttpsHelper(context);
 
         loadingDialog.show();
-        httpsHelper.getCountryList(new ResponseCallback<Countries>() {
-            @Override
-            public void onSuccess(Countries data) {
-                Log.d(TAG(), data.getCountries().toString());
-                generateDataList(data);
-                loadingDialog.dismiss();
-            }
-
-            @Override
-            public void onError(Throwable th) {
-                loadingDialog.dismiss();
-                showToast("Something went wrong...");
-            }
-        });
-    }
-
-    private void init() {
-        countryLists = findViewById(R.id.countryLists);
+        httpsHelper.getCountryList(this);
     }
 
     @Override
@@ -79,6 +65,19 @@ public class TeamListActivity extends BaseActivity implements View.OnClickListen
     @Override
     public void onClick(View v) {
         //
+    }
+
+    @Override
+    public void onSuccess(Countries data) {
+        Log.d(TAG(), data.getCountries().toString());
+        generateDataList(data);
+        loadingDialog.dismiss();
+    }
+
+    @Override
+    public void onError(Throwable th) {
+        loadingDialog.dismiss();
+        showToast("Something went wrong...");
     }
 
     private void generateDataList(Countries countries) {

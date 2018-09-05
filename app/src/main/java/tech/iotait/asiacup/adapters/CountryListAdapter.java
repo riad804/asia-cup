@@ -2,6 +2,8 @@ package tech.iotait.asiacup.adapters;
 
 import android.content.Context;
 import android.content.Intent;
+import android.os.Bundle;
+import android.os.Parcelable;
 import android.support.annotation.NonNull;
 import android.support.v7.widget.RecyclerView;
 import android.view.LayoutInflater;
@@ -14,13 +16,18 @@ import com.jakewharton.picasso.OkHttp3Downloader;
 import com.squareup.picasso.OkHttpDownloader;
 import com.squareup.picasso.Picasso;
 
+import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 
 import tech.iotait.asiacup.R;
+import tech.iotait.asiacup.activities.PlayerListActivity;
 import tech.iotait.asiacup.activities.ProfileActivity;
 import tech.iotait.asiacup.activities.TeamListActivity;
+import tech.iotait.asiacup.fragments.PlayerListFragment;
 import tech.iotait.asiacup.models.countryList.Countries;
 import tech.iotait.asiacup.models.countryList.Country;
+import tech.iotait.asiacup.models.countryList.Player;
 
 public class CountryListAdapter extends RecyclerView.Adapter<CountryListAdapter.ViewHolder> {
     private Context context;
@@ -49,6 +56,7 @@ public class CountryListAdapter extends RecyclerView.Adapter<CountryListAdapter.
                 .error(R.drawable.ic_flag)
                 .into(holder.country_photo);
 
+        holder.position = countries.get(i).getId();
     }
 
     @Override
@@ -59,6 +67,7 @@ public class CountryListAdapter extends RecyclerView.Adapter<CountryListAdapter.
     public class ViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
         private ImageView country_photo;
         private TextView country_name;
+        private String position;
 
         public ViewHolder(View itemView) {
             super(itemView);
@@ -70,7 +79,9 @@ public class CountryListAdapter extends RecyclerView.Adapter<CountryListAdapter.
 
         @Override
         public void onClick(View v) {
-            Intent intent = new Intent(context, ProfileActivity.class);
+            Intent intent = new Intent(context, PlayerListActivity.class);
+            intent.putExtra("position", countries.get(getAdapterPosition()).getId());
+//            intent.putExtra("players", (Serializable) countries.get(getAdapterPosition()).getPlayers());
             context.startActivity(intent);
         }
     }

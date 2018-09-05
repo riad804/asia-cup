@@ -1,0 +1,78 @@
+package tech.iotait.asiacup.adapters;
+
+import android.content.Context;
+import android.content.Intent;
+import android.support.v7.widget.RecyclerView;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import com.jakewharton.picasso.OkHttp3Downloader;
+import com.squareup.picasso.Picasso;
+
+import java.util.List;
+
+import tech.iotait.asiacup.R;
+import tech.iotait.asiacup.activities.PlayerListActivity;
+import tech.iotait.asiacup.models.countryList.Country;
+import tech.iotait.asiacup.models.countryList.Player;
+
+public class PlayerListAdapter extends RecyclerView.Adapter<PlayerListAdapter.ViewHolder>{
+    private Context context;
+    private List<Player> players;
+
+    public PlayerListAdapter(Context context, List<Player> players) {
+        this.context = context;
+        this.players = players;
+    }
+
+    @Override
+    public PlayerListAdapter.ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
+        LayoutInflater layoutInflater = LayoutInflater.from(context);
+        View view = layoutInflater.inflate(R.layout.player_list_item, viewGroup, false);
+        return new ViewHolder(view);
+    }
+
+    @Override
+    public void onBindViewHolder(PlayerListAdapter.ViewHolder holder, int i) {
+        holder.player_name.setText(players.get(i).getName());
+
+        if (players.get(i).getUrl().equals("")){
+            holder.player_photo.getResources().getDrawable(R.drawable.ic_account_circle);
+        } else {
+            Picasso.Builder builder = new Picasso.Builder(context);
+            builder.downloader(new OkHttp3Downloader(context));
+            builder.build().load(players.get(i).getUrl())
+                    .placeholder(R.drawable.ic_account_circle)
+                    .error(R.drawable.ic_account_circle)
+                    .into(holder.player_photo);
+        }
+    }
+
+    @Override
+    public int getItemCount() {
+        return players.size();
+    }
+
+    public class ViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
+        private ImageView player_photo;
+        private TextView player_name;
+
+        public ViewHolder(View itemView) {
+            super(itemView);
+            player_photo = itemView.findViewById(R.id.player_photo);
+            player_name = itemView.findViewById(R.id.player_name);
+
+//            itemView.setOnClickListener(this);
+        }
+
+        @Override
+        public void onClick(View v) {
+            Intent intent = new Intent(context, PlayerListActivity.class);
+            intent.putExtra("position", getAdapterPosition());
+            context.startActivity(intent);
+        }
+    }
+}

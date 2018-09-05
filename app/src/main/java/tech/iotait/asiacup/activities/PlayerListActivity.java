@@ -1,0 +1,101 @@
+package tech.iotait.asiacup.activities;
+
+import android.app.AlertDialog;
+import android.content.Context;
+import android.content.Intent;
+import android.support.v4.app.FragmentTransaction;
+import android.support.v7.app.AppCompatActivity;
+import android.os.Bundle;
+import android.support.v7.widget.GridLayoutManager;
+import android.support.v7.widget.LinearLayoutManager;
+import android.support.v7.widget.RecyclerView;
+import android.util.Log;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import dmax.dialog.SpotsDialog;
+import tech.iotait.asiacup.DataRequests.HttpsHelper;
+import tech.iotait.asiacup.DataRequests.ResponseCallback;
+import tech.iotait.asiacup.R;
+import tech.iotait.asiacup.adapters.CountryListAdapter;
+import tech.iotait.asiacup.adapters.PlayerListAdapter;
+import tech.iotait.asiacup.fragments.PlayerListFragment;
+import tech.iotait.asiacup.fragments.TeamListFragment;
+import tech.iotait.asiacup.models.countryList.Countries;
+import tech.iotait.asiacup.models.countryList.Country;
+import tech.iotait.asiacup.models.countryList.Player;
+
+public class PlayerListActivity extends BaseActivity implements ResponseCallback<Countries> {
+
+    private Context context;
+    private RecyclerView playerLists;
+
+    private HttpsHelper httpsHelper;
+    protected AlertDialog loadingDialog;
+
+    private PlayerListAdapter listAdapter;
+
+    private String position;
+    private Countries countries;
+    private List<Player> players;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_player_list);
+        this.context = this;
+
+        playerLists = findViewById(R.id.playerLists);
+
+        playerLists.setHasFixedSize(true);
+        playerLists.setLayoutManager(new GridLayoutManager(context, 2));
+
+        httpsHelper = new HttpsHelper(context);
+        loadingDialog = new SpotsDialog(context, R.style.Custom);
+        httpsHelper = new HttpsHelper(context);
+
+        loadingDialog.show();
+        httpsHelper.getCountryList(this);
+
+        Bundle extras = getIntent().getExtras();
+        if (extras != null){
+            position = extras.getString("position");
+//            players = (List<Player>) extras.getSerializable("players");
+
+//            Log.d(TAG(), players.toString());
+        }
+        showToast(String.valueOf(position));
+
+//        countries = new Countries();
+//
+//        players = countries.getCountries().get(Integer.parseInt(position)).getPlayers();
+
+//        generateDataList(players);
+
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+    }
+
+
+    @Override
+    public void onSuccess(Countries data) {
+        Log.d(TAG(), data.getCountries().get(Integer.parseInt(position) -1).getPlayers().toString());
+        generateDataList(data);
+        loadingDialog.dismiss();
+    }
+
+    @Override
+    public void onError(Throwable th) {
+        loadingDialog.dismiss();
+        showToast("Something went wrong...");
+    }
+
+    private void generateDataList(Countries countries) {
+        listAdapter = new PlayerListAdapter(context, countries.getCountries().get(Integer.parseInt(position)-1).getPlayers());
+        playerLists.setAdapter(listAdapter);
+    }
+}
