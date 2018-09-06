@@ -14,16 +14,18 @@ import tech.iotait.asiacup.fragments.ProfileFragment;
 public class ScreenSlidePagerAdapter extends FragmentStatePagerAdapter {
     private int NUM_PAGES;
     private ArrayList<String> names;
+    private ArrayList<String> urls;
 
-    public ScreenSlidePagerAdapter(FragmentManager fm, int num_pages, ArrayList<String> names) {
+    public ScreenSlidePagerAdapter(FragmentManager fm, int num_pages, ArrayList<String> names, ArrayList<String> urls) {
         super(fm);
         this.NUM_PAGES = num_pages;
         this.names = names;
+        this.urls = urls;
     }
 
     @Override
     public Fragment getItem(int position) {
-        ProfileFragment profileFragment = new ProfileFragment(position);
+        ProfileFragment profileFragment = new ProfileFragment(position, names.get(position), urls.get(position));
         return profileFragment;
     }
 

@@ -10,9 +10,17 @@ import retrofit2.http.Headers;
 import retrofit2.http.Url;
 import tech.iotait.asiacup.models.countryList.Countries;
 import tech.iotait.asiacup.models.countryList.Country;
+import tech.iotait.asiacup.models.player.Players;
+import tech.iotait.asiacup.models.player.info.PlayerInfo;
 
 public interface DataApi {
     @Headers("Content-Type: application/json")
     @GET()
     Call<Countries> getCountryList(@Url String s);
+
+    @GET()
+    Call<Players> findPlayer(@Url String s);
+
+    @GET()
+    Call<PlayerInfo> getPlayerInfo(@Url String s);
 }

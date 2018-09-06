@@ -27,6 +27,7 @@ public class PlayerListAdapter extends RecyclerView.Adapter<PlayerListAdapter.Vi
     private List<Player> players;
 
     ArrayList<String> names = new ArrayList<String>();
+    ArrayList<String> player_pic = new ArrayList<String>();
 
     public PlayerListAdapter(Context context, List<Player> players) {
         this.context = context;
@@ -59,6 +60,7 @@ public class PlayerListAdapter extends RecyclerView.Adapter<PlayerListAdapter.Vi
 
 
         names.add(players.get(i).getName());
+        player_pic.add(players.get(i).getUrl());
     }
 
     @Override
@@ -85,11 +87,13 @@ public class PlayerListAdapter extends RecyclerView.Adapter<PlayerListAdapter.Vi
             intent.putExtra("position", getAdapterPosition());
             intent.putExtra("pages", players.size());
             intent.putStringArrayListExtra("names", names);
+            intent.putStringArrayListExtra("urls", player_pic);
             context.startActivity(intent);
 
             Log.d("position", String.valueOf(getAdapterPosition() + 1));
             Log.d("pages", String.valueOf(players.size()));
-            Log.d("Adapter", names.toString());
+            Log.d("names", names.toString());
+            Log.d("urls", player_pic.toString());
         }
     }
 }

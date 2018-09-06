@@ -22,7 +22,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".activities.ProfileActivity" />
         <activity android:name=".activities.TeamListActivity" />
         <activity android:name=".activities.ScreenSlidePagerActivity" />
         <activity android:name=".activities.PlayerListActivity" />

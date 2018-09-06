@@ -19,6 +19,7 @@ public class ScreenSlidePagerActivity extends FragmentActivity implements ViewPa
     private PagerAdapter mPagerAdapter;
 
     private ArrayList<String> names;
+    private ArrayList<String> urls;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,10 +29,11 @@ public class ScreenSlidePagerActivity extends FragmentActivity implements ViewPa
         position = getIntent().getExtras().getInt("position", 0);
         num_pages = getIntent().getExtras().getInt("pages", 0);
         names = getIntent().getExtras().getStringArrayList("names");
+        urls = getIntent().getExtras().getStringArrayList("urls");
 
         // Instantiate a ViewPager and a PagerAdapter.
         mPager = (ViewPager) findViewById(R.id.pager);
-        mPagerAdapter = new ScreenSlidePagerAdapter(getSupportFragmentManager(), num_pages, names);
+        mPagerAdapter = new ScreenSlidePagerAdapter(getSupportFragmentManager(), num_pages, names, urls);
         mPager.setAdapter(mPagerAdapter);
         mPager.setCurrentItem(position);
 
@@ -53,7 +55,7 @@ public class ScreenSlidePagerActivity extends FragmentActivity implements ViewPa
 
     @Override
     public void onPageScrolled(int i, float v, int i1) {
-        Toast.makeText(this, "Selected page position: " + position, Toast.LENGTH_SHORT).show();
+//        Toast.makeText(this, "Selected page position: " + position, Toast.LENGTH_SHORT).show();
     }
 
     @Override

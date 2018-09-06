@@ -22,7 +22,6 @@ import java.util.List;
 
 import tech.iotait.asiacup.R;
 import tech.iotait.asiacup.activities.PlayerListActivity;
-import tech.iotait.asiacup.activities.ProfileActivity;
 import tech.iotait.asiacup.activities.TeamListActivity;
 import tech.iotait.asiacup.fragments.PlayerListFragment;
 import tech.iotait.asiacup.models.countryList.Countries;

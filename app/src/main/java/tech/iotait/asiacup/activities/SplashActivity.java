@@ -1,12 +1,17 @@
 package tech.iotait.asiacup.activities;
 
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Handler;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.util.Log;
 
+import dmax.dialog.SpotsDialog;
+import tech.iotait.asiacup.DataRequests.HttpsHelper;
+import tech.iotait.asiacup.DataRequests.ResponseCallback;
 import tech.iotait.asiacup.R;
+import tech.iotait.asiacup.models.player.Players;
 
 public class SplashActivity extends BaseActivity {
 
