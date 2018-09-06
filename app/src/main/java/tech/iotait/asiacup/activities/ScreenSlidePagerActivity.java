@@ -5,36 +5,37 @@ import android.support.v4.view.PagerAdapter;
 import android.support.v4.view.ViewPager;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
+import android.widget.Toast;
+
+import java.util.ArrayList;
 
 import tech.iotait.asiacup.R;
 import tech.iotait.asiacup.adapters.ScreenSlidePagerAdapter;
 
-public class ScreenSlidePagerActivity extends FragmentActivity {
-    /**
-     * The number of pages (wizard steps) to show in this demo.
-     */
-    private static final int NUM_PAGES = 5;
-
-    /**
-     * The pager widget, which handles animation and allows swiping horizontally to access previous
-     * and next wizard steps.
-     */
+public class ScreenSlidePagerActivity extends FragmentActivity implements ViewPager.OnPageChangeListener {
+    private int position;
+    private int num_pages;
     private ViewPager mPager;
-
-    /**
-     * The pager adapter, which provides the pages to the view pager widget.
-     */
     private PagerAdapter mPagerAdapter;
+
+    private ArrayList<String> names;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_screen_slide_pager);
 
+        position = getIntent().getExtras().getInt("position", 0);
+        num_pages = getIntent().getExtras().getInt("pages", 0);
+        names = getIntent().getExtras().getStringArrayList("names");
+
         // Instantiate a ViewPager and a PagerAdapter.
         mPager = (ViewPager) findViewById(R.id.pager);
-        mPagerAdapter = new ScreenSlidePagerAdapter(getSupportFragmentManager(), NUM_PAGES);
+        mPagerAdapter = new ScreenSlidePagerAdapter(getSupportFragmentManager(), num_pages, names);
         mPager.setAdapter(mPagerAdapter);
+        mPager.setCurrentItem(position);
+
+        mPager.addOnPageChangeListener(this);
     }
 
 
@@ -48,5 +49,20 @@ public class ScreenSlidePagerActivity extends FragmentActivity {
             // Otherwise, select the previous step.
             mPager.setCurrentItem(mPager.getCurrentItem() - 1);
         }
+    }
+
+    @Override
+    public void onPageScrolled(int i, float v, int i1) {
+        Toast.makeText(this, "Selected page position: " + position, Toast.LENGTH_SHORT).show();
+    }
+
+    @Override
+    public void onPageSelected(int i) {
+
+    }
+
+    @Override
+    public void onPageScrollStateChanged(int i) {
+
     }
 }
