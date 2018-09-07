@@ -5,10 +5,99 @@
     android:layout_height="match_parent"
     tools:context=".fragments.player_details.InfoFragment">
 
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="@string/hello_blank_fragment" />
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Personal Information"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:textColor="@color/colorWhite"/>
+
+        <include layout="@layout/bottom_border"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="8dp"
+            android:padding="16dp">
+
+            <TableLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:stretchColumns="1">
+                <TableRow style="@style/TableRow">
+                    <TextView style="@style/TextViewLeft" android:text="Born"/>
+                    <TextView android:id="@+id/player_born" style="@style/TextViewRight" />
+                </TableRow>
+
+                <TableRow style="@style/TableRow">
+                    <TextView style="@style/TextViewLeft" android:text="Birth Place"/>
+                    <TextView android:id="@+id/birth_place" style="@style/TextViewRight" />
+                </TableRow>
+
+                <TableRow style="@style/TableRow">
+                    <TextView style="@style/TextViewLeft" android:text="Role"/>
+                    <TextView android:id="@+id/player_role" style="@style/TextViewRight" />
+                </TableRow>
+
+                <TableRow style="@style/TableRow">
+                    <TextView style="@style/TextViewLeft" android:text="Batting Style" />
+                    <TextView android:id="@+id/bat_style" style="@style/TextViewRight" />
+                </TableRow>
+
+                <TableLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="2dp">
+                    <TextView
+                        android:background="#232421"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="ICC Ranking"
+                        android:textColor="@color/colorWhite"
+                        android:textSize="18dp"
+                        android:textStyle="bold"
+                        android:padding="3dp"
+                        android:gravity="center"/>
+                    <TableRow style="@style/RankingTableRow">
+                        <TextView style="@style/RankingTextView"/>
+                        <TextView style="@style/RankingTextView1" android:text="Test"/>
+                        <TextView style="@style/RankingTextView1" android:text="Odi"/>
+                        <TextView style="@style/RankingTextView1" android:text="T20"/>
+                    </TableRow>
+
+                    <TableRow style="@style/RankingTableRow1">
+                        <TextView style="@style/RankingTextView" android:text="BAT"/>
+                        <TextView android:id="@+id/batTest" style="@style/RankingTextView1" />
+                        <TextView android:id="@+id/batOdi" style="@style/RankingTextView1" />
+                        <TextView android:id="@+id/batTt" style="@style/RankingTextView1" />
+                    </TableRow>
+
+                    <TableRow style="@style/RankingTableRow1">
+                        <TextView style="@style/RankingTextView" android:text="Ball"/>
+                        <TextView android:id="@+id/ballTest" style="@style/RankingTextView1" />
+                        <TextView android:id="@+id/ballOdi" style="@style/RankingTextView1" />
+                        <TextView android:id="@+id/ballTt" style="@style/RankingTextView1" />
+                    </TableRow>
+
+                    <TableRow style="@style/RankingTableRow1">
+                        <TextView style="@style/RankingTextView" android:text="All Rounder"/>
+                        <TextView android:id="@+id/allTest" style="@style/RankingTextView1"/>
+                        <TextView android:id="@+id/allOdi" style="@style/RankingTextView1"/>
+                        <TextView android:id="@+id/allTt" style="@style/RankingTextView1"/>
+                    </TableRow>
+
+                </TableLayout>
+
+            </TableLayout>
+
+        </LinearLayout>
+    </LinearLayout>
 
 </FrameLayout>

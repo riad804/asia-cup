@@ -25,6 +25,7 @@
         <activity android:name=".activities.TeamListActivity" />
         <activity android:name=".activities.ScreenSlidePagerActivity" />
         <activity android:name=".activities.PlayerListActivity" />
+        <activity android:name=".activities.HomeActivity"></activity>
     </application>
 
 </manifest>

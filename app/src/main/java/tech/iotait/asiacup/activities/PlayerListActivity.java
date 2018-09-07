@@ -3,13 +3,18 @@ package tech.iotait.asiacup.activities;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
+import android.support.design.widget.CollapsingToolbarLayout;
 import android.support.v4.app.FragmentTransaction;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.support.v7.widget.GridLayoutManager;
 import android.support.v7.widget.LinearLayoutManager;
 import android.support.v7.widget.RecyclerView;
+import android.support.v7.widget.Toolbar;
 import android.util.Log;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.widget.TextView;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,8 +42,11 @@ public class PlayerListActivity extends BaseActivity implements ResponseCallback
     private PlayerListAdapter listAdapter;
 
     private String position;
+    private String country;
     private Countries countries;
     private List<Player> players;
+
+    private TextView country_name;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -61,17 +69,27 @@ public class PlayerListActivity extends BaseActivity implements ResponseCallback
         Bundle extras = getIntent().getExtras();
         if (extras != null){
             position = extras.getString("position");
+            country = extras.getString("country");
 //            players = (List<Player>) extras.getSerializable("players");
 
 //            Log.d(TAG(), players.toString());
         }
-        showToast(String.valueOf(position));
+        showLog(String.valueOf(position));
+
+        country_name = findViewById(R.id.country_name);
+        country_name.setText(country);
 
 //        countries = new Countries();
 //
 //        players = countries.getCountries().get(Integer.parseInt(position)).getPlayers();
 
 //        generateDataList(players);
+
+
+        CollapsingToolbarLayout collapsingToolbar = findViewById(R.id.toolbar_layout);
+        Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
+        setToolBar(toolbar);
+        collapsingToolbar.setExpandedTitleColor(getResources().getColor(android.R.color.transparent));
 
     }
 
@@ -97,5 +115,24 @@ public class PlayerListActivity extends BaseActivity implements ResponseCallback
     private void generateDataList(Countries countries) {
         listAdapter = new PlayerListAdapter(context, countries.getCountries().get(Integer.parseInt(position)-1).getPlayers());
         playerLists.setAdapter(listAdapter);
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        // Inflate the menu; this adds items to the action bar if it is present.
+//        getMenuInflater().inflate(R.menu.menu_add_transaction, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
+
+        switch (id){
+            case android.R.id.home :
+                finish();
+                break;
+        }
+        return super.onOptionsItemSelected(item);
     }
 }

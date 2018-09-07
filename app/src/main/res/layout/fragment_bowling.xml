@@ -5,10 +5,99 @@
     android:layout_height="match_parent"
     tools:context=".fragments.player_details.BowlingFragment">
 
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="@string/hello_blank_fragment" />
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ODI"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:textColor="@color/colorWhite"/>
+
+        <include layout="@layout/bottom_border"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="8dp"
+            android:padding="16dp">
+
+            <TableLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:stretchColumns="1">
+                <TableRow style="@style/TableRow">
+                    <TextView style="@style/TextViewLeft" android:text="Match"/>
+                    <TextView android:id="@+id/matches" style="@style/TextViewRight" android:text="100"/>
+                </TableRow>
+
+                <TableRow style="@style/TableRow">
+                    <TextView style="@style/TextViewLeft" android:text="Innings"/>
+                    <TextView android:id="@+id/innings" style="@style/TextViewRight" android:text="100"/>
+                </TableRow>
+
+                <TableRow style="@style/TableRow">
+                    <TextView style="@style/TextViewLeft" android:text="Runs"/>
+                    <TextView android:id="@+id/runs" style="@style/TextViewRight" android:text="100"/>
+                </TableRow>
+
+                <TableRow style="@style/TableRow">
+                    <TextView style="@style/TextViewLeft" android:text="Balls" />
+                    <TextView android:id="@+id/balls" style="@style/TextViewRight" android:text="100"/>
+                </TableRow>
+
+                <TableRow style="@style/TableRow">
+                    <TextView style="@style/TextViewLeft" android:text="Maidens" />
+                    <TextView android:id="@+id/maidens" style="@style/TextViewRight" android:text="100"/>
+                </TableRow>
+
+                <TableRow style="@style/TableRow">
+                    <TextView style="@style/TextViewLeft" android:text="Wickets" />
+                    <TextView android:id="@+id/wickets" style="@style/TextViewRight" android:text="100"/>
+                </TableRow>
+
+                <TableRow style="@style/TableRow">
+                    <TextView style="@style/TextViewLeft" android:text="Avg" />
+                    <TextView android:id="@+id/average" style="@style/TextViewRight" android:text="100"/>
+                </TableRow>
+
+                <TableRow style="@style/TableRow">
+                    <TextView style="@style/TextViewLeft" android:text="ECO" />
+                    <TextView android:id="@+id/ecos" style="@style/TextViewRight" android:text="100"/>
+                </TableRow>
+
+                <TableRow style="@style/TableRow">
+                    <TextView style="@style/TextViewLeft" android:text="BBI" />
+                    <TextView android:id="@+id/bbis" style="@style/TextViewRight" android:text="100"/>
+                </TableRow>
+
+                <TableRow style="@style/TableRow">
+                    <TextView style="@style/TextViewLeft" android:text="Strike Rate" />
+                    <TextView android:id="@+id/strikes" style="@style/TextViewRight" android:text="100"/>
+                </TableRow>
+
+                <TableRow style="@style/TableRow">
+                    <TextView style="@style/TextViewLeft" android:text="Hattrick" />
+                    <TextView android:id="@+id/hattricks" style="@style/TextViewRight" android:text="100"/>
+                </TableRow>
+
+                <TableRow style="@style/TableRow">
+                    <TextView style="@style/TextViewLeft" android:text="4w" />
+                    <TextView android:id="@+id/fourW" style="@style/TextViewRight" android:text=""/>
+                </TableRow>
+
+                <TableRow style="@style/TableRow">
+                    <TextView style="@style/TextViewLeft" android:text="5w" />
+                    <TextView android:id="@+id/fiveW" style="@style/TextViewRight" android:text=""/>
+                </TableRow>
+
+            </TableLayout>
+
+        </LinearLayout>
+    </LinearLayout>
 </FrameLayout>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="MyCustomTabLayout" parent="Widget.Design.TabLayout">
+        <item name="android:state_selected">true</item>
+        <item name="android:selectableItemBackground">@color/colorWhite</item>
+        <item name="android:selectable">true</item>
+        <item name="android:background">@drawable/tab_layout_bg</item>
+        <item name="android:textSize">8sp</item>
+        <item name="tabIndicatorColor">@android:color/transparent</item>
+        <item name="android:elevation">2dp</item>
+    </style>
+</resources>

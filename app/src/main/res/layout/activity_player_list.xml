@@ -13,7 +13,8 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/app_bar_height"
         android:fitsSystemWindows="true"
-        android:theme="@style/AppTheme.AppBarOverlay">
+        android:theme="@style/AppTheme.AppBarOverlay"
+        android:background="@android:color/transparent">
 
         <android.support.design.widget.CollapsingToolbarLayout
             android:id="@+id/toolbar_layout"
@@ -21,9 +22,9 @@
             android:layout_height="match_parent"
             android:fitsSystemWindows="true"
             app:contentScrim="?attr/colorPrimary"
-            app:layout_scrollFlags="scroll|exitUntilCollapsed"
+            app:layout_scrollFlags="scroll|exitUntilCollapsed|snap"
             app:toolbarId="@+id/toolbar"
-            android:background="@drawable/bg_top">
+            android:background="@android:color/transparent">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -34,7 +35,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
-                    android:text="BANGLADESH"
+                    android:id="@+id/country_name"
                     android:textSize="35dp"
                     android:textColor="@color/colorWhite"
                     android:textStyle="bold" />
@@ -43,19 +44,9 @@
                     android:layout_marginTop="5dp"
                     android:layout_width="60dp"
                     android:layout_height="60dp"
-                    android:src="@drawable/ic_flag" />
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:weightSum="12"
-                    android:gravity="center"
-                    android:layout_marginTop="25dp">
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_weight="10"
-                        android:layout_height="2dp"
-                        android:background="@color/colorRed"/>
-                </LinearLayout>
+                    app:srcCompat="@drawable/ic_flag" />
+
+                <include layout="@layout/bottom_border"/>
             </LinearLayout>
 
             <android.support.v7.widget.Toolbar
@@ -63,7 +54,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="?attr/actionBarSize"
                 app:layout_collapseMode="pin"
-                app:popupTheme="@style/AppTheme.PopupOverlay" />
+                app:popupTheme="@style/AppTheme.PopupOverlay"
+                app:theme="@style/TransparentToolbar"/>
 
         </android.support.design.widget.CollapsingToolbarLayout>
     </android.support.design.widget.AppBarLayout>
