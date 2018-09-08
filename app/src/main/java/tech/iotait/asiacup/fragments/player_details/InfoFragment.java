@@ -17,10 +17,12 @@ import tech.iotait.asiacup.DataRequests.HttpsHelper;
 import tech.iotait.asiacup.DataRequests.ResponseCallback;
 import tech.iotait.asiacup.R;
 import tech.iotait.asiacup.fragments.BaseFragment;
+import tech.iotait.asiacup.fragments.ProfileFragment;
+import tech.iotait.asiacup.interfaces.FragmentDataPassing;
 import tech.iotait.asiacup.models.player.info.PlayerInfo;
 import tech.iotait.asiacup.preferences.AppPreferences;
 
-public class InfoFragment extends BaseFragment implements ResponseCallback<PlayerInfo> {
+public class InfoFragment extends BaseFragment implements FragmentDataPassing {
 
     private Context context;
     private HttpsHelper httpsHelper;
@@ -64,7 +66,7 @@ public class InfoFragment extends BaseFragment implements ResponseCallback<Playe
         this.context = getActivity();
 
         httpsHelper = new HttpsHelper(context);
-        loadingDialog = new SpotsDialog(context, R.style.Custom);
+        loadingDialog = new SpotsDialog.Builder().setContext(context).setTheme(R.style.Custom).build();
 
         //------------
         player_born = view.findViewById(R.id.player_born);
@@ -84,49 +86,59 @@ public class InfoFragment extends BaseFragment implements ResponseCallback<Playe
         ballTt = view.findViewById(R.id.ballTt);
         allTt = view.findViewById(R.id.allTt);
 
-
-        int pidId = new AppPreferences(context).getPidId();
-        Log.d(TAG(), String.valueOf(pidId));
-        if (!(pidId == 0)){
-            loadingDialog.show();
-            httpsHelper.getPlayerInfo(pidId, this);
-        }
+//        int pidId = new AppPreferences(context).getPidId();
+//        Log.d(TAG(), String.valueOf(pidId));
+//        if (!(pidId == 0)){
+//            loadingDialog.show();
+//            httpsHelper.getPlayerInfo(pidId, this);
+//        }
 
         return view;
     }
 
     @Override
-    public void onSuccess(PlayerInfo data) {
-        String[] strings = data.getBorn().split(",");
-        Log.d(TAG(), data.getBorn());
-        Log.d(TAG(), String.valueOf(strings.length));
-        if (strings.length >= 3){
-            String born = strings[0] + ", " + strings[1];
-            String place = strings[2];
-
-            if (!strings[0].isEmpty() || !strings[1].isEmpty()){ player_born.setText(born);
-            }
-            if (!strings[2].isEmpty()){
-                birth_place.setText(place);
-            }
-        } else {
-            String born = strings[0] + ", " + strings[1];
-            if (!strings[0].isEmpty() || !strings[1].isEmpty()){
-                player_born.setText(born);
-            }
-        }
-
-        player_role.setText(data.getPlayingRole());
-        bat_style.setText(data.getPlayingRole());
-
-        new AppPreferences(context).setCountry(data.getCountry());
-        //-----
-//        batTest.setText(data.getData().getBatting().getFirstClass());
-        loadingDialog.dismiss();
+    public void onSuccess(String data) {
+        showToast(data);
     }
 
     @Override
     public void onError(Throwable th) {
-        loadingDialog.dismiss();
+
     }
+
+//    @Override
+//    public void onSuccess(PlayerInfo data) {
+//        String[] strings = data.getBorn().split(",");
+//        Log.d(TAG(), data.getBorn());
+//        Log.d(TAG(), String.valueOf(strings.length));
+//        if (strings.length >= 3){
+//            String born = strings[0] + ", " + strings[1];
+//            String place = strings[2];
+//
+//            if (!strings[0].isEmpty() || !strings[1].isEmpty()){ player_born.setText(born);
+//            }
+//            if (!strings[2].isEmpty()){
+//                birth_place.setText(place);
+//            }
+//        } else {
+//            String born = strings[0] + ", " + strings[1];
+//            if (!strings[0].isEmpty() || !strings[1].isEmpty()){
+//                player_born.setText(born);
+//            }
+//        }
+//
+//        player_role.setText(data.getPlayingRole());
+//        bat_style.setText(data.getPlayingRole());
+//
+//        new AppPreferences(context).setCountry(data.getCountry());
+//        //-----
+////        batTest.setText(data.getData().getBatting().getFirstClass());
+//        loadingDialog.dismiss();
+//    }
+//
+//    @Override
+//    public void onError(Throwable th) {
+//        loadingDialog.dismiss();
+//    }
+
 }

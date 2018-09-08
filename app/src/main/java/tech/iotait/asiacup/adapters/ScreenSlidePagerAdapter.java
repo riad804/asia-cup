@@ -3,6 +3,7 @@ package tech.iotait.asiacup.adapters;
 import android.support.annotation.NonNull;
 import android.support.v4.app.Fragment;
 import android.support.v4.app.FragmentManager;
+import android.support.v4.app.FragmentPagerAdapter;
 import android.support.v4.app.FragmentStatePagerAdapter;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,10 +12,11 @@ import java.util.ArrayList;
 
 import tech.iotait.asiacup.fragments.ProfileFragment;
 
-public class ScreenSlidePagerAdapter extends FragmentStatePagerAdapter {
+public class ScreenSlidePagerAdapter extends FragmentPagerAdapter {
     private int NUM_PAGES;
     private ArrayList<String> names;
     private ArrayList<String> urls;
+    private ArrayList<Integer> pidId;
 
     public ScreenSlidePagerAdapter(FragmentManager fm, int num_pages, ArrayList<String> names, ArrayList<String> urls) {
         super(fm);
@@ -25,7 +27,7 @@ public class ScreenSlidePagerAdapter extends FragmentStatePagerAdapter {
 
     @Override
     public Fragment getItem(int position) {
-        ProfileFragment profileFragment = new ProfileFragment(position, names.get(position), urls.get(position));
+        ProfileFragment profileFragment = new ProfileFragment(position, names.get(position), urls.get(position), pidId.get(position));
         return profileFragment;
     }
 

@@ -5,5 +5,16 @@
     <color name="colorAccent">#FF4081</color>
     <color name="colorWhite">#ffffff</color>
     <color name="colorRed">#ff0000</color>
-    <color name="actionbar">#7e15151e</color>
+    <color name="actionbar_transparent">#7f15151e</color>
+
+    <color name="match_title_color">#ffffff</color>
+    <color name="vs_come_text_view_color">#f77f00</color>
+    <color name="text_color">#FFFFFF</color>
+    <color name="Home_button_color">#DBA84A</color>
+
+    <color name="colorTableText">#FF4081</color>
+    <color name="colorTableTextHeader">#f9c339</color>
+    <color name="background_color">#67071421</color>
+    <color name="text_color_white">#ffffff</color>
+    <color name="text_color_others">#d7a547</color>
 </resources>

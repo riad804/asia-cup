@@ -94,4 +94,36 @@
         "when a user tries to pick up one of cards.\n\n"
     </string>
     <string name="action_settings">Settings</string>
+
+    <string name="team">Team</string>
+    <string name="match_fixture"> Upcoming Match</string>
+    <string name="point_table"> Point Table</string>
+    <string name="live_tv">Live TV</string>
+    <string name="live_score">Live Score</string>
+    <string name="highlight">Highlight</string>
+
+    <!--
+    siam string
+    -->
+
+    <string name="batsman_r">R</string>
+    <string name="batsman_b">B</string>
+    <string name="batsman_4">4s</string>
+    <string name="batsman_6">6s</string>
+    <string name="batsman_sr">SR</string>
+    <string name="match_type">-</string>
+    <string name="match_date">---</string>
+    <string name="cr">N/A\nCR</string>
+    <string name="rr">15.99\nRR</string>
+    <string name="na">N/A</string>
+    <string name="run_by_ball">X</string>
+    <string name="batting_team">---</string>
+    <string name="batting_team_score">---/-</string>
+    <string name="batting_team_over_player">--</string>
+    <string name="game_summery">N/A</string>
+    <string name="empty">-</string>
+    <string name="empty_2">--</string>
+    <string name="empty_3">---</string>
+    <string name="empty_player">---</string>
+    <string name="empty_stat">---</string>
 </resources>

@@ -5,6 +5,8 @@ import android.support.v4.app.Fragment;
 import android.support.v4.app.FragmentManager;
 import android.support.v4.app.FragmentStatePagerAdapter;
 
+import java.util.ArrayList;
+
 import tech.iotait.asiacup.fragments.player_details.BattingFragment;
 import tech.iotait.asiacup.fragments.player_details.BowlingFragment;
 import tech.iotait.asiacup.fragments.player_details.CarrierFragment;
@@ -12,10 +14,12 @@ import tech.iotait.asiacup.fragments.player_details.InfoFragment;
 
 public class PlayerInfoAdapter extends FragmentStatePagerAdapter {
     int mNumOfTabs;
+    ArrayList<Integer> pidIds;
 
-    public PlayerInfoAdapter(FragmentManager fm, int NumOfTabs) {
+    public PlayerInfoAdapter(FragmentManager fm, int NumOfTabs, ArrayList<Integer> pidIds) {
         super(fm);
         this.mNumOfTabs = NumOfTabs;
+        this.pidIds = pidIds;
     }
 
     @Override

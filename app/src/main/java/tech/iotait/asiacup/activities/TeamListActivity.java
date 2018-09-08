@@ -50,7 +50,7 @@ public class TeamListActivity extends BaseActivity implements View.OnClickListen
         countryLists.setLayoutManager(new LinearLayoutManager(context));
 
         httpsHelper = new HttpsHelper(context);
-        loadingDialog = new SpotsDialog(context, R.style.Custom);
+        loadingDialog = new SpotsDialog.Builder().setContext(this).setTheme(R.style.Custom).build();
 
         loadingDialog.show();
         httpsHelper.getCountryList(this);

@@ -60,7 +60,7 @@ public class PlayerListActivity extends BaseActivity implements ResponseCallback
         playerLists.setLayoutManager(new GridLayoutManager(context, 2));
 
         httpsHelper = new HttpsHelper(context);
-        loadingDialog = new SpotsDialog(context, R.style.Custom);
+        loadingDialog = new SpotsDialog.Builder().setContext(this).setTheme(R.style.Custom).build();
         httpsHelper = new HttpsHelper(context);
 
         loadingDialog.show();

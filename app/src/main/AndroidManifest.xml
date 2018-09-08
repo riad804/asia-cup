@@ -22,10 +22,20 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".activities.HomeActivity"/>
         <activity android:name=".activities.TeamListActivity" />
         <activity android:name=".activities.ScreenSlidePagerActivity" />
         <activity android:name=".activities.PlayerListActivity" />
-        <activity android:name=".activities.HomeActivity"></activity>
+
+        <activity android:name=".activities.Schedule" />
+        <activity android:name=".activities.LiveScore" />
+        <activity android:name=".activities.LiveMatchActivity"/>
+
+        <activity android:name=".activities.PointTableGroupActivity" >
+        </activity>
+        <activity android:name=".activities.PointTableFinalActivity">
+
+        </activity>
     </application>
 
 </manifest>

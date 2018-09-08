@@ -20,7 +20,7 @@
                 android:layout_width="150dp"
                 android:layout_height="150dp"
                 android:id="@+id/player_img"
-                app:srcCompat="@drawable/ic_account_circle"
+                android:src="@drawable/ic_account_circle"
                 android:layout_gravity="center"
                 android:layout_marginBottom="10dp"/>
 

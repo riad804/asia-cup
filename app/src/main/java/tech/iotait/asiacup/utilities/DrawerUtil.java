@@ -87,24 +87,25 @@ public class DrawerUtil {
                 .withSelectedItem(-1)
                 .addDrawerItems(
 //                        new PrimaryDrawerItem().withName("Scan").withIcon(R.drawable.ic_menu_camera).withIdentifier(1).withSelectable(false),
-//                        new PrimaryDrawerItem().withName("History").withIcon(R.drawable.ic_menu_history).withIdentifier(2).withSelectable(false),
-//                        new PrimaryDrawerItem().withName("Settings").withIcon(R.drawable.ic_menu_settings).withIdentifier(3).withSelectable(false),
-//                        new PrimaryDrawerItem().withName("Share").withIcon(R.drawable.ic_menu_share).withIdentifier(4).withSelectable(false),
-//                        new PrimaryDrawerItem().withName("Our Apps").withIcon(R.drawable.ic_menu_apps).withIdentifier(5).withSelectable(false)
+                        new PrimaryDrawerItem().withName("Team").withIdentifier(1).withSelectable(false),
+                        new PrimaryDrawerItem().withName("Upcoming Match").withIdentifier(2).withSelectable(false),
+                        new PrimaryDrawerItem().withName("Point Table").withIdentifier(3).withSelectable(false),
+                        new PrimaryDrawerItem().withName("Live Score").withIdentifier(4).withSelectable(false),
+                        new PrimaryDrawerItem().withName("Highlights").withIdentifier(5).withSelectable(false),
+                        new PrimaryDrawerItem().withName("Live TV").withIdentifier(6).withSelectable(false)
                 )
                 .withOnDrawerItemClickListener(new Drawer.OnDrawerItemClickListener() {
                     @Override
                     public boolean onItemClick(View view, int position, IDrawerItem drawerItem) {
                         if (drawerItem != null) {
                             Intent intent = null;
-//                            if (drawerItem.getIdentifier() == 1) {
+                            if (drawerItem.getIdentifier() == 1) {
 //                                intent = new Intent(view.getContext(), ScanActivity.class);
-//                            } else if (drawerItem.getIdentifier() == 2) {
+                            } else if (drawerItem.getIdentifier() == 2) {
 //                                intent = new Intent(view.getContext(), HistoryActivity.class);
-//                            } else if (drawerItem.getIdentifier() == 3) {
+                            } else if (drawerItem.getIdentifier() == 3) {
 //                                intent = new Intent(view.getContext(), SettingActivity.class);
-//                            } else
-                              if (drawerItem.getIdentifier() == 4) {
+                            } else if (drawerItem.getIdentifier() == 4) {
 
                                 Intent shareIntent = new Intent();
                                 shareIntent.setAction(Intent.ACTION_SEND);

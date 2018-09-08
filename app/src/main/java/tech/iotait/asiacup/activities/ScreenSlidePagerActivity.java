@@ -11,6 +11,8 @@ import java.util.ArrayList;
 
 import tech.iotait.asiacup.R;
 import tech.iotait.asiacup.adapters.ScreenSlidePagerAdapter;
+import tech.iotait.asiacup.fragments.ProfileFragment;
+import tech.iotait.asiacup.interfaces.FragmentDataPassing;
 
 public class ScreenSlidePagerActivity extends FragmentActivity implements ViewPager.OnPageChangeListener {
     private int position;
@@ -34,6 +36,7 @@ public class ScreenSlidePagerActivity extends FragmentActivity implements ViewPa
         // Instantiate a ViewPager and a PagerAdapter.
         mPager = (ViewPager) findViewById(R.id.pager);
         mPagerAdapter = new ScreenSlidePagerAdapter(getSupportFragmentManager(), num_pages, names, urls);
+        mPager.setOffscreenPageLimit(1);
         mPager.setAdapter(mPagerAdapter);
         mPager.setCurrentItem(position);
 

@@ -29,16 +29,19 @@ import tech.iotait.asiacup.R;
 import tech.iotait.asiacup.adapters.PlayerInfoAdapter;
 import tech.iotait.asiacup.adapters.ScreenSlidePagerAdapter;
 import tech.iotait.asiacup.customs.WrapContentViewPager;
+import tech.iotait.asiacup.interfaces.FragmentDataPassing;
 import tech.iotait.asiacup.models.player.Players;
+import tech.iotait.asiacup.models.player.info.PlayerInfo;
 import tech.iotait.asiacup.preferences.AppPreferences;
 
 @SuppressLint("ValidFragment")
-public class ProfileFragment extends BaseFragment implements ResponseCallback<Players>, TabLayout.OnTabSelectedListener {
+public class ProfileFragment extends BaseFragment implements ResponseCallback<PlayerInfo>, TabLayout.OnTabSelectedListener {
     private Context context;
 
     private int position;
     private String name;
     private String url;
+    private int pidId;
 
     private HttpsHelper httpsHelper;
     protected AlertDialog loadingDialog;
@@ -52,12 +55,22 @@ public class ProfileFragment extends BaseFragment implements ResponseCallback<Pl
 
     ArrayList<Integer> pidIds = new ArrayList<Integer>();
 
-    private boolean isFragmentLoaded = false;
+    FragmentDataPassing dataPassing;
 
-    public ProfileFragment(int position, String name, String url) {
+    public ProfileFragment(int position, String name, String url, int pidId) {
         this.position = position;
         this.name = name;
         this.url = url;
+        this.pidId = pidId;
+    }
+
+    @Override
+    public void onAttach(Context context) {
+        super.onAttach(context);
+        try {
+            dataPassing = (FragmentDataPassing) getActivity();
+        } catch (Exception e){
+        }
     }
 
     @Override
@@ -73,10 +86,10 @@ public class ProfileFragment extends BaseFragment implements ResponseCallback<Pl
         this.context = getActivity();
 
         httpsHelper = new HttpsHelper(context);
-        loadingDialog = new SpotsDialog(context, R.style.Custom);
+        loadingDialog = new SpotsDialog.Builder().setContext(context).setTheme(R.style.Custom).build();
 
         loadingDialog.show();
-        httpsHelper.findPlayer(name, this);
+        httpsHelper.getPlayerInfo(pidId, this);
 
         //----------------
         player_img = view.findViewById(R.id.player_img);
@@ -91,8 +104,8 @@ public class ProfileFragment extends BaseFragment implements ResponseCallback<Pl
         tabLayout.setTabGravity(TabLayout.GRAVITY_FILL);
 
         player_details_pager = view.findViewById(R.id.player_details_pager);
-        PlayerInfoAdapter adapter = new PlayerInfoAdapter(getChildFragmentManager(), tabLayout.getTabCount());
-//        player_details_pager.setOffscreenPageLimit(0);
+        PlayerInfoAdapter adapter = new PlayerInfoAdapter(getChildFragmentManager(), tabLayout.getTabCount(), pidIds);
+        player_details_pager.setOffscreenPageLimit(20);
         player_details_pager.setAdapter(adapter);
         player_details_pager.addOnPageChangeListener(new TabLayout.TabLayoutOnPageChangeListener(tabLayout));
 //        tabLayout.setupWithViewPager(player_details_pager);
@@ -119,32 +132,20 @@ public class ProfileFragment extends BaseFragment implements ResponseCallback<Pl
         }
         player_name.setText(name);
 
-        showToast(name);
         return view;
     }
 
     @Override
-    public void onSuccess(Players data) {
-        if (!data.getData().isEmpty()){
-
-//            player_name.setText(data.getData().get(0).getName());
-
-//            pidIds.add(data.getData().get(position).getPid());
-
-            new AppPreferences(context).setPidId(data.getData().get(0).getPid());
-            Log.d(TAG(), data.getData().get(0).getFullName());
-            Log.d(TAG(), data.getData().get(0).getPid().toString());
-
-            loadingDialog.dismiss();
-        } else {
-            loadingDialog.dismiss();
-            showToast("something wrong!!");
-        }
+    public void onSuccess(PlayerInfo data) {
+        dataPassing.onSuccess("success data passing");
+        loadingDialog.dismiss();
     }
 
     @Override
     public void onError(Throwable th) {
         loadingDialog.dismiss();
+        showToast("something wrong!!");
+        dataPassing.onError(th);
     }
 
     @Override
