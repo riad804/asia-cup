@@ -14,7 +14,11 @@ import android.support.v7.widget.Toolbar;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.widget.ImageView;
 import android.widget.TextView;
+
+import com.jakewharton.picasso.OkHttp3Downloader;
+import com.squareup.picasso.Picasso;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -43,10 +47,13 @@ public class PlayerListActivity extends BaseActivity implements ResponseCallback
 
     private String position;
     private String country;
+    private String url;
+
     private Countries countries;
     private List<Player> players;
 
     private TextView country_name;
+    private ImageView country_flag;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -70,6 +77,7 @@ public class PlayerListActivity extends BaseActivity implements ResponseCallback
         if (extras != null){
             position = extras.getString("position");
             country = extras.getString("country");
+            url = extras.getString("flag");
 //            players = (List<Player>) extras.getSerializable("players");
 
 //            Log.d(TAG(), players.toString());
@@ -77,7 +85,17 @@ public class PlayerListActivity extends BaseActivity implements ResponseCallback
         showLog(String.valueOf(position));
 
         country_name = findViewById(R.id.country_name);
+        country_flag = findViewById(R.id.country_flag);
+
         country_name.setText(country);
+
+
+        Picasso.Builder builder = new Picasso.Builder(context);
+        builder.downloader(new OkHttp3Downloader(context));
+        builder.build().load(url)
+                .placeholder(R.drawable.ic_flag)
+                .error(R.drawable.ic_flag)
+                .into(country_flag);
 
 //        countries = new Countries();
 //

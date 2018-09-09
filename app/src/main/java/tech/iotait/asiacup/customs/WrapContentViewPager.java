@@ -27,6 +27,11 @@ public class WrapContentViewPager extends ViewPager {
 
         heightMeasureSpec = MeasureSpec.makeMeasureSpec(height, MeasureSpec.EXACTLY);
 
-        super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+        try {
+            super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+        } catch (Exception e){
+            e.printStackTrace();
+            super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+        }
     }
 }

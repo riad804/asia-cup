@@ -11,8 +11,6 @@ import java.util.ArrayList;
 
 import tech.iotait.asiacup.R;
 import tech.iotait.asiacup.adapters.ScreenSlidePagerAdapter;
-import tech.iotait.asiacup.fragments.ProfileFragment;
-import tech.iotait.asiacup.interfaces.FragmentDataPassing;
 
 public class ScreenSlidePagerActivity extends FragmentActivity implements ViewPager.OnPageChangeListener {
     private int position;
@@ -22,7 +20,7 @@ public class ScreenSlidePagerActivity extends FragmentActivity implements ViewPa
 
     private ArrayList<String> names;
     private ArrayList<String> urls;
-    private ArrayList<Integer> pidIds;
+    private ArrayList<String> pidIds;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,7 +31,7 @@ public class ScreenSlidePagerActivity extends FragmentActivity implements ViewPa
         num_pages = getIntent().getExtras().getInt("pages", 0);
         names = getIntent().getExtras().getStringArrayList("names");
         urls = getIntent().getExtras().getStringArrayList("urls");
-        pidIds = getIntent().getExtras().getIntegerArrayList("pidIds");
+        pidIds = getIntent().getExtras().getStringArrayList("pidIds");
 
         // Instantiate a ViewPager and a PagerAdapter.
         mPager = (ViewPager) findViewById(R.id.pager);
@@ -48,14 +46,15 @@ public class ScreenSlidePagerActivity extends FragmentActivity implements ViewPa
 
     @Override
     public void onBackPressed() {
-        if (mPager.getCurrentItem() == 0) {
-            // If the user is currently looking at the first step, allow the system to handle the
-            // Back button. This calls finish() on this activity and pops the back stack.
-            super.onBackPressed();
-        } else {
-            // Otherwise, select the previous step.
-            mPager.setCurrentItem(mPager.getCurrentItem() - 1);
-        }
+        super.onBackPressed();
+        finish();
+//        if (mPager.getCurrentItem() == 0) {
+//            // If the user is currently looking at the first step, allow the system to handle the
+//            // Back button. This calls finish() on this activity and pops the back stack.
+//        } else {
+//            // Otherwise, select the previous step.
+//            mPager.setCurrentItem(mPager.getCurrentItem() - 1);
+//        }
     }
 
     @Override

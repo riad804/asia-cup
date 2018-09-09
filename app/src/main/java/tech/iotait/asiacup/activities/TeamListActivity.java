@@ -8,7 +8,10 @@ import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.support.v7.widget.LinearLayoutManager;
 import android.support.v7.widget.RecyclerView;
+import android.support.v7.widget.Toolbar;
 import android.util.Log;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 
 import java.util.ArrayList;
@@ -44,6 +47,10 @@ public class TeamListActivity extends BaseActivity implements View.OnClickListen
         setContentView(R.layout.activity_team_list);
         this.context = this;
 
+        Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
+        setToolBar(toolbar);
+
+
         countryLists = findViewById(R.id.countryLists);
 
         countryLists.setHasFixedSize(true);
@@ -76,11 +83,30 @@ public class TeamListActivity extends BaseActivity implements View.OnClickListen
     @Override
     public void onError(Throwable th) {
         loadingDialog.dismiss();
-        showToast("Something went wrong...");
+        showLog("Something went wrong...");
     }
 
     private void generateDataList(Countries countries) {
         listAdapter = new CountryListAdapter(context, countries.getCountries());
         countryLists.setAdapter(listAdapter);
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        // Inflate the menu; this adds items to the action bar if it is present.
+//        getMenuInflater().inflate(R.menu.menu_add_transaction, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
+
+        switch (id){
+            case android.R.id.home :
+                finish();
+                break;
+        }
+        return super.onOptionsItemSelected(item);
     }
 }

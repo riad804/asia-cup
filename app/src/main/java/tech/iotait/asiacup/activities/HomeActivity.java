@@ -14,6 +14,8 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.AdView;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GooglePlayServicesUtil;
 import com.google.android.gms.gcm.GcmNetworkManager;
@@ -23,6 +25,7 @@ import com.google.android.gms.gcm.Task;
 import com.mikepenz.materialdrawer.Drawer;
 
 import dmax.dialog.SpotsDialog;
+import tech.iotait.asiacup.BaseApp;
 import tech.iotait.asiacup.DataRequests.HttpsHelper;
 import tech.iotait.asiacup.DataRequests.ResponseCallback;
 import tech.iotait.asiacup.R;
@@ -41,6 +44,7 @@ import static tech.iotait.asiacup.utilities.Constants.PERIODIC_SYNC_TAG;
 
 public class HomeActivity extends BaseActivity implements View.OnClickListener, ResponseCallback<CountDown>, ConnectionListener, ClickFromDialog {
     private Context context;
+//    private AdView mAdMobAdView;
 
     private ConnectionDetector con;
 
@@ -54,6 +58,8 @@ public class HomeActivity extends BaseActivity implements View.OnClickListener, 
     private LinearLayout button2;
     private LinearLayout button3;
     private LinearLayout button4;
+    private LinearLayout button5;
+    private LinearLayout button6;
 
     //----- inits
     private TextView Title_text;
@@ -88,11 +94,15 @@ public class HomeActivity extends BaseActivity implements View.OnClickListener, 
         button2 = findViewById(R.id.button2);
         button3 = findViewById(R.id.button3);
         button4 = findViewById(R.id.button4);
+        button5 = findViewById(R.id.button5);
+        button6 = findViewById(R.id.button6);
 
         button1.setOnClickListener(this);
         button2.setOnClickListener(this);
         button3.setOnClickListener(this);
         button4.setOnClickListener(this);
+        button5.setOnClickListener(this);
+        button6.setOnClickListener(this);
 
 
         httpsHelper = new HttpsHelper(context);
@@ -109,6 +119,15 @@ public class HomeActivity extends BaseActivity implements View.OnClickListener, 
         con.isConnectingToInternet();
 
         serviceScheduler = ServiceScheduler.newInstance(this);
+
+        //-------- admob integration
+//        new BaseApp().bannerAd(this);
+//        AdRequest adRequest = new AdRequest.Builder()
+//                .addTestDevice("9739E8EAFF4E19B64944B72F568F8E47")
+//                .build();
+//        mAdMobAdView.loadAd(adRequest);
+
+
     }
 
     private void init() {
@@ -124,6 +143,8 @@ public class HomeActivity extends BaseActivity implements View.OnClickListener, 
         second_country_name = findViewById(R.id.second_country_name);
         //----- count down
         count_down_time = findViewById(R.id.count_down_time);
+
+//        mAdMobAdView = findViewById(R.id.admob_adview);
     }
 
     public void onBackPressed() {
@@ -148,6 +169,12 @@ public class HomeActivity extends BaseActivity implements View.OnClickListener, 
                 break;
             case R.id.button4 :
                 startActivity(new Intent(context, LiveMatchActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP));
+                break;
+            case R.id.button5 :
+//                startActivity(new Intent(context, LiveMatchActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP));
+                break;
+            case R.id.button6 :
+                startActivity(new Intent(context, LiveTvActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP));
                 break;
         }
     }

@@ -14,25 +14,16 @@ public class Bowling implements Serializable
     @SerializedName("firstClass")
     @Expose
     private FirstClass firstClass;
-    private final static long serialVersionUID = -7588121629889904186L;
-
-    /**
-     * No args constructor for use in serialization
-     * 
-     */
-    public Bowling() {
-    }
-
-    /**
-     * 
-     * @param listA
-     * @param firstClass
-     */
-    public Bowling(ListA listA, FirstClass firstClass) {
-        super();
-        this.listA = listA;
-        this.firstClass = firstClass;
-    }
+    @SerializedName("T20Is")
+    @Expose
+    private T20Is t20Is;
+    @SerializedName("ODIs")
+    @Expose
+    private ODIs oDIs;
+    @SerializedName("tests")
+    @Expose
+    private Tests tests;
+    private final static long serialVersionUID = -4247954226207675797L;
 
     public ListA getListA() {
         return listA;
@@ -48,6 +39,30 @@ public class Bowling implements Serializable
 
     public void setFirstClass(FirstClass firstClass) {
         this.firstClass = firstClass;
+    }
+
+    public T20Is getT20Is() {
+        return t20Is;
+    }
+
+    public void setT20Is(T20Is t20Is) {
+        this.t20Is = t20Is;
+    }
+
+    public ODIs getODIs() {
+        return oDIs;
+    }
+
+    public void setODIs(ODIs oDIs) {
+        this.oDIs = oDIs;
+    }
+
+    public Tests getTests() {
+        return tests;
+    }
+
+    public void setTests(Tests tests) {
+        this.tests = tests;
     }
 
 }

@@ -47,11 +47,6 @@
                 </TableRow>
 
                 <TableRow style="@style/TableRow">
-                    <TextView style="@style/TextViewLeft" android:text="Balls" />
-                    <TextView android:id="@+id/balls" style="@style/TextViewRight" android:text="100"/>
-                </TableRow>
-
-                <TableRow style="@style/TableRow">
                     <TextView style="@style/TextViewLeft" android:text="Highest" />
                     <TextView android:id="@+id/highest" style="@style/TextViewRight" android:text="100"/>
                 </TableRow>
@@ -89,11 +84,6 @@
                 <TableRow style="@style/TableRow">
                     <TextView style="@style/TextViewLeft" android:text="100s" />
                     <TextView android:id="@+id/oneHundreds" style="@style/TextViewRight" android:text="100"/>
-                </TableRow>
-
-                <TableRow style="@style/TableRow">
-                    <TextView style="@style/TextViewLeft" android:text="200s" />
-                    <TextView android:id="@+id/twoHundreds" style="@style/TextViewRight" android:text="100"/>
                 </TableRow>
 
             </TableLayout>

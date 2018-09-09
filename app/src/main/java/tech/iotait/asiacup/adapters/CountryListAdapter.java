@@ -81,6 +81,7 @@ public class CountryListAdapter extends RecyclerView.Adapter<CountryListAdapter.
             Intent intent = new Intent(context, PlayerListActivity.class);
             intent.putExtra("position", countries.get(getAdapterPosition()).getId());
             intent.putExtra("country", countries.get(getAdapterPosition()).getName());
+            intent.putExtra("flag", countries.get(getAdapterPosition()).getUrl());
 //            intent.putExtra("players", (Serializable) countries.get(getAdapterPosition()).getPlayers());
             context.startActivity(intent);
         }

@@ -126,4 +126,14 @@
     <string name="empty_3">---</string>
     <string name="empty_player">---</string>
     <string name="empty_stat">---</string>
+
+    <string name="no_app_message">No app found to complete this action!</string>
+    <string name="ok">Ok</string>
+    <string name="no_connection">No internet connection was found</string>
+    <string name="error">Error</string>
+
+
+    <!-- admob strings -->
+    <string name="ad_id_full">ca-app-pub-3308762105790676~6411255445</string>
+    <string name="ad_id_banner">ca-app-pub-3308762105790676/9531817778</string>
 </resources>

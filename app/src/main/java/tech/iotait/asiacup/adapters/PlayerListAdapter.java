@@ -28,7 +28,7 @@ public class PlayerListAdapter extends RecyclerView.Adapter<PlayerListAdapter.Vi
 
     ArrayList<String> names = new ArrayList<String>();
     ArrayList<String> player_pic = new ArrayList<String>();
-    ArrayList<Integer> pidIds = new ArrayList<Integer>();
+    ArrayList<String> pidIds = new ArrayList<String>();
 
     public PlayerListAdapter(Context context, List<Player> players) {
         this.context = context;
@@ -62,7 +62,7 @@ public class PlayerListAdapter extends RecyclerView.Adapter<PlayerListAdapter.Vi
 
         names.add(players.get(i).getName());
         player_pic.add(players.get(i).getUrl());
-        pidIds.add(Integer.parseInt(players.get(i).getPid()));
+        pidIds.add(players.get(i).getPid());
     }
 
     @Override
@@ -90,7 +90,7 @@ public class PlayerListAdapter extends RecyclerView.Adapter<PlayerListAdapter.Vi
             intent.putExtra("pages", players.size());
             intent.putStringArrayListExtra("names", names);
             intent.putStringArrayListExtra("urls", player_pic);
-            intent.putIntegerArrayListExtra("pidIds", pidIds);
+            intent.putStringArrayListExtra("pidIds", pidIds);
             context.startActivity(intent);
 
             Log.d("position", String.valueOf(getAdapterPosition() + 1));

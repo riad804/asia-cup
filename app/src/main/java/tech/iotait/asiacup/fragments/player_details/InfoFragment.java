@@ -1,5 +1,6 @@
 package tech.iotait.asiacup.fragments.player_details;
 
+import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.net.Uri;
@@ -22,9 +23,8 @@ import tech.iotait.asiacup.interfaces.FragmentDataPassing;
 import tech.iotait.asiacup.models.player.info.PlayerInfo;
 import tech.iotait.asiacup.preferences.AppPreferences;
 
-public class InfoFragment extends BaseFragment implements FragmentDataPassing {
-
-    private ProfileFragment profileFragment;
+@SuppressLint("ValidFragment")
+public class InfoFragment extends BaseFragment {
 
     private Context context;
     private HttpsHelper httpsHelper;
@@ -49,11 +49,26 @@ public class InfoFragment extends BaseFragment implements FragmentDataPassing {
     private TextView ballTt;
     private TextView allTt;
 
-    public static InfoFragment newInstance() {
-        InfoFragment fragment = new InfoFragment();
-        Bundle args = new Bundle();
-        fragment.setArguments(args);
-        return fragment;
+    private PlayerInfo playerInfo;
+
+    public InfoFragment(PlayerInfo playerInfo) {
+        this.playerInfo = playerInfo;
+        Log.d("Info", playerInfo.toString());
+    }
+
+
+    @Override
+    public void onAttach(Context context) {
+        super.onAttach(context);
+//        try {
+//            if (getParentFragment() instanceof FragmentDataPassing){
+//                dataPassing = (FragmentDataPassing) getParentFragment();
+//            } else {
+//                throw new RuntimeException(context.toString() + " must implement ParentFragment");
+//            }
+//        } catch (Exception e){
+//            e.printStackTrace();
+//        }
     }
 
     @Override
@@ -70,25 +85,23 @@ public class InfoFragment extends BaseFragment implements FragmentDataPassing {
 //        httpsHelper = new HttpsHelper(context);
 //        loadingDialog = new SpotsDialog.Builder().setContext(context).setTheme(R.style.Custom).build();
 
-        profileFragment = new ProfileFragment(this);
-
         //------------
         player_born = view.findViewById(R.id.player_born);
         birth_place = view.findViewById(R.id.birth_place);
         player_role = view.findViewById(R.id.player_role);
         bat_style = view.findViewById(R.id.bat_style);
         //----------
-        batTest = view.findViewById(R.id.batTest);
-        ballTest = view.findViewById(R.id.ballTest);
-        allTest = view.findViewById(R.id.allTest);
+//        batTest = view.findViewById(R.id.batTest);
+//        ballTest = view.findViewById(R.id.ballTest);
+//        allTest = view.findViewById(R.id.allTest);
         //------------
-        batOdi = view.findViewById(R.id.batOdi);
-        ballOdi = view.findViewById(R.id.ballOdi);
-        allOdi = view.findViewById(R.id.allOdi);
+//        batOdi = view.findViewById(R.id.batOdi);
+//        ballOdi = view.findViewById(R.id.ballOdi);
+//        allOdi = view.findViewById(R.id.allOdi);
         //------
-        batTt = view.findViewById(R.id.batTt);
-        ballTt = view.findViewById(R.id.ballTt);
-        allTt = view.findViewById(R.id.allTt);
+//        batTt = view.findViewById(R.id.batTt);
+//        ballTt = view.findViewById(R.id.ballTt);
+//        allTt = view.findViewById(R.id.allTt);
 
 //        int pidId = new AppPreferences(context).getPidId();
 //        Log.d(TAG(), String.valueOf(pidId));
@@ -97,17 +110,39 @@ public class InfoFragment extends BaseFragment implements FragmentDataPassing {
 //            httpsHelper.getPlayerInfo(pidId, this);
 //        }
 
+
+        try {
+            String[] strings = playerInfo.getBorn().split(",");
+            Log.d(TAG(), playerInfo.getBorn());
+            Log.d(TAG(), String.valueOf(strings.length));
+            if (strings.length >= 3){
+                String born = strings[0] + ", " + strings[1];
+                String place = strings[2];
+
+                if (!strings[0].isEmpty() || !strings[1].isEmpty()){ player_born.setText(born);
+                }
+                if (!strings[2].isEmpty()){
+                    birth_place.setText(place);
+                }
+            } else {
+                String born = strings[0] + ", " + strings[1];
+                if (!strings[0].isEmpty() || !strings[1].isEmpty()){
+                    player_born.setText(born);
+                }
+            }
+
+            player_role.setText(playerInfo.getPlayingRole());
+            bat_style.setText(playerInfo.getPlayingRole());
+        } catch (Exception e){
+            e.printStackTrace();
+        }
+
+//        new AppPreferences(context).setCountry(data.getCountry());
+        //-----
+//        batTest.setText(data.getData().getBatting().getFirstClass());
+//        loadingDialog.dismiss();
+
         return view;
-    }
-
-    @Override
-    public void onSuccess(PlayerInfo data) {
-        Log.d(TAG(), data.getBorn());
-    }
-
-    @Override
-    public void onError(Throwable th) {
-        Log.d(TAG(), th.getMessage());
     }
 
 //    @Override

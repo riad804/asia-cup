@@ -14,25 +14,16 @@ public class Batting implements Serializable
     @SerializedName("firstClass")
     @Expose
     private FirstClass_ firstClass;
-    private final static long serialVersionUID = -6462108680161810932L;
-
-    /**
-     * No args constructor for use in serialization
-     * 
-     */
-    public Batting() {
-    }
-
-    /**
-     * 
-     * @param listA
-     * @param firstClass
-     */
-    public Batting(ListA_ listA, FirstClass_ firstClass) {
-        super();
-        this.listA = listA;
-        this.firstClass = firstClass;
-    }
+    @SerializedName("T20Is")
+    @Expose
+    private T20Is_ t20Is;
+    @SerializedName("ODIs")
+    @Expose
+    private ODIs_ oDIs;
+    @SerializedName("tests")
+    @Expose
+    private Tests_ tests;
+    private final static long serialVersionUID = -8204588465906059802L;
 
     public ListA_ getListA() {
         return listA;
@@ -48,6 +39,30 @@ public class Batting implements Serializable
 
     public void setFirstClass(FirstClass_ firstClass) {
         this.firstClass = firstClass;
+    }
+
+    public T20Is_ getT20Is() {
+        return t20Is;
+    }
+
+    public void setT20Is(T20Is_ t20Is) {
+        this.t20Is = t20Is;
+    }
+
+    public ODIs_ getODIs() {
+        return oDIs;
+    }
+
+    public void setODIs(ODIs_ oDIs) {
+        this.oDIs = oDIs;
+    }
+
+    public Tests_ getTests() {
+        return tests;
+    }
+
+    public void setTests(Tests_ tests) {
+        this.tests = tests;
     }
 
 }

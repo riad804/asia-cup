@@ -41,7 +41,7 @@ public class ProfileFragment extends BaseFragment implements ResponseCallback<Pl
     private int position;
     private String name;
     private String url;
-    private int pidId;
+    private String pidId;
 
     private HttpsHelper httpsHelper;
     protected AlertDialog loadingDialog;
@@ -53,15 +53,25 @@ public class ProfileFragment extends BaseFragment implements ResponseCallback<Pl
     private TabLayout tabLayout;
     private WrapContentViewPager player_details_pager;
 
-    ArrayList<Integer> pidIds = new ArrayList<Integer>();
+//    ArrayList<Integer> pidIds = new ArrayList<Integer>();
 
-    FragmentDataPassing dataPassing;
+//    FragmentDataPassing dataPassing;
 
-    public ProfileFragment(FragmentDataPassing dataPassing){
-        this.dataPassing = dataPassing;
+    @Override
+    public void onAttach(Context context) {
+        super.onAttach(context);
+//        try {
+//            if (context instanceof FragmentDataPassing){
+//                dataPassing = (FragmentDataPassing) context;
+//            } else {
+//                throw new RuntimeException(context.toString() + " must implement FragmentDataPassing");
+//            }
+//        }catch (Exception e){
+//            e.printStackTrace();
+//        }
     }
 
-    public ProfileFragment(int position, String name, String url, int pidId) {
+    public ProfileFragment(int position, String name, String url, String pidId) {
         this.position = position;
         this.name = name;
         this.url = url;
@@ -83,9 +93,6 @@ public class ProfileFragment extends BaseFragment implements ResponseCallback<Pl
         httpsHelper = new HttpsHelper(context);
         loadingDialog = new SpotsDialog.Builder().setContext(context).setTheme(R.style.Custom).build();
 
-        loadingDialog.show();
-        httpsHelper.getPlayerInfo(pidId, this);
-
         //----------------
         player_img = view.findViewById(R.id.player_img);
         player_name = view.findViewById(R.id.player_name);
@@ -95,13 +102,10 @@ public class ProfileFragment extends BaseFragment implements ResponseCallback<Pl
         tabLayout.addTab(tabLayout.newTab().setText("Info"));
         tabLayout.addTab(tabLayout.newTab().setText("Batting"));
         tabLayout.addTab(tabLayout.newTab().setText("Bowling"));
-        tabLayout.addTab(tabLayout.newTab().setText("Carrier"));
         tabLayout.setTabGravity(TabLayout.GRAVITY_FILL);
 
         player_details_pager = view.findViewById(R.id.player_details_pager);
-        PlayerInfoAdapter adapter = new PlayerInfoAdapter(getChildFragmentManager(), tabLayout.getTabCount(), pidIds);
         player_details_pager.setOffscreenPageLimit(20);
-        player_details_pager.setAdapter(adapter);
         player_details_pager.addOnPageChangeListener(new TabLayout.TabLayoutOnPageChangeListener(tabLayout));
 //        tabLayout.setupWithViewPager(player_details_pager);
 
@@ -110,7 +114,6 @@ public class ProfileFragment extends BaseFragment implements ResponseCallback<Pl
         if (tabLayout.getTabAt(0).isSelected()){
             setTabBG(
                     R.drawable.tab_background_selected_left,
-                    R.drawable.tab_background_unselected,
                     R.drawable.tab_background_unselected,
                     R.drawable.tab_background_unselected
             );
@@ -131,8 +134,21 @@ public class ProfileFragment extends BaseFragment implements ResponseCallback<Pl
     }
 
     @Override
+    public void onResume() {
+        super.onResume();
+        player_country.setText(new AppPreferences(context).getCountry());
+
+        loadingDialog.show();
+        httpsHelper.getPlayerInfo(pidId, this);
+    }
+
+    @Override
     public void onSuccess(PlayerInfo data) {
-        dataPassing.onSuccess(data);
+        try {
+            player_details_pager.setAdapter(new PlayerInfoAdapter(getChildFragmentManager(), tabLayout.getTabCount(), data));
+        } catch (Exception e){
+            e.printStackTrace();
+        }
         loadingDialog.dismiss();
     }
 
@@ -140,13 +156,7 @@ public class ProfileFragment extends BaseFragment implements ResponseCallback<Pl
     public void onError(Throwable th) {
         loadingDialog.dismiss();
         showToast("something wrong!!");
-        dataPassing.onError(th);
-    }
-
-    @Override
-    public void onResume() {
-        super.onResume();
-        player_country.setText(new AppPreferences(context).getCountry());
+//        dataPassing.onError(th);
     }
 
     @Override
@@ -156,26 +166,16 @@ public class ProfileFragment extends BaseFragment implements ResponseCallback<Pl
             setTabBG(
                     R.drawable.tab_background_selected_left,
                     R.drawable.tab_background_unselected,
-                    R.drawable.tab_background_unselected,
                     R.drawable.tab_background_unselected
             );
         } else if (tabPosition == 1){
             setTabBG(
                     R.drawable.tab_background_unselected,
                     R.drawable.tab_background_selected_mid,
-                    R.drawable.tab_background_unselected,
                     R.drawable.tab_background_unselected
             );
         } else if (tabPosition == 2){
             setTabBG(
-                    R.drawable.tab_background_unselected,
-                    R.drawable.tab_background_unselected,
-                    R.drawable.tab_background_selected_mid,
-                    R.drawable.tab_background_unselected
-            );
-        } else if (tabPosition == 3){
-            setTabBG(
-                    R.drawable.tab_background_unselected,
                     R.drawable.tab_background_unselected,
                     R.drawable.tab_background_unselected,
                     R.drawable.tab_background_selected_right
@@ -195,7 +195,13 @@ public class ProfileFragment extends BaseFragment implements ResponseCallback<Pl
 
     }
 
-    private void setTabBG(int tab1, int tab2, int tab3, int tab4) {
+    @Override
+    public void onDetach() {
+        super.onDetach();
+//        dataPassing = null;
+    }
+
+    private void setTabBG(int tab1, int tab2, int tab3) {
         ViewGroup tabStrip = (ViewGroup) tabLayout.getChildAt(0);
         View tabView1 = tabStrip.getChildAt(0);
         View tabView2 = tabStrip.getChildAt(1);
@@ -210,9 +216,6 @@ public class ProfileFragment extends BaseFragment implements ResponseCallback<Pl
         }
         if (tabView3 != null) {
             ViewCompat.setBackground(tabView3, AppCompatResources.getDrawable(tabView3.getContext(), tab3));
-        }
-        if (tabView4 != null) {
-            ViewCompat.setBackground(tabView4, AppCompatResources.getDrawable(tabView4.getContext(), tab4));
         }
     }
 }

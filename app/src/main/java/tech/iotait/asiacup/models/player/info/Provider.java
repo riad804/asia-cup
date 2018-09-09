@@ -17,27 +17,7 @@ public class Provider implements Serializable
     @SerializedName("pubDate")
     @Expose
     private String pubDate;
-    private final static long serialVersionUID = 2379475249055892762L;
-
-    /**
-     * No args constructor for use in serialization
-     * 
-     */
-    public Provider() {
-    }
-
-    /**
-     * 
-     * @param pubDate
-     * @param source
-     * @param url
-     */
-    public Provider(String source, String url, String pubDate) {
-        super();
-        this.source = source;
-        this.url = url;
-        this.pubDate = pubDate;
-    }
+    private final static long serialVersionUID = 3569486543193484236L;
 
     public String getSource() {
         return source;

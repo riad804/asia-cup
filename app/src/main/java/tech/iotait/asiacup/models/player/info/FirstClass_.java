@@ -50,49 +50,7 @@ public class FirstClass_ implements Serializable
     @SerializedName("Mat")
     @Expose
     private String mat;
-    private final static long serialVersionUID = 9081125845857386636L;
-
-    /**
-     * No args constructor for use in serialization
-     * 
-     */
-    public FirstClass_() {
-    }
-
-    /**
-     * 
-     * @param sR
-     * @param nO
-     * @param _6s
-     * @param mat
-     * @param _50
-     * @param _100
-     * @param _4s
-     * @param ct
-     * @param inns
-     * @param st
-     * @param runs
-     * @param hS
-     * @param bF
-     * @param ave
-     */
-    public FirstClass_(String _50, String _100, String st, String ct, String _6s, String _4s, String sR, String bF, String ave, String hS, String runs, String nO, String inns, String mat) {
-        super();
-        this._50 = _50;
-        this._100 = _100;
-        this.st = st;
-        this.ct = ct;
-        this._6s = _6s;
-        this._4s = _4s;
-        this.sR = sR;
-        this.bF = bF;
-        this.ave = ave;
-        this.hS = hS;
-        this.runs = runs;
-        this.nO = nO;
-        this.inns = inns;
-        this.mat = mat;
-    }
+    private final static long serialVersionUID = -1319970221864522583L;
 
     public String get50() {
         return _50;

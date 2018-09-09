@@ -47,47 +47,7 @@ public class ListA implements Serializable
     @SerializedName("Mat")
     @Expose
     private String mat;
-    private final static long serialVersionUID = -1013264861613889557L;
-
-    /**
-     * No args constructor for use in serialization
-     * 
-     */
-    public ListA() {
-    }
-
-    /**
-     * 
-     * @param sR
-     * @param mat
-     * @param bBM
-     * @param bBI
-     * @param wkts
-     * @param balls
-     * @param _4w
-     * @param _10
-     * @param _5w
-     * @param econ
-     * @param inns
-     * @param runs
-     * @param ave
-     */
-    public ListA(String _10, String _5w, String _4w, String sR, String econ, String ave, String bBM, String bBI, String wkts, String runs, String balls, String inns, String mat) {
-        super();
-        this._10 = _10;
-        this._5w = _5w;
-        this._4w = _4w;
-        this.sR = sR;
-        this.econ = econ;
-        this.ave = ave;
-        this.bBM = bBM;
-        this.bBI = bBI;
-        this.wkts = wkts;
-        this.runs = runs;
-        this.balls = balls;
-        this.inns = inns;
-        this.mat = mat;
-    }
+    private final static long serialVersionUID = 3415773329686365037L;
 
     public String get10() {
         return _10;

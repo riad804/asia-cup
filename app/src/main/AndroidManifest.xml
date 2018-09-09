@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     package="tech.iotait.asiacup">
 
     <uses-permission android:name="android.permission.INTERNET" />
@@ -33,16 +34,31 @@
         <activity android:name=".activities.PointTableGroupActivity" />
         <activity android:name=".activities.PointTableFinalActivity" />
 
+        <!-- admob -->
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version" />
+
+        <activity
+            android:name="com.google.android.gms.ads.AdActivity"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"
+            android:theme="@android:style/Theme.Translucent" />
+
         <!-- services -->
-        <service
-            android:name=".services.ConnectionService"
-            android:enabled="false"
-            android:permission="com.google.android.gms.permission.BIND_NETWORK_TASK_SERVICE"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="com.google.android.gms.gcm.ACTION_TASK_READY"/>
-            </intent-filter>
-        </service>
+        <!-- <service -->
+        <!-- android:name=".services.ConnectionService" -->
+        <!-- android:enabled="false" -->
+        <!-- android:permission="com.google.android.gms.permission.BIND_NETWORK_TASK_SERVICE" -->
+        <!-- android:exported="true"> -->
+        <!-- <intent-filter> -->
+        <!-- <action android:name="com.google.android.gms.gcm.ACTION_TASK_READY"/> -->
+        <!-- </intent-filter> -->
+        <!-- </service> -->
+
+
+        <!-- recivers -->
+        <!-- <receiver android:name=".services.NotificationPublisher"/> -->
+        <activity android:name=".activities.LiveTvActivity"></activity>
     </application>
 
 </manifest>

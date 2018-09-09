@@ -102,7 +102,7 @@ public class SplashActivity extends BaseActivity implements ConnectionListener, 
     }
 
     private void splashHandler() {
-        final long period = 100;
+        final long period = 50;
         timer = new Timer();
         timer.schedule(new TimerTask() {
             @Override

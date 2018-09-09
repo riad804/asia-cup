@@ -25,7 +25,7 @@ public class PlayerInfo implements Serializable
     private String battingStyle;
     @SerializedName("bowlingStyle")
     @Expose
-    private String bowlingStyle;
+    private Object bowlingStyle;
     @SerializedName("majorTeams")
     @Expose
     private String majorTeams;
@@ -59,55 +59,7 @@ public class PlayerInfo implements Serializable
     @SerializedName("creditsLeft")
     @Expose
     private Integer creditsLeft;
-    private final static long serialVersionUID = 167811608364572763L;
-
-    /**
-     * No args constructor for use in serialization
-     * 
-     */
-    public PlayerInfo() {
-    }
-
-    /**
-     * 
-     * @param born
-     * @param majorTeams
-     * @param creditsLeft
-     * @param data
-     * @param provider
-     * @param pid
-     * @param ttl
-     * @param country
-     * @param v
-     * @param bowlingStyle
-     * @param battingStyle
-     * @param name
-     * @param playingRole
-     * @param fullName
-     * @param currentAge
-     * @param imageURL
-     * @param profile
-     */
-    public PlayerInfo(Integer pid, String country, String profile, String imageURL, String battingStyle, String bowlingStyle, String majorTeams, String currentAge, String born, String fullName, String name, String playingRole, String v, Data data, Integer ttl, Provider provider, Integer creditsLeft) {
-        super();
-        this.pid = pid;
-        this.country = country;
-        this.profile = profile;
-        this.imageURL = imageURL;
-        this.battingStyle = battingStyle;
-        this.bowlingStyle = bowlingStyle;
-        this.majorTeams = majorTeams;
-        this.currentAge = currentAge;
-        this.born = born;
-        this.fullName = fullName;
-        this.name = name;
-        this.playingRole = playingRole;
-        this.v = v;
-        this.data = data;
-        this.ttl = ttl;
-        this.provider = provider;
-        this.creditsLeft = creditsLeft;
-    }
+    private final static long serialVersionUID = -4438409213261085184L;
 
     public Integer getPid() {
         return pid;
@@ -149,11 +101,11 @@ public class PlayerInfo implements Serializable
         this.battingStyle = battingStyle;
     }
 
-    public String getBowlingStyle() {
+    public Object getBowlingStyle() {
         return bowlingStyle;
     }
 
-    public void setBowlingStyle(String bowlingStyle) {
+    public void setBowlingStyle(Object bowlingStyle) {
         this.bowlingStyle = bowlingStyle;
     }
 

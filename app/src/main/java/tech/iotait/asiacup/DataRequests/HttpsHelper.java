@@ -96,7 +96,7 @@ public class HttpsHelper {
         });
     }
 
-    public void getPlayerInfo(int pid_id, final ResponseCallback<PlayerInfo> infoResponseCallback){
+    public void getPlayerInfo(String pid_id, final ResponseCallback<PlayerInfo> infoResponseCallback){
         String player_info_url = "playerStats?apikey="+ Constants.API_KEY +"&pid=" + pid_id;
         cricInfoApi.getPlayerInfo(player_info_url).enqueue(new Callback<PlayerInfo>() {
             @Override

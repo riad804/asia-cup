@@ -52,11 +52,6 @@
                 </TableRow>
 
                 <TableRow style="@style/TableRow">
-                    <TextView style="@style/TextViewLeft" android:text="Maidens" />
-                    <TextView android:id="@+id/maidens" style="@style/TextViewRight" android:text="100"/>
-                </TableRow>
-
-                <TableRow style="@style/TableRow">
                     <TextView style="@style/TextViewLeft" android:text="Wickets" />
                     <TextView android:id="@+id/wickets" style="@style/TextViewRight" android:text="100"/>
                 </TableRow>
@@ -77,13 +72,13 @@
                 </TableRow>
 
                 <TableRow style="@style/TableRow">
-                    <TextView style="@style/TextViewLeft" android:text="Strike Rate" />
-                    <TextView android:id="@+id/strikes" style="@style/TextViewRight" android:text="100"/>
+                    <TextView style="@style/TextViewLeft" android:text="Maidens" />
+                    <TextView android:id="@+id/bbms" style="@style/TextViewRight" android:text="100"/>
                 </TableRow>
 
                 <TableRow style="@style/TableRow">
-                    <TextView style="@style/TextViewLeft" android:text="Hattrick" />
-                    <TextView android:id="@+id/hattricks" style="@style/TextViewRight" android:text="100"/>
+                    <TextView style="@style/TextViewLeft" android:text="Strike Rate" />
+                    <TextView android:id="@+id/strikes" style="@style/TextViewRight" android:text="100"/>
                 </TableRow>
 
                 <TableRow style="@style/TableRow">
