@@ -10,6 +10,7 @@ public class AppPreferences {
     //reference preferences
     private static final String PID_ID = "pid_id";
     private static final String COUNTRY = "country";
+    private static final String COUNTDOWNTIME = "countDownTime";
 
     public AppPreferences(Context context) {
         this.context = context;
@@ -36,5 +37,17 @@ public class AppPreferences {
 
     public String getCountry() {
         return preferences.getString(COUNTRY, "Country");
+    }
+
+
+    public void setTimeLong(long time) {
+        SharedPreferences.Editor editor = preferences.edit();
+        editor.putLong(COUNTDOWNTIME, time);
+        editor.apply();
+        editor.commit();
+    }
+
+    public Long getTimeLong(){
+        return preferences.getLong(COUNTDOWNTIME, 0);
     }
 }

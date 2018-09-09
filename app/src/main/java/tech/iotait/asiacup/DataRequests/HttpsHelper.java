@@ -8,6 +8,7 @@ import retrofit2.Callback;
 import retrofit2.Response;
 import tech.iotait.asiacup.RetrofitConfig.ApiUtils;
 import tech.iotait.asiacup.RetrofitConfig.DataApi;
+import tech.iotait.asiacup.models.count_down.CountDown;
 import tech.iotait.asiacup.models.countryList.Countries;
 import tech.iotait.asiacup.models.player.Players;
 import tech.iotait.asiacup.models.player.info.PlayerInfo;
@@ -44,6 +45,29 @@ public class HttpsHelper {
             @Override
             public void onFailure(Call<Countries> call, Throwable t) {
                 infoResponseCallback.onError(t);
+            }
+        });
+    }
+
+    public void getUpComingMatches(final ResponseCallback<CountDown> responseCallback){
+        String upcoming_match_url = "time/apk/items.json";
+        bdixappsApi.getUpComingMatches(upcoming_match_url).enqueue(new Callback<CountDown>() {
+            @Override
+            public void onResponse(Call<CountDown> call, Response<CountDown> response) {
+                if (response.isSuccessful()){
+                    if (response.code() == 200){
+                        responseCallback.onSuccess(response.body());
+                    } else {
+                        responseCallback.onError(new Exception(response.message()));
+                    }
+                } else {
+                    responseCallback.onError(new Exception(response.message()));
+                }
+            }
+
+            @Override
+            public void onFailure(Call<CountDown> call, Throwable t) {
+                responseCallback.onError(t);
             }
         });
     }

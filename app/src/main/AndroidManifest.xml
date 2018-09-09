@@ -4,6 +4,7 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
@@ -22,20 +23,26 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".activities.HomeActivity"/>
+        <activity android:name=".activities.HomeActivity" />
         <activity android:name=".activities.TeamListActivity" />
         <activity android:name=".activities.ScreenSlidePagerActivity" />
         <activity android:name=".activities.PlayerListActivity" />
-
         <activity android:name=".activities.Schedule" />
         <activity android:name=".activities.LiveScore" />
-        <activity android:name=".activities.LiveMatchActivity"/>
+        <activity android:name=".activities.LiveMatchActivity" />
+        <activity android:name=".activities.PointTableGroupActivity" />
+        <activity android:name=".activities.PointTableFinalActivity" />
 
-        <activity android:name=".activities.PointTableGroupActivity" >
-        </activity>
-        <activity android:name=".activities.PointTableFinalActivity">
-
-        </activity>
+        <!-- services -->
+        <service
+            android:name=".services.ConnectionService"
+            android:enabled="false"
+            android:permission="com.google.android.gms.permission.BIND_NETWORK_TASK_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.gms.gcm.ACTION_TASK_READY"/>
+            </intent-filter>
+        </service>
     </application>
 
 </manifest>

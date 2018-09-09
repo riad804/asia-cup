@@ -22,6 +22,7 @@ public class ScreenSlidePagerActivity extends FragmentActivity implements ViewPa
 
     private ArrayList<String> names;
     private ArrayList<String> urls;
+    private ArrayList<Integer> pidIds;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,10 +33,11 @@ public class ScreenSlidePagerActivity extends FragmentActivity implements ViewPa
         num_pages = getIntent().getExtras().getInt("pages", 0);
         names = getIntent().getExtras().getStringArrayList("names");
         urls = getIntent().getExtras().getStringArrayList("urls");
+        pidIds = getIntent().getExtras().getIntegerArrayList("pidIds");
 
         // Instantiate a ViewPager and a PagerAdapter.
         mPager = (ViewPager) findViewById(R.id.pager);
-        mPagerAdapter = new ScreenSlidePagerAdapter(getSupportFragmentManager(), num_pages, names, urls);
+        mPagerAdapter = new ScreenSlidePagerAdapter(getSupportFragmentManager(), num_pages, names, urls, pidIds);
         mPager.setOffscreenPageLimit(1);
         mPager.setAdapter(mPagerAdapter);
         mPager.setCurrentItem(position);

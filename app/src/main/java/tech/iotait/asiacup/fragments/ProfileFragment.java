@@ -57,20 +57,15 @@ public class ProfileFragment extends BaseFragment implements ResponseCallback<Pl
 
     FragmentDataPassing dataPassing;
 
+    public ProfileFragment(FragmentDataPassing dataPassing){
+        this.dataPassing = dataPassing;
+    }
+
     public ProfileFragment(int position, String name, String url, int pidId) {
         this.position = position;
         this.name = name;
         this.url = url;
         this.pidId = pidId;
-    }
-
-    @Override
-    public void onAttach(Context context) {
-        super.onAttach(context);
-        try {
-            dataPassing = (FragmentDataPassing) getActivity();
-        } catch (Exception e){
-        }
     }
 
     @Override
@@ -137,7 +132,7 @@ public class ProfileFragment extends BaseFragment implements ResponseCallback<Pl
 
     @Override
     public void onSuccess(PlayerInfo data) {
-        dataPassing.onSuccess("success data passing");
+        dataPassing.onSuccess(data);
         loadingDialog.dismiss();
     }
 

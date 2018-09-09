@@ -8,5 +8,8 @@ public class Constants {
 
     public static final String API_KEY = "lZXfzvL5SGYyWoqCWCdtWKAdpbt2";
 
+    //--------- tasks
+    public static final String INIT_SYNC_ON_INSTALL = "syncOnInstall";
+    public static final String PERIODIC_SYNC_TAG = "periodiclog";
 
 }

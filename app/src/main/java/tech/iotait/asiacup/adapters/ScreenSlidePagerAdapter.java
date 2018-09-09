@@ -18,11 +18,12 @@ public class ScreenSlidePagerAdapter extends FragmentPagerAdapter {
     private ArrayList<String> urls;
     private ArrayList<Integer> pidId;
 
-    public ScreenSlidePagerAdapter(FragmentManager fm, int num_pages, ArrayList<String> names, ArrayList<String> urls) {
+    public ScreenSlidePagerAdapter(FragmentManager fm, int num_pages, ArrayList<String> names, ArrayList<String> urls, ArrayList<Integer> pidId) {
         super(fm);
         this.NUM_PAGES = num_pages;
         this.names = names;
         this.urls = urls;
+        this.pidId = pidId;
     }
 
     @Override

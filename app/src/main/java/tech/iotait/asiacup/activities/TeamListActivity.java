@@ -68,7 +68,7 @@ public class TeamListActivity extends BaseActivity implements View.OnClickListen
 
     @Override
     public void onSuccess(Countries data) {
-        Log.d(TAG(), data.getCountries().toString());
+        Log.d(TAG(), data.getCountries().get(0).getName());
         generateDataList(data);
         loadingDialog.dismiss();
     }

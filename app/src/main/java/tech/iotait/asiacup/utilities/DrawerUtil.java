@@ -24,6 +24,10 @@ import com.mikepenz.materialdrawer.model.interfaces.IDrawerItem;
 import com.mikepenz.materialdrawer.model.interfaces.IProfile;
 
 import tech.iotait.asiacup.R;
+import tech.iotait.asiacup.activities.LiveMatchActivity;
+import tech.iotait.asiacup.activities.PointTableGroupActivity;
+import tech.iotait.asiacup.activities.Schedule;
+import tech.iotait.asiacup.activities.TeamListActivity;
 
 
 public class DrawerUtil {
@@ -87,12 +91,12 @@ public class DrawerUtil {
                 .withSelectedItem(-1)
                 .addDrawerItems(
 //                        new PrimaryDrawerItem().withName("Scan").withIcon(R.drawable.ic_menu_camera).withIdentifier(1).withSelectable(false),
-                        new PrimaryDrawerItem().withName("Team").withIdentifier(1).withSelectable(false),
-                        new PrimaryDrawerItem().withName("Upcoming Match").withIdentifier(2).withSelectable(false),
-                        new PrimaryDrawerItem().withName("Point Table").withIdentifier(3).withSelectable(false),
-                        new PrimaryDrawerItem().withName("Live Score").withIdentifier(4).withSelectable(false),
-                        new PrimaryDrawerItem().withName("Highlights").withIdentifier(5).withSelectable(false),
-                        new PrimaryDrawerItem().withName("Live TV").withIdentifier(6).withSelectable(false)
+                        new PrimaryDrawerItem().withName("Team").withIdentifier(1).withSelectable(true),
+                        new PrimaryDrawerItem().withName("Upcoming Match").withIdentifier(2).withSelectable(true),
+                        new PrimaryDrawerItem().withName("Point Table").withIdentifier(3).withSelectable(true),
+                        new PrimaryDrawerItem().withName("Live Score").withIdentifier(4).withSelectable(true),
+                        new PrimaryDrawerItem().withName("Highlights").withIdentifier(5).withSelectable(true),
+                        new PrimaryDrawerItem().withName("Live TV").withIdentifier(6).withSelectable(true)
                 )
                 .withOnDrawerItemClickListener(new Drawer.OnDrawerItemClickListener() {
                     @Override
@@ -100,30 +104,34 @@ public class DrawerUtil {
                         if (drawerItem != null) {
                             Intent intent = null;
                             if (drawerItem.getIdentifier() == 1) {
-//                                intent = new Intent(view.getContext(), ScanActivity.class);
+                                intent = new Intent(view.getContext(), TeamListActivity.class);
                             } else if (drawerItem.getIdentifier() == 2) {
-//                                intent = new Intent(view.getContext(), HistoryActivity.class);
+                                intent = new Intent(view.getContext(), Schedule.class);
                             } else if (drawerItem.getIdentifier() == 3) {
-//                                intent = new Intent(view.getContext(), SettingActivity.class);
+                                intent = new Intent(view.getContext(), PointTableGroupActivity.class);
                             } else if (drawerItem.getIdentifier() == 4) {
-
-                                Intent shareIntent = new Intent();
-                                shareIntent.setAction(Intent.ACTION_SEND);
-                                shareIntent.putExtra(Intent.EXTRA_TEXT, "Hey check out my app at: https://play.google.com/store/apps/details?id=" + view.getContext().getPackageName());
-                                shareIntent.setType("text/plain");
-//                                view.getContext().startActivity(Intent.createChooser(shareIntent, view.getContext().getResources().getText(R.string.send_to)));
-
-                            } else if (drawerItem.getIdentifier() == 5) {
-//                                Uri uri = Uri.parse("https://play.google.com/store/apps/developer?id=Datatrix+Soft");
-                                Uri uri = Uri.parse("https://play.google.com/store/apps/");
-                                Intent myAppLinkToMarket = new Intent(Intent.ACTION_VIEW, uri);
-                                try {
-                                    view.getContext().startActivity(myAppLinkToMarket);
-                                } catch (ActivityNotFoundException e) {
-                                    Toast.makeText(view.getContext(), " unable to find market app", Toast.LENGTH_LONG).show();
-                                }
-
+                                intent = new Intent(view.getContext(), LiveMatchActivity.class);
                             }
+
+//                            else if (drawerItem.getIdentifier() == 4) {
+//
+//                                Intent shareIntent = new Intent();
+//                                shareIntent.setAction(Intent.ACTION_SEND);
+//                                shareIntent.putExtra(Intent.EXTRA_TEXT, "Hey check out my app at: https://play.google.com/store/apps/details?id=" + view.getContext().getPackageName());
+//                                shareIntent.setType("text/plain");
+////                                view.getContext().startActivity(Intent.createChooser(shareIntent, view.getContext().getResources().getText(R.string.send_to)));
+//
+//                            } else if (drawerItem.getIdentifier() == 5) {
+////                                Uri uri = Uri.parse("https://play.google.com/store/apps/developer?id=Datatrix+Soft");
+//                                Uri uri = Uri.parse("https://play.google.com/store/apps/");
+//                                Intent myAppLinkToMarket = new Intent(Intent.ACTION_VIEW, uri);
+//                                try {
+//                                    view.getContext().startActivity(myAppLinkToMarket);
+//                                } catch (ActivityNotFoundException e) {
+//                                    Toast.makeText(view.getContext(), " unable to find market app", Toast.LENGTH_LONG).show();
+//                                }
+//
+//                            }
 
                             if (intent != null) {
                                 view.getContext().startActivity(intent);

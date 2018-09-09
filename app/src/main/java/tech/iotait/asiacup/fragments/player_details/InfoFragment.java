@@ -24,6 +24,8 @@ import tech.iotait.asiacup.preferences.AppPreferences;
 
 public class InfoFragment extends BaseFragment implements FragmentDataPassing {
 
+    private ProfileFragment profileFragment;
+
     private Context context;
     private HttpsHelper httpsHelper;
     protected AlertDialog loadingDialog;
@@ -65,8 +67,10 @@ public class InfoFragment extends BaseFragment implements FragmentDataPassing {
         View view = inflater.inflate(R.layout.fragment_info, container, false);
         this.context = getActivity();
 
-        httpsHelper = new HttpsHelper(context);
-        loadingDialog = new SpotsDialog.Builder().setContext(context).setTheme(R.style.Custom).build();
+//        httpsHelper = new HttpsHelper(context);
+//        loadingDialog = new SpotsDialog.Builder().setContext(context).setTheme(R.style.Custom).build();
+
+        profileFragment = new ProfileFragment(this);
 
         //------------
         player_born = view.findViewById(R.id.player_born);
@@ -97,13 +101,13 @@ public class InfoFragment extends BaseFragment implements FragmentDataPassing {
     }
 
     @Override
-    public void onSuccess(String data) {
-        showToast(data);
+    public void onSuccess(PlayerInfo data) {
+        Log.d(TAG(), data.getBorn());
     }
 
     @Override
     public void onError(Throwable th) {
-
+        Log.d(TAG(), th.getMessage());
     }
 
 //    @Override
