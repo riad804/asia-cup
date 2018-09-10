@@ -79,13 +79,13 @@
 
     </RelativeLayout>
 
-    <fragment
-        android:name="tech.iotait.asiacup.drawer.DrawerFragment"
-        android:id="@+id/fragment_navigation_drawer"
-        android:layout_width="@dimen/nav_drawer_width"
-        android:layout_height="match_parent"
-        android:layout_gravity="start"
-        app:layout="@layout/drawer"
-        tools:layout="@layout/drawer" />
+    <!--<fragment-->
+        <!--android:name="tech.iotait.asiacup.drawer.DrawerFragment"-->
+        <!--android:id="@+id/fragment_navigation_drawer"-->
+        <!--android:layout_width="@dimen/nav_drawer_width"-->
+        <!--android:layout_height="match_parent"-->
+        <!--android:layout_gravity="start"-->
+        <!--app:layout="@layout/drawer"-->
+        <!--tools:layout="@layout/drawer" />-->
 
 </android.support.v4.widget.DrawerLayout>

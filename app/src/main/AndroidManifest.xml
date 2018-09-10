@@ -44,6 +44,8 @@
             android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"
             android:theme="@android:style/Theme.Translucent" />
 
+        <activity android:name=".activities.LiveTvActivity" android:configChanges="orientation|screenSize"/>
+
         <!-- receiver -->
         <receiver android:name=".services.MyNotificationPublisher">
             <intent-filter>
@@ -52,21 +54,6 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </receiver>
-
-        <!-- <service -->
-        <!-- android:name=".services.ConnectionService" -->
-        <!-- android:enabled="false" -->
-        <!-- android:permission="com.google.android.gms.permission.BIND_NETWORK_TASK_SERVICE" -->
-        <!-- android:exported="true"> -->
-        <!-- <intent-filter> -->
-        <!-- <action android:name="com.google.android.gms.gcm.ACTION_TASK_READY"/> -->
-        <!-- </intent-filter> -->
-        <!-- </service> -->
-
-
-        <!-- recivers -->
-        <!-- <receiver android:name=".services.NotificationPublisher"/> -->
-        <activity android:name=".activities.LiveTvActivity" android:configChanges="orientation|screenSize"/>
     </application>
 
 </manifest>

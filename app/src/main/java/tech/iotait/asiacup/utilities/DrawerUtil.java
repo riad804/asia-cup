@@ -134,6 +134,7 @@ public class DrawerUtil {
 //                            }
 
                             if (intent != null) {
+                                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                                 view.getContext().startActivity(intent);
                             }
                         }

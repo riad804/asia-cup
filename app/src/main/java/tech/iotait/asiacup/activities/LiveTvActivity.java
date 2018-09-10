@@ -63,7 +63,7 @@ public class LiveTvActivity extends BaseActivity {
 
     //App Navigation Structure
     private NavigationAdapter mAdapter;
-    private DrawerFragment drawerFragment;
+//    private DrawerFragment drawerFragment;
 
     private WebFragment CurrentAnimatingFragment = null;
     private int CurrentAnimation = 0;
