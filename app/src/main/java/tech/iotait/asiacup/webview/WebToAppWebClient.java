@@ -14,6 +14,7 @@ import android.widget.Toast;
 
 import tech.iotait.asiacup.R;
 import tech.iotait.asiacup.activities.LiveTvActivity;
+import tech.iotait.asiacup.utilities.Config;
 import tech.iotait.asiacup.utilities.Constants;
 
 public class WebToAppWebClient extends WebViewClient {
@@ -120,8 +121,8 @@ public class WebToAppWebClient extends WebViewClient {
 
             if (showDialog){
 
-                if (Constants.NO_CONNECTION_PAGE.length() > 0 && Constants.NO_CONNECTION_PAGE.startsWith("file:///android_asset")) {
-                    browser.loadUrl(Constants.NO_CONNECTION_PAGE);
+                if (Config.NO_CONNECTION_PAGE.length() > 0 && Config.NO_CONNECTION_PAGE.startsWith("file:///android_asset")) {
+                    browser.loadUrl(Config.NO_CONNECTION_PAGE);
                 } else {
                     AlertDialog.Builder builder = new AlertDialog.Builder(activity);
                     builder.setMessage(activity.getString(R.string.no_connection));
@@ -146,8 +147,8 @@ public class WebToAppWebClient extends WebViewClient {
          * If there is a set of urls defined that may only open inside the WebView and
          * the passed url does not match to one of these urls, it should be opened outside the WebView
          */
-        if (Constants.OPEN_ALL_OUTSIDE_EXCEPT.length > 0) {
-            for (String pattern : Constants.OPEN_ALL_OUTSIDE_EXCEPT) {
+        if (Config.OPEN_ALL_OUTSIDE_EXCEPT.length > 0) {
+            for (String pattern : Config.OPEN_ALL_OUTSIDE_EXCEPT) {
                 if (!url.contains(pattern))
                     return true;
             }
@@ -156,7 +157,7 @@ public class WebToAppWebClient extends WebViewClient {
         /*
          * If there is an url defined that should open outside the WebView, these urls will be loaded outside the webview
          */
-        for (String pattern : Constants.OPEN_OUTSIDE_WEBVIEW){
+        for (String pattern : Config.OPEN_OUTSIDE_WEBVIEW){
             if (url.contains(pattern))
                 return true;
         }

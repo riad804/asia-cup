@@ -21,6 +21,7 @@ import android.widget.RelativeLayout;
 
 import tech.iotait.asiacup.R;
 import tech.iotait.asiacup.activities.LiveTvActivity;
+import tech.iotait.asiacup.utilities.Config;
 import tech.iotait.asiacup.utilities.Constants;
 
 /**
@@ -90,7 +91,7 @@ public class WebToAppChromeClient extends WebChromeClient {
 
     @Override
     public void onProgressChanged(WebView view, int progress) {
-        if (Constants.LOAD_AS_PULL && swipeLayout != null){
+        if (Config.LOAD_AS_PULL && swipeLayout != null){
             swipeLayout.setRefreshing(true);
             if (progress == 100)
                 swipeLayout.setRefreshing(false);

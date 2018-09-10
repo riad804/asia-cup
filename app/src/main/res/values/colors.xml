@@ -18,6 +18,11 @@
     <color name="text_color_white">#ffffff</color>
     <color name="text_color_others">#d7a547</color>
 
+
+    <color name="drawerSelectedItem">#cac9c9</color>
+    <color name="drawerText">#161616</color>
+
+
     <!-- Material DEFAULT colors -->
     <color name="material_drawer_primary">#2196F3</color>
     <color name="material_drawer_primary_dark">#1976D2</color>

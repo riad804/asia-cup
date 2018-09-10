@@ -36,4 +36,8 @@ public class BaseApp extends Application {
         push_url = null;
         return url;
     }
+
+    public synchronized void setPushUrl(String url){
+        this.push_url = url;
+    }
 }

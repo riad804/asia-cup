@@ -11,7 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <com.ipllive.ipl_live.widget.AdvancedWebView
+        <tech.iotait.asiacup.webview.AdvancedWebView
             android:id="@+id/scrollable"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />

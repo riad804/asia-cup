@@ -4,9 +4,7 @@ import android.app.AlertDialog;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
-import android.content.IntentFilter;
 import android.os.Bundle;
-import android.os.CountDownTimer;
 import android.support.v4.app.FragmentManager;
 import android.support.v7.widget.Toolbar;
 import android.view.View;
@@ -14,18 +12,9 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import com.google.android.gms.ads.AdRequest;
-import com.google.android.gms.ads.AdView;
-import com.google.android.gms.common.ConnectionResult;
-import com.google.android.gms.common.GooglePlayServicesUtil;
-import com.google.android.gms.gcm.GcmNetworkManager;
-import com.google.android.gms.gcm.OneoffTask;
-import com.google.android.gms.gcm.PeriodicTask;
-import com.google.android.gms.gcm.Task;
 import com.mikepenz.materialdrawer.Drawer;
 
 import dmax.dialog.SpotsDialog;
-import tech.iotait.asiacup.BaseApp;
 import tech.iotait.asiacup.DataRequests.HttpsHelper;
 import tech.iotait.asiacup.DataRequests.ResponseCallback;
 import tech.iotait.asiacup.R;
@@ -33,14 +22,8 @@ import tech.iotait.asiacup.dialogs.NoInternateAlert;
 import tech.iotait.asiacup.interfaces.ClickFromDialog;
 import tech.iotait.asiacup.interfaces.ConnectionListener;
 import tech.iotait.asiacup.models.count_down.CountDown;
-import tech.iotait.asiacup.preferences.AppPreferences;
-import tech.iotait.asiacup.services.ConnectionService;
-import tech.iotait.asiacup.services.ServiceScheduler;
 import tech.iotait.asiacup.utilities.ConnectionDetector;
-import tech.iotait.asiacup.utilities.Constants;
 import tech.iotait.asiacup.utilities.DrawerUtil;
-
-import static tech.iotait.asiacup.utilities.Constants.PERIODIC_SYNC_TAG;
 
 public class HomeActivity extends BaseActivity implements View.OnClickListener, ResponseCallback<CountDown>, ConnectionListener, ClickFromDialog {
     private Context context;
@@ -75,8 +58,6 @@ public class HomeActivity extends BaseActivity implements View.OnClickListener, 
     private TextView count_down_time;
     private TextView minutes;
     private TextView seconds;
-
-    private ServiceScheduler serviceScheduler;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -117,8 +98,6 @@ public class HomeActivity extends BaseActivity implements View.OnClickListener, 
 
         con = new ConnectionDetector(this, this);
         con.isConnectingToInternet();
-
-        serviceScheduler = ServiceScheduler.newInstance(this);
 
         //-------- admob integration
 //        new BaseApp().bannerAd(this);
@@ -204,12 +183,6 @@ public class HomeActivity extends BaseActivity implements View.OnClickListener, 
         super.onResume();
 //        registerReceiver(br, new IntentFilter(TimerBroadcastService.COUNTDOWN_BR));
 //        showLog("Registered broacast receiver");
-
-        if (serviceScheduler.isEnabled()) {
-            showLog("success result code");
-        } else {
-            showAlertDialog("Network is not Available!");
-        }
     }
 
     @Override
