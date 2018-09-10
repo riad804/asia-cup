@@ -24,7 +24,9 @@ import com.mikepenz.materialdrawer.model.interfaces.IDrawerItem;
 import com.mikepenz.materialdrawer.model.interfaces.IProfile;
 
 import tech.iotait.asiacup.R;
+import tech.iotait.asiacup.activities.HomeActivity;
 import tech.iotait.asiacup.activities.LiveMatchActivity;
+import tech.iotait.asiacup.activities.LiveTvActivity;
 import tech.iotait.asiacup.activities.PointTableGroupActivity;
 import tech.iotait.asiacup.activities.Schedule;
 import tech.iotait.asiacup.activities.TeamListActivity;
@@ -83,43 +85,65 @@ public class DrawerUtil {
         drawer = new DrawerBuilder()
                 .withActivity(activity)
                 .withToolbar(toolbar)
-                .withAccountHeader(header)
+//                .withAccountHeader(header)
                 .withHasStableIds(true)
                 .withActionBarDrawerToggle(true)
                 .withActionBarDrawerToggleAnimated(true)
                 .withCloseOnClick(true)
                 .withSelectedItem(-1)
                 .addDrawerItems(
-//                        new PrimaryDrawerItem().withName("Scan").withIcon(R.drawable.ic_menu_camera).withIdentifier(1).withSelectable(false),
-                        new PrimaryDrawerItem().withName("Team").withIdentifier(1).withSelectable(false),
-                        new PrimaryDrawerItem().withName("Upcoming Match").withIdentifier(2).withSelectable(false),
-                        new PrimaryDrawerItem().withName("Point Table").withIdentifier(3).withSelectable(false),
-                        new PrimaryDrawerItem().withName("Live Score").withIdentifier(4).withSelectable(false),
-                        new PrimaryDrawerItem().withName("Highlights").withIdentifier(5).withSelectable(false),
-                        new PrimaryDrawerItem().withName("Live TV").withIdentifier(6).withSelectable(false)
+                        new PrimaryDrawerItem().withName("").withSelectable(false),
+                        new PrimaryDrawerItem().withName("Home").withIcon(R.drawable.ic_home).withIdentifier(1).withSelectable(true),
+                        new PrimaryDrawerItem().withName("Team").withIcon(R.drawable.team).withIdentifier(2).withSelectable(true),
+                        new PrimaryDrawerItem().withName("Upcoming Match").withIcon(R.drawable.upcoming_match).withIdentifier(3).withSelectable(true),
+                        new PrimaryDrawerItem().withName("Point Table").withIcon(R.drawable.news).withIdentifier(4).withSelectable(true),
+                        new PrimaryDrawerItem().withName("Live Score").withIcon(R.drawable.livescore).withIdentifier(5).withSelectable(true),
+                        new PrimaryDrawerItem().withName("Highlights").withIcon(R.drawable.highlight).withIdentifier(6).withSelectable(true),
+                        new PrimaryDrawerItem().withName("Live TV").withIcon(R.drawable.livetv).withIdentifier(7).withSelectable(true),
+                        new PrimaryDrawerItem().withName("Share").withIcon(R.drawable.ic_share).withIdentifier(8).withSelectable(true),
+                        new PrimaryDrawerItem().withName("About").withIcon(R.drawable.about).withIdentifier(9).withSelectable(true)
                 )
                 .withOnDrawerItemClickListener(new Drawer.OnDrawerItemClickListener() {
                     @Override
                     public boolean onItemClick(View view, int position, IDrawerItem drawerItem) {
                         if (drawerItem != null) {
                             Intent intent = null;
-                            if (drawerItem.getIdentifier() == 1) {
-                                intent = new Intent(view.getContext(), TeamListActivity.class);
-                            } else if (drawerItem.getIdentifier() == 2) {
-                                intent = new Intent(view.getContext(), Schedule.class);
-                            } else if (drawerItem.getIdentifier() == 3) {
-                                intent = new Intent(view.getContext(), PointTableGroupActivity.class);
-                            } else if (drawerItem.getIdentifier() == 4) {
-                                intent = new Intent(view.getContext(), LiveMatchActivity.class);
+                            switch (position){
+                                case 1 :
+                                    intent = new Intent(view.getContext(), HomeActivity.class);
+                                    break;
+                                case 2 :
+                                    intent = new Intent(view.getContext(), TeamListActivity.class);
+                                    break;
+                                case 3 :
+                                    intent = new Intent(view.getContext(), Schedule.class);
+                                    break;
+                                case 4 :
+                                    intent = new Intent(view.getContext(), PointTableGroupActivity.class);
+                                    break;
+                                case 5 :
+                                    intent = new Intent(view.getContext(), LiveMatchActivity.class);
+                                    break;
+                                case 6 :
+                                    intent = new Intent(view.getContext(), HomeActivity.class);
+                                    break;
+                                case 7 :
+                                    intent = new Intent(view.getContext(), LiveTvActivity.class);
+                                    break;
+                                case 8 :
+                                    Intent shareIntent = new Intent();
+                                    shareIntent.setAction(Intent.ACTION_SEND);
+                                    shareIntent.putExtra(Intent.EXTRA_TEXT, "Hey check out my app at: https://play.google.com/store/apps/details?id=" + view.getContext().getPackageName());
+                                    shareIntent.setType("text/plain");
+                                    view.getContext().startActivity(Intent.createChooser(shareIntent, view.getContext().getResources().getText(R.string.send_to)));
+                                    break;
+                                case 9 :
+                                    break;
+                                default :
+                                    break;
                             }
 
 //                            else if (drawerItem.getIdentifier() == 4) {
-//
-//                                Intent shareIntent = new Intent();
-//                                shareIntent.setAction(Intent.ACTION_SEND);
-//                                shareIntent.putExtra(Intent.EXTRA_TEXT, "Hey check out my app at: https://play.google.com/store/apps/details?id=" + view.getContext().getPackageName());
-//                                shareIntent.setType("text/plain");
-////                                view.getContext().startActivity(Intent.createChooser(shareIntent, view.getContext().getResources().getText(R.string.send_to)));
 //
 //                            } else if (drawerItem.getIdentifier() == 5) {
 ////                                Uri uri = Uri.parse("https://play.google.com/store/apps/developer?id=Datatrix+Soft");
@@ -134,7 +158,9 @@ public class DrawerUtil {
 //                            }
 
                             if (intent != null) {
-                                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                                if (position != 7){
+                                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                                }
                                 view.getContext().startActivity(intent);
                             }
                         }

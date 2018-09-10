@@ -81,6 +81,7 @@ public class PlayerListActivity extends BaseActivity implements ResponseCallback
 
         httpsHelper = new HttpsHelper(context);
         loadingDialog = new SpotsDialog.Builder().setContext(this).setTheme(R.style.Custom).build();
+        loadingDialog.setCancelable(false);
         httpsHelper = new HttpsHelper(context);
 
         loadingDialog.show();

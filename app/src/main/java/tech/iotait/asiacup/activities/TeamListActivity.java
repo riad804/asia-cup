@@ -34,6 +34,7 @@ import tech.iotait.asiacup.interfaces.ConnectionListener;
 import tech.iotait.asiacup.models.countryList.Countries;
 import tech.iotait.asiacup.models.countryList.Country;
 import tech.iotait.asiacup.utilities.ConnectionDetector;
+import tech.iotait.asiacup.utilities.DrawerUtil;
 import tech.iotait.asiacup.utilities.WifiConnection;
 import tech.iotait.asiacup.widgets.NoInternateAlert;
 
@@ -57,6 +58,8 @@ public class TeamListActivity extends BaseActivity implements View.OnClickListen
 
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setToolBar(toolbar);
+//        getSupportActionBar().setTitle(R.string.title_history);
+        new DrawerUtil().getDrawer(this, toolbar);
 
         con = new ConnectionDetector(this, this);
         con.isConnectingToInternet();
@@ -72,6 +75,7 @@ public class TeamListActivity extends BaseActivity implements View.OnClickListen
 
         httpsHelper = new HttpsHelper(context);
         loadingDialog = new SpotsDialog.Builder().setContext(this).setTheme(R.style.Custom).build();
+        loadingDialog.setCancelable(false);
 
         loadingDialog.show();
         httpsHelper.getCountryList(this);
@@ -105,24 +109,24 @@ public class TeamListActivity extends BaseActivity implements View.OnClickListen
         countryLists.setAdapter(listAdapter);
     }
 
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        // Inflate the menu; this adds items to the action bar if it is present.
-//        getMenuInflater().inflate(R.menu.menu_add_transaction, menu);
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        int id = item.getItemId();
-
-        switch (id){
-            case android.R.id.home :
-                finish();
-                break;
-        }
-        return super.onOptionsItemSelected(item);
-    }
+//    @Override
+//    public boolean onCreateOptionsMenu(Menu menu) {
+//        // Inflate the menu; this adds items to the action bar if it is present.
+////        getMenuInflater().inflate(R.menu.menu_add_transaction, menu);
+//        return true;
+//    }
+//
+//    @Override
+//    public boolean onOptionsItemSelected(MenuItem item) {
+//        int id = item.getItemId();
+//
+//        switch (id){
+//            case android.R.id.home :
+//                finish();
+//                break;
+//        }
+//        return super.onOptionsItemSelected(item);
+//    }
 
 
     @Override

@@ -127,6 +127,7 @@ public class HomeActivity extends BaseActivity implements View.OnClickListener, 
 
             httpsHelper = new HttpsHelper(context);
             loadingDialog = new SpotsDialog.Builder().setContext(this).setTheme(R.style.Custom).build();
+            loadingDialog.setCancelable(false);
 
 
             loadingDialog.show();
@@ -219,7 +220,7 @@ public class HomeActivity extends BaseActivity implements View.OnClickListener, 
             String gameTime= preferences.getTimeLong();
             String notificationTittle= preferences.getUpcomingMatch();
 
-            showToast(gameTime);
+            showLog(gameTime);
 
             gmtDateFormat.setTimeZone(TimeZone.getTimeZone("GMT"));
             delayNotification = delay(gameTime,gmtDateFormat.format(new Date()));//replace gameTime and notificationTittle as notification dialogue
@@ -391,7 +392,7 @@ public class HomeActivity extends BaseActivity implements View.OnClickListener, 
             e.printStackTrace();
         }
         diff=Long.valueOf(matchTime)-(gmtTimeStamp.getTime()+12*3600000);
-        Toast.makeText(context, gmtTimeStamp.getTime()+""+diff/1000,Toast.LENGTH_LONG).show();
+        showLog(gmtTimeStamp.getTime()+""+diff/1000);
         return diff;
 
     }

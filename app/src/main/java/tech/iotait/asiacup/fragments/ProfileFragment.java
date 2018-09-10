@@ -92,6 +92,7 @@ public class ProfileFragment extends BaseFragment implements ResponseCallback<Pl
 
         httpsHelper = new HttpsHelper(context);
         loadingDialog = new SpotsDialog.Builder().setContext(context).setTheme(R.style.Custom).build();
+        loadingDialog.setCancelable(false);
 
         //----------------
         player_img = view.findViewById(R.id.player_img);
