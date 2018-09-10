@@ -91,12 +91,12 @@ public class DrawerUtil {
                 .withSelectedItem(-1)
                 .addDrawerItems(
 //                        new PrimaryDrawerItem().withName("Scan").withIcon(R.drawable.ic_menu_camera).withIdentifier(1).withSelectable(false),
-                        new PrimaryDrawerItem().withName("Team").withIdentifier(1).withSelectable(true),
-                        new PrimaryDrawerItem().withName("Upcoming Match").withIdentifier(2).withSelectable(true),
-                        new PrimaryDrawerItem().withName("Point Table").withIdentifier(3).withSelectable(true),
-                        new PrimaryDrawerItem().withName("Live Score").withIdentifier(4).withSelectable(true),
-                        new PrimaryDrawerItem().withName("Highlights").withIdentifier(5).withSelectable(true),
-                        new PrimaryDrawerItem().withName("Live TV").withIdentifier(6).withSelectable(true)
+                        new PrimaryDrawerItem().withName("Team").withIdentifier(1).withSelectable(false),
+                        new PrimaryDrawerItem().withName("Upcoming Match").withIdentifier(2).withSelectable(false),
+                        new PrimaryDrawerItem().withName("Point Table").withIdentifier(3).withSelectable(false),
+                        new PrimaryDrawerItem().withName("Live Score").withIdentifier(4).withSelectable(false),
+                        new PrimaryDrawerItem().withName("Highlights").withIdentifier(5).withSelectable(false),
+                        new PrimaryDrawerItem().withName("Live TV").withIdentifier(6).withSelectable(false)
                 )
                 .withOnDrawerItemClickListener(new Drawer.OnDrawerItemClickListener() {
                     @Override

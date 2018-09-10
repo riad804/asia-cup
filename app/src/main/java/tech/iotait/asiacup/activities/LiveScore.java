@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.content.res.Resources;
 import android.os.Bundle;
 import android.os.Handler;
+import android.support.v4.app.FragmentManager;
 import android.view.MotionEvent;
 import android.view.View;
 import android.support.v7.app.AppCompatActivity;
@@ -28,17 +29,26 @@ import retrofit2.Callback;
 import retrofit2.Response;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
+import tech.iotait.asiacup.interfaces.ClickFromDialog;
+import tech.iotait.asiacup.interfaces.ConnectionListener;
 import tech.iotait.asiacup.interfaces.LiveScoreCommentaryService;
 import tech.iotait.asiacup.R;
 import tech.iotait.asiacup.adapters.CommentaryAdapter;
 import tech.iotait.asiacup.models.model_siam.CurrentMatchCommentaryLiveResponse;
+import tech.iotait.asiacup.utilities.ConnectionDetector;
+import tech.iotait.asiacup.utilities.DrawerUtil;
+import tech.iotait.asiacup.utilities.WifiConnection;
+import tech.iotait.asiacup.widgets.NoInternateAlert;
 
-public class LiveScore extends AppCompatActivity{
+public class LiveScore extends AppCompatActivity implements ConnectionListener, ClickFromDialog {
+
+
+    private ConnectionDetector con;
 
     public AlertDialog loadingDialog;
     private int mInterval = 10000; // 5 seconds by default, can be changed later
     private Handler mHandler;
-
+    int flag=0;
     View customView;
     ScrollView scrollViewParent;
     double srStriker=0, srNonStriker=0;
@@ -50,6 +60,7 @@ public class LiveScore extends AppCompatActivity{
     ListView commentaryList;
     private LiveScoreCommentaryService service;
     Context context;
+    boolean focus=true;
 
     String battingTeamName,ballingTeamName;
     ArrayList<String> teamList = new ArrayList<String>(4);
@@ -96,7 +107,14 @@ public class LiveScore extends AppCompatActivity{
 
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
+//        getSupportActionBar().setTitle(R.string.title_history);
+        new DrawerUtil().getDrawer(this, toolbar);
+        con = new ConnectionDetector(this, this);
+        con.isConnectingToInternet();
 
+        if (!con.isConnected()){
+            this.finish();
+        }
 
         try {
 
@@ -111,7 +129,7 @@ public class LiveScore extends AppCompatActivity{
 
         commentaryList = findViewById(R.id.list_commentary);
         scrollViewParent = (ScrollView)findViewById(R.id.scrollViewParent);
-        scrollViewParent.fullScroll(View.FOCUS_UP);
+
         customView = (View)findViewById(R.id.custom_commentary);
 
         commentaryList.setOnTouchListener(new ListView.OnTouchListener() {
@@ -138,6 +156,7 @@ public class LiveScore extends AppCompatActivity{
 
         loadingDialog = new SpotsDialog.Builder().setContext(this).setTheme(R.style.Custom).build();
         loadingDialog.show();
+        loadingDialog.setCancelable(false);
         refresh();
 
         mHandler = new Handler();
@@ -395,6 +414,7 @@ public class LiveScore extends AppCompatActivity{
     }
 
     public void refresh(){
+        flag++;
         Retrofit retrofit=new Retrofit.Builder()
             .baseUrl(baseURL+commeataryDatapath)
             .addConverterFactory(GsonConverterFactory
@@ -504,22 +524,22 @@ public class LiveScore extends AppCompatActivity{
                             nonStrikerBatsmanFourTV.setText("-");
 
                         }
+                        if(focus)
+                            scrollViewParent.fullScroll(ScrollView.FOCUS_UP); //.fullScroll(View.FOCUS_UP);
 
+                        focus=false;
 
                     }catch (Exception e){
                         loadActivity();
                     }
 
-
-
-
                 }
-                else Toast.makeText(LiveScore.this, "Error",
+                else Toast.makeText(LiveScore.this, "Something went wrong...",
                         Toast.LENGTH_LONG).show();
 
                 try{
-
-                    loadingDialog.dismiss();
+                    if (loadingDialog.isShowing())
+                        loadingDialog.dismiss();
                 }catch (Exception e){
                     loadActivity();
                 }
@@ -529,7 +549,10 @@ public class LiveScore extends AppCompatActivity{
             public void onFailure(Call<CurrentMatchCommentaryLiveResponse> call, Throwable t) {
                 showToast("Something went wrong. Check internet connection.");
                 try{
-                    loadActivity();
+                    if(flag==1){
+                        loadActivity();
+                    }
+                if (loadingDialog.isShowing())
                     loadingDialog.dismiss();
 
                 }catch (Exception e){
@@ -552,5 +575,43 @@ public class LiveScore extends AppCompatActivity{
         this.finish();
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        if (!con.isConnected()){
+            showAlertDialog("Connection Error!!");
+        }
+    }
+
+    @Override
+    public void onClickContinue() {
+
+    }
+
+    @Override
+    public void onClickFinish() {
+        this.finish();
+    }
+
+    @Override
+    public void onClickWifiCon() {
+        new WifiConnection(this);
+    }
+
+    @Override
+    public void onConnectionSuccess() {
+    }
+
+    @Override
+    public void onConnectionFail(String errorMsg) {
+        showAlertDialog(errorMsg);
+    }
+
+    private void showAlertDialog(String errorMsg) {
+        FragmentManager fm = getSupportFragmentManager();
+        NoInternateAlert alertDialog = new NoInternateAlert("Alert", errorMsg, this);
+        alertDialog.show(fm, "fragment_alert");
+    }
 
 }

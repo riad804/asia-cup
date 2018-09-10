@@ -1,1247 +1,1264 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
-    android:layout_height="wrap_content"
-    android:layout_width="match_parent"
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
     android:orientation="vertical"
-    xmlns:android="http://schemas.android.com/apk/res/android">
+    android:fitsSystemWindows="true"
+    tools:context=".activities.LiveScore"
+    android:background="@drawable/background">
 
-    <android.support.v7.widget.Toolbar
-        android:id="@+id/toolbar"
-        android:layout_gravity="top"
-        android:minHeight="?attr/actionBarSize"
-        app:theme="@style/TransparentToolbar"
+    <android.support.design.widget.AppBarLayout
+        android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/colorPrimary"/>
+        android:layout_height="wrap_content">
 
-    <ScrollView
+        <android.support.v7.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="?attr/colorPrimary"
+            app:popupTheme="@style/AppTheme.PopupOverlay"
+            app:theme="@style/TransparentToolbar"
+            app:layout_scrollFlags="scroll|enterAlways" />
+
+    </android.support.design.widget.AppBarLayout>
+
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:id="@+id/scrollViewParent"
-        android:background="@drawable/background">
-
-        <LinearLayout
-            android:layout_width="fill_parent"
-            android:layout_height="match_parent"
-            android:layout_margin="5dp"
-            android:orientation="vertical"
-            android:gravity="center">
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="10dp">
-
-            </LinearLayout>
+        android:layout_height="wrap_content">
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/scrollViewParent">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="100dp"
-                android:orientation="horizontal"
-                android:weightSum="3">
-                <LinearLayout
-                    android:layout_weight="1"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:orientation="vertical"
-                    android:gravity="center">
-                    <ImageView
-                        android:layout_width="70dp"
-                        android:layout_height="70dp"
-                        android:id="@+id/team1logoIVID"
-                        android:src="@drawable/otherteam"/>
-                    <TextView
-                        android:paddingTop="5dp"
-                        android:layout_width="wrap_content"
-                        android:layout_height="30dp"
-                        android:id="@+id/team1nameTVID"
-                        android:gravity="center"
-                        android:textStyle="bold"
-                        android:textSize="20sp"
-                        android:textColor="#ffffff"
-                        android:text="@string/batting_team"/>
-
-                </LinearLayout>
-                <LinearLayout
-                    android:layout_weight="1"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:orientation="vertical"
-                    android:gravity="center">
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="15dp">
-
-                    </View>
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="VS"
-                        android:gravity="center"
-                        android:textStyle="bold"
-                        android:textSize="25sp"
-                        android:textColor="#f9c339"/>
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:id="@+id/matchTypeTVID"
-                        android:text="---"
-                        android:gravity="center"
-                        android:textStyle="bold"
-                        android:textSize="20sp"
-                        android:textColor="#ffffff"/>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/match_date"
-                        android:id="@+id/dateOfMatechTVID"
-                        android:gravity="center"
-                        android:textStyle="bold"
-                        android:textSize="15sp"
-                        android:textColor="#ffffff"/>
-
-                </LinearLayout>
-                <LinearLayout
-                    android:layout_weight="1"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:orientation="vertical"
-                    android:gravity="center">
-                    <ImageView
-                        android:layout_width="70dp"
-                        android:layout_height="70dp"
-                        android:id="@+id/team2logoIVID"
-                        android:src="@drawable/otherteam"/>
-                    <TextView
-                        android:paddingTop="5dp"
-                        android:layout_width="wrap_content"
-                        android:layout_height="30dp"
-                        android:id="@+id/team2nameTVID"
-                        android:gravity="center"
-                        android:textStyle="bold"
-                        android:textSize="20sp"
-                        android:textColor="#ffffff"
-                        android:text="@string/batting_team"/>
-
-                </LinearLayout>
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="10dp">
-
-            </LinearLayout>
-
-            <View
-                android:layout_width="250dp"
-                android:layout_height="2dp"
-                android:background="#f77f00">
-
-            </View>
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="180dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="5dp"
                 android:orientation="vertical"
-                android:gravity="center"
-                android:weightSum="10">
-                <View
+                android:gravity="center">
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1">
+                    android:layout_height="10dp">
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="100dp"
+                    android:orientation="horizontal"
+                    android:weightSum="3">
+                    <LinearLayout
+                        android:layout_weight="1"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:gravity="center">
+                        <ImageView
+                            android:layout_width="70dp"
+                            android:layout_height="70dp"
+                            android:id="@+id/team1logoIVID"
+                            android:src="@drawable/otherteam"/>
+                        <TextView
+                            android:paddingTop="5dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="30dp"
+                            android:id="@+id/team1nameTVID"
+                            android:gravity="center"
+                            android:textStyle="bold"
+                            android:textSize="20sp"
+                            android:textColor="#ffffff"
+                            android:text="@string/batting_team"/>
+
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_weight="1"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:gravity="center">
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="15dp">
+
+                        </View>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="VS"
+                            android:gravity="center"
+                            android:textStyle="bold"
+                            android:textSize="25sp"
+                            android:textColor="#f9c339"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:id="@+id/matchTypeTVID"
+                            android:text="---"
+                            android:gravity="center"
+                            android:textStyle="bold"
+                            android:textSize="20sp"
+                            android:textColor="#ffffff"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/match_date"
+                            android:id="@+id/dateOfMatechTVID"
+                            android:gravity="center"
+                            android:textStyle="bold"
+                            android:textSize="15sp"
+                            android:textColor="#ffffff"/>
+
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_weight="1"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:gravity="center">
+                        <ImageView
+                            android:layout_width="70dp"
+                            android:layout_height="70dp"
+                            android:id="@+id/team2logoIVID"
+                            android:src="@drawable/otherteam"/>
+                        <TextView
+                            android:paddingTop="5dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="30dp"
+                            android:id="@+id/team2nameTVID"
+                            android:gravity="center"
+                            android:textStyle="bold"
+                            android:textSize="20sp"
+                            android:textColor="#ffffff"
+                            android:text="@string/batting_team"/>
+
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="10dp">
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="250dp"
+                    android:layout_height="2dp"
+                    android:background="#f77f00">
 
                 </View>
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="6"
-                    android:paddingLeft="5dp"
-                    android:orientation="horizontal"
-                    android:weightSum="6">
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="3.5"
-                        android:weightSum="4"
-                        android:orientation="vertical">
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"
-                            android:id="@+id/batingTeamNameTVID"
-                            android:text="@string/empty_3"
-                            android:textStyle="bold"
-                            android:textSize="20sp"
-                            android:textColor="#ff0000"/>
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"
-                            android:text="@string/batting_team_score"
-                            android:id="@+id/battingTeamTVID"
-                            android:textStyle="bold"
-                            android:textSize="20sp"
-                            android:textColor="#f9c339"/>
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"
-                            android:text="@string/empty_2"
-                            android:id="@+id/overTVID"
-                            android:textStyle="bold"
-                            android:textSize="20sp"
-                            android:textColor="#f9c339"/>
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"
-                            android:text="Target: ---"
-                            android:id="@+id/targetTVID"
-                            android:textStyle="bold"
-                            android:textSize="20sp"
-                            android:textColor="#f9c339"/>
-
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
+                    android:layout_height="180dp"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:weightSum="10">
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
                         android:layout_weight="1">
 
+                    </View>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="6"
+                        android:paddingLeft="5dp"
+                        android:orientation="horizontal"
+                        android:weightSum="6">
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="3.5"
+                            android:weightSum="4"
+                            android:orientation="vertical">
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1"
+                                android:id="@+id/batingTeamNameTVID"
+                                android:text="@string/empty_3"
+                                android:textStyle="bold"
+                                android:textSize="20sp"
+                                android:textColor="#ff0000"/>
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1"
+                                android:text="@string/batting_team_score"
+                                android:id="@+id/battingTeamTVID"
+                                android:textStyle="bold"
+                                android:textSize="20sp"
+                                android:textColor="#f9c339"/>
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1"
+                                android:text="@string/empty_2"
+                                android:id="@+id/overTVID"
+                                android:textStyle="bold"
+                                android:textSize="20sp"
+                                android:textColor="#f9c339"/>
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1"
+                                android:text="Target: ---"
+                                android:id="@+id/targetTVID"
+                                android:textStyle="bold"
+                                android:textSize="20sp"
+                                android:textColor="#f9c339"/>
+
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1">
+
+
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1.5"
+                            android:orientation="vertical"
+                            android:gravity="right"
+                            android:paddingRight="5dp">
+
+                            <TextView
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:id="@+id/crTVID"
+                                android:background="@drawable/texview_design"
+                                android:text="@string/cr"
+                                android:gravity="center"
+                                android:textStyle="bold"
+                                android:textColor="#11af2b"/>
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="5dp">
+
+                            </View>
+
+                            <TextView
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:id="@+id/rrTVID"
+                                android:background="@drawable/texview_design"
+                                android:text="@string/rr"
+                                android:gravity="center"
+                                android:textStyle="bold"
+                                android:textColor="#11af2b"/>
+
+
+
+                        </LinearLayout>
 
 
                     </LinearLayout>
-
                     <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1.5"
-                        android:orientation="vertical"
-                        android:gravity="right"
-                        android:paddingRight="5dp">
-
-                        <TextView
-                            android:layout_width="50dp"
-                            android:layout_height="50dp"
-                            android:id="@+id/crTVID"
-                            android:background="@drawable/texview_design"
-                            android:text="@string/cr"
-                            android:gravity="center"
-                            android:textStyle="bold"
-                            android:textColor="#11af2b"/>
-
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="2"
+                        android:layout_gravity="center"
+                        android:orientation="vertical">
                         <View
                             android:layout_width="match_parent"
                             android:layout_height="5dp">
 
                         </View>
-
                         <TextView
-                            android:layout_width="50dp"
-                            android:layout_height="50dp"
-                            android:id="@+id/rrTVID"
-                            android:background="@drawable/texview_design"
-                            android:text="@string/rr"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
                             android:gravity="center"
+                            android:text="@string/game_summery"
+                            android:id="@+id/gameStatusTVID"
                             android:textStyle="bold"
+                            android:textSize="18sp"
                             android:textColor="#11af2b"/>
 
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:gravity="center">
+                        <View
+                            android:layout_width="250dp"
+                            android:layout_height="2dp"
+                            android:background="#f77f00">
 
-
+                        </View>
                     </LinearLayout>
 
-
                 </LinearLayout>
+
+
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="2"
-                    android:layout_gravity="center"
-                    android:orientation="vertical">
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="5dp">
-
-                    </View>
+                    android:layout_height="40dp"
+                    android:orientation="horizontal"
+                    android:paddingLeft="5dp"
+                    android:paddingRight="5dp">
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:text="@string/game_summery"
-                        android:id="@+id/gameStatusTVID"
+                        android:layout_width="90dp"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:text="Last Balls: "
                         android:textStyle="bold"
                         android:textSize="18sp"
-                        android:textColor="#11af2b"/>
+                        android:textColor="#f9c339"/>
 
-                </LinearLayout>
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
-                    android:gravity="center">
-                    <View
-                        android:layout_width="250dp"
-                        android:layout_height="2dp"
-                        android:background="#f77f00">
-
-                    </View>
-                </LinearLayout>
-
-            </LinearLayout>
-
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="40dp"
-                android:orientation="horizontal"
-                android:paddingLeft="5dp"
-                android:paddingRight="5dp">
-                <TextView
-                    android:layout_width="90dp"
-                    android:layout_height="match_parent"
-                    android:gravity="center_vertical"
-                    android:text="Last Balls: "
-                    android:textStyle="bold"
-                    android:textSize="18sp"
-                    android:textColor="#f9c339"/>
-
-                <HorizontalScrollView
-                    android:layout_width="fill_parent"
-                    android:layout_height="30dp"
-                    android:scrollbars="horizontal"
-                    android:layout_gravity="center">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:layout_width="30dp"
-                            android:layout_height="match_parent"
-                            android:background="@drawable/texview_design_circular_ball"
-                            android:text="@string/run_by_ball"
-                            android:gravity="center"
-                            android:textStyle="bold"
-                            android:textColor="#f9c339"
-                            android:id="@+id/ball1"/>
-                        <View
-                            android:layout_width="5dp"
-                            android:layout_height="30dp">
-                        </View>
-                        <TextView
-                            android:layout_width="30dp"
-                            android:layout_height="match_parent"
-                            android:background="@drawable/texview_design_circular_ball"
-                            android:text="@string/run_by_ball"
-                            android:gravity="center"
-                            android:textStyle="bold"
-                            android:textColor="#f9c339"
-                            android:id="@+id/ball2"/>
-                        <View
-                            android:layout_width="5dp"
-                            android:layout_height="30dp">
-                        </View>
-                        <TextView
-                            android:layout_width="30dp"
-                            android:layout_height="match_parent"
-                            android:background="@drawable/texview_design_circular_ball"
-                            android:text="@string/run_by_ball"
-                            android:gravity="center"
-                            android:textStyle="bold"
-                            android:textColor="#f9c339"
-                            android:id="@+id/ball3"/>
-                        <View
-                            android:layout_width="5dp"
-                            android:layout_height="30dp">
-                        </View>
-                        <TextView
-                            android:layout_width="30dp"
-                            android:layout_height="match_parent"
-                            android:background="@drawable/texview_design_circular_ball"
-                            android:text="@string/run_by_ball"
-                            android:gravity="center"
-                            android:textStyle="bold"
-                            android:textColor="#f9c339"
-                            android:id="@+id/ball4"/>
-                        <View
-                            android:layout_width="5dp"
-                            android:layout_height="30dp">
-                        </View>
-                        <TextView
-                            android:layout_width="30dp"
-                            android:layout_height="match_parent"
-                            android:background="@drawable/texview_design_circular_ball"
-                            android:text="@string/run_by_ball"
-                            android:gravity="center"
-                            android:textStyle="bold"
-                            android:textColor="#f9c339"
-                            android:id="@+id/ball5"/>
-                        <View
-                            android:layout_width="5dp"
-                            android:layout_height="30dp">
-                        </View>
-                        <TextView
-                            android:layout_width="30dp"
-                            android:layout_height="match_parent"
-                            android:background="@drawable/texview_design_circular_ball"
-                            android:text="@string/run_by_ball"
-                            android:gravity="center"
-                            android:textStyle="bold"
-                            android:textColor="#f9c339"
-                            android:id="@+id/ball6"/>
-                        <View
-                            android:layout_width="5dp"
-                            android:layout_height="30dp">
-                        </View>
-                        <TextView
-                            android:layout_width="30dp"
-                            android:layout_height="match_parent"
-                            android:background="@drawable/texview_design_circular_ball"
-                            android:text="@string/run_by_ball"
-                            android:gravity="center"
-                            android:textStyle="bold"
-                            android:textColor="#f9c339"
-                            android:id="@+id/ball7"/>
-                        <View
-                            android:layout_width="5dp"
-                            android:layout_height="30dp">
-                        </View>
-                        <TextView
-                            android:layout_width="30dp"
-                            android:layout_height="match_parent"
-                            android:background="@drawable/texview_design_circular_ball"
-                            android:text="@string/run_by_ball"
-                            android:gravity="center"
-                            android:textStyle="bold"
-                            android:textColor="#f9c339"
-                            android:id="@+id/ball8"/>
-                        <View
-                            android:layout_width="5dp"
-                            android:layout_height="30dp">
-                        </View>
-                        <TextView
-                            android:layout_width="30dp"
-                            android:layout_height="match_parent"
-                            android:background="@drawable/texview_design_circular_ball"
-                            android:text="@string/run_by_ball"
-                            android:gravity="center"
-                            android:textStyle="bold"
-                            android:textColor="#f9c339"
-                            android:id="@+id/ball9"/>
-                        <View
-                            android:layout_width="5dp"
-                            android:layout_height="30dp">
-                        </View>
-                        <TextView
-                            android:layout_width="30dp"
-                            android:layout_height="match_parent"
-                            android:background="@drawable/texview_design_circular_ball"
-                            android:text="@string/run_by_ball"
-                            android:gravity="center"
-                            android:textStyle="bold"
-                            android:textColor="#f9c339"
-                            android:id="@+id/ball10"/>
-                        <View
-                            android:layout_width="5dp"
-                            android:layout_height="30dp">
-                        </View>
-                        <TextView
-                            android:layout_width="30dp"
-                            android:layout_height="match_parent"
-                            android:background="@drawable/texview_design_circular_ball"
-                            android:text="@string/run_by_ball"
-                            android:gravity="center"
-                            android:textStyle="bold"
-                            android:textColor="#f9c339"
-                            android:id="@+id/ball11"/>
-                        <View
-                            android:layout_width="5dp"
-                            android:layout_height="30dp">
-                        </View>
-                        <TextView
-                            android:layout_width="30dp"
-                            android:layout_height="match_parent"
-                            android:background="@drawable/texview_design_circular_ball"
-                            android:text="@string/run_by_ball"
-                            android:gravity="center"
-                            android:textStyle="bold"
-                            android:textColor="#f9c339"
-                            android:id="@+id/ball12"/>
-                        <View
-                            android:layout_width="5dp"
-                            android:layout_height="30dp">
-                        </View>
-                        <TextView
-                            android:layout_width="30dp"
-                            android:layout_height="match_parent"
-                            android:background="@drawable/texview_design_circular_ball"
-                            android:text="@string/run_by_ball"
-                            android:gravity="center"
-                            android:textStyle="bold"
-                            android:textColor="#f9c339"
-                            android:id="@+id/ball13"/>
-
-                    </LinearLayout>
-
-                </HorizontalScrollView>
-            </LinearLayout>
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="5dp">
-
-            </View>
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="250dp">
-                <android.support.v7.widget.CardView
-                    xmlns:card_view="http://schemas.android.com/apk/res-auto"
-                    android:id="@+id/card_view_top"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    card_view:cardCornerRadius="10dp"
-                    card_view:cardBackgroundColor="#05101b"
-                    card_view:cardElevation="4dp"
-                    card_view:cardMaxElevation="6dp"
-                    >
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:weightSum="17"
-                        android:orientation="vertical"
+                    <HorizontalScrollView
+                        android:layout_width="fill_parent"
+                        android:layout_height="30dp"
+                        android:scrollbars="horizontal"
                         android:layout_gravity="center">
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="0dp"
-                            android:layout_weight="1">
 
-                        </View>
                         <LinearLayout
                             android:layout_width="match_parent"
-                            android:layout_height="0dp"
-                            android:layout_weight="8"
-                            android:weightSum="35"
+                            android:layout_height="match_parent"
                             android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="30dp"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/texview_design_circular_ball"
+                                android:text="@string/run_by_ball"
+                                android:gravity="center"
+                                android:textStyle="bold"
+                                android:textColor="#f9c339"
+                                android:id="@+id/ball1"/>
                             <View
-                                android:layout_width="0dp"
-                                android:layout_height="match_parent"
-                                android:layout_weight="1">
-
+                                android:layout_width="5dp"
+                                android:layout_height="30dp">
                             </View>
-                            <LinearLayout
-                                android:layout_width="0dp"
+                            <TextView
+                                android:layout_width="30dp"
                                 android:layout_height="match_parent"
-                                android:layout_weight="12"
-                                android:weightSum="20"
-                                android:orientation="vertical">
-                                <TextView
-                                    android:layout_width="match_parent"
-                                    android:layout_height="0dp"
-                                    android:layout_weight="6"
-                                    android:text="Batsman"
-                                    android:gravity="center_vertical"
-                                    android:textStyle="bold"
-                                    android:textSize="18sp"
-                                    android:textColor="#f9c339"/>
-                                <View
-                                    android:layout_width="match_parent"
-                                    android:layout_height="0dp"
-                                    android:layout_weight="1"></View>
-                                <TextView
-                                    android:layout_width="match_parent"
-                                    android:layout_height="0dp"
-                                    android:layout_weight="6"
-                                    android:gravity="center_vertical"
-                                    android:id="@+id/batsmanStrikerTVID"
-                                    android:text="@string/empty_player"
-                                    android:textStyle="bold"
-                                    android:textSize="15sp"
-                                    android:textColor="#ffffff"/>
-                                <View
-                                    android:layout_width="match_parent"
-                                    android:layout_height="0dp"
-                                    android:layout_weight="1">
-
-                                </View>
-                                <TextView
-                                    android:layout_width="match_parent"
-                                    android:layout_height="0dp"
-                                    android:layout_weight="6"
-                                    android:id="@+id/batsmanNonStrikerTVID"
-                                    android:gravity="center_vertical"
-                                    android:text="@string/empty_player"
-                                    android:textStyle="bold"
-                                    android:textSize="15sp"
-                                    android:textColor="#ffffff"/>
-
-                            </LinearLayout>
+                                android:background="@drawable/texview_design_circular_ball"
+                                android:text="@string/run_by_ball"
+                                android:gravity="center"
+                                android:textStyle="bold"
+                                android:textColor="#f9c339"
+                                android:id="@+id/ball2"/>
                             <View
-                                android:layout_width="0dp"
-                                android:layout_height="match_parent"
-                                android:layout_weight="1">
-
+                                android:layout_width="5dp"
+                                android:layout_height="30dp">
                             </View>
-
-                            <LinearLayout
-                                android:layout_width="0dp"
+                            <TextView
+                                android:layout_width="30dp"
                                 android:layout_height="match_parent"
-                                android:layout_weight="20"
-                                android:weightSum="44"
-                                android:orientation="horizontal">
-
-                                <LinearLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight="8"
-                                    android:weightSum="20"
-                                    android:orientation="vertical">
-                                    <TextView
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="6"
-                                        android:background="#757575"
-                                        android:text="@string/batsman_r"
-                                        android:textStyle="bold"
-                                        android:textSize="15sp"
-                                        android:textColor="@color/colorTableTextHeader"
-                                        android:gravity="center"/>
-                                    <View
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="1">
-
-                                    </View>
-                                    <TextView
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="6"
-                                        android:background="#757575"
-                                        android:id="@+id/runStrikerBatsmanTVID"
-                                        android:text="@string/empty_stat"
-                                        android:textStyle="bold"
-                                        android:textSize="15sp"
-                                        android:textColor="#ffffff"
-                                        android:gravity="center"/>
-                                    <View
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="1">
-
-                                    </View>
-                                    <TextView
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="6"
-                                        android:background="#757575"
-                                        android:id="@+id/runNonStrikerBatsmanTVID"
-                                        android:text="@string/empty_stat"
-                                        android:textStyle="bold"
-                                        android:textSize="15sp"
-                                        android:textColor="#ffffff"
-                                        android:gravity="center"/>
-
-                                </LinearLayout>
-                                <View
-                                    android:layout_width="0dp"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight="1">
-
-                                </View>
-
-
-                                <LinearLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight="8"
-                                    android:weightSum="20"
-                                    android:orientation="vertical">
-                                    <TextView
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="6"
-                                        android:background="#757575"
-                                        android:text="@string/batsman_b"
-                                        android:textStyle="bold"
-                                        android:textSize="15sp"
-                                        android:textColor="@color/colorTableTextHeader"
-                                        android:gravity="center"/>
-                                    <View
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="1">
-
-                                    </View>
-                                    <TextView
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="6"
-                                        android:background="#757575"
-                                        android:id="@+id/ballStrikerBatsmanTVID"
-                                        android:text="@string/empty_stat"
-                                        android:textStyle="bold"
-                                        android:textSize="15sp"
-                                        android:textColor="#ffffff"
-                                        android:gravity="center"/>
-                                    <View
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="1">
-
-                                    </View>
-                                    <TextView
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="6"
-                                        android:background="#757575"
-                                        android:text="@string/empty_stat"
-                                        android:id="@+id/ballNonStrikerBatsmanTVID"
-                                        android:textStyle="bold"
-                                        android:textSize="15sp"
-                                        android:textColor="#ffffff"
-                                        android:gravity="center"/>
-
-                                </LinearLayout>
-                                <View
-                                    android:layout_width="0dp"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight="1">
-
-                                </View>
-
-
-                                <LinearLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight="6.5"
-                                    android:weightSum="20"
-                                    android:orientation="vertical">
-                                    <TextView
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="6"
-                                        android:background="#757575"
-                                        android:text="@string/batsman_4"
-                                        android:textStyle="bold"
-                                        android:textSize="15sp"
-                                        android:textColor="@color/colorTableTextHeader"
-                                        android:gravity="center"/>
-                                    <View
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="1">
-
-                                    </View>
-                                    <TextView
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="6"
-                                        android:background="#757575"
-                                        android:text="@string/empty_stat"
-                                        android:textStyle="bold"
-                                        android:id="@+id/strikerBatsmanFourTVID"
-                                        android:textSize="15sp"
-                                        android:textColor="#ffffff"
-                                        android:gravity="center"/>
-                                    <View
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="1">
-
-                                    </View>
-                                    <TextView
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="6"
-                                        android:background="#757575"
-                                        android:text="@string/empty_stat"
-                                        android:id="@+id/nonStrikerBatsmanFourTVID"
-                                        android:textStyle="bold"
-                                        android:textSize="15sp"
-                                        android:textColor="#ffffff"
-                                        android:gravity="center"/>
-
-                                </LinearLayout>
-                                <View
-                                    android:layout_width="0dp"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight="1">
-
-                                </View>
-
-                                <LinearLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight="6.5"
-                                    android:weightSum="20"
-                                    android:orientation="vertical">
-                                    <TextView
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="6"
-                                        android:background="#757575"
-                                        android:text="@string/batsman_6"
-                                        android:textStyle="bold"
-                                        android:textSize="15sp"
-                                        android:textColor="@color/colorTableTextHeader"
-                                        android:gravity="center"/>
-                                    <View
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="1">
-
-                                    </View>
-                                    <TextView
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="6"
-                                        android:background="#757575"
-                                        android:text="@string/empty_stat"
-                                        android:textStyle="bold"
-                                        android:id="@+id/strikerBatsmanSixTVID"
-                                        android:textSize="15sp"
-                                        android:textColor="#ffffff"
-                                        android:gravity="center"/>
-                                    <View
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="1">
-
-                                    </View>
-                                    <TextView
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="6"
-                                        android:background="#757575"
-                                        android:text="@string/empty_stat"
-                                        android:textStyle="bold"
-                                        android:id="@+id/nonStrikerBatsmanSixTVID"
-                                        android:textSize="15sp"
-                                        android:textColor="#ffffff"
-                                        android:gravity="center"/>
-
-                                </LinearLayout>
-                                <View
-                                    android:layout_width="0dp"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight="1">
-
-                                </View>
-
-                                <LinearLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight="11"
-                                    android:weightSum="20"
-                                    android:orientation="vertical">
-                                    <TextView
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="6"
-                                        android:background="#757575"
-                                        android:text="@string/batsman_sr"
-                                        android:textStyle="bold"
-                                        android:textSize="15sp"
-                                        android:textColor="@color/colorTableTextHeader"
-                                        android:gravity="center"/>
-                                    <View
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="1">
-
-                                    </View>
-                                    <TextView
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="6"
-                                        android:background="#757575"
-                                        android:id="@+id/strikerBatsmanSRTVID"
-                                        android:text="@string/empty_stat"
-                                        android:textStyle="bold"
-                                        android:textSize="15sp"
-                                        android:textColor="#ffffff"
-                                        android:gravity="center"/>
-                                    <View
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="1">
-
-                                    </View>
-                                    <TextView
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="6"
-                                        android:background="#757575"
-                                        android:text="@string/empty_stat"
-                                        android:id="@+id/nonStrikerBatsmanSRTVID"
-                                        android:textStyle="bold"
-                                        android:textSize="15sp"
-                                        android:textColor="#ffffff"
-                                        android:gravity="center"/>
-
-                                </LinearLayout>
-                                <View
-                                    android:layout_width="0dp"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight="1">
-
-                                </View>
-
-                            </LinearLayout>
-
+                                android:background="@drawable/texview_design_circular_ball"
+                                android:text="@string/run_by_ball"
+                                android:gravity="center"
+                                android:textStyle="bold"
+                                android:textColor="#f9c339"
+                                android:id="@+id/ball3"/>
                             <View
-                                android:layout_width="0dp"
-                                android:layout_height="match_parent"
-                                android:layout_weight="1">
-
+                                android:layout_width="5dp"
+                                android:layout_height="30dp">
                             </View>
+                            <TextView
+                                android:layout_width="30dp"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/texview_design_circular_ball"
+                                android:text="@string/run_by_ball"
+                                android:gravity="center"
+                                android:textStyle="bold"
+                                android:textColor="#f9c339"
+                                android:id="@+id/ball4"/>
+                            <View
+                                android:layout_width="5dp"
+                                android:layout_height="30dp">
+                            </View>
+                            <TextView
+                                android:layout_width="30dp"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/texview_design_circular_ball"
+                                android:text="@string/run_by_ball"
+                                android:gravity="center"
+                                android:textStyle="bold"
+                                android:textColor="#f9c339"
+                                android:id="@+id/ball5"/>
+                            <View
+                                android:layout_width="5dp"
+                                android:layout_height="30dp">
+                            </View>
+                            <TextView
+                                android:layout_width="30dp"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/texview_design_circular_ball"
+                                android:text="@string/run_by_ball"
+                                android:gravity="center"
+                                android:textStyle="bold"
+                                android:textColor="#f9c339"
+                                android:id="@+id/ball6"/>
+                            <View
+                                android:layout_width="5dp"
+                                android:layout_height="30dp">
+                            </View>
+                            <TextView
+                                android:layout_width="30dp"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/texview_design_circular_ball"
+                                android:text="@string/run_by_ball"
+                                android:gravity="center"
+                                android:textStyle="bold"
+                                android:textColor="#f9c339"
+                                android:id="@+id/ball7"/>
+                            <View
+                                android:layout_width="5dp"
+                                android:layout_height="30dp">
+                            </View>
+                            <TextView
+                                android:layout_width="30dp"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/texview_design_circular_ball"
+                                android:text="@string/run_by_ball"
+                                android:gravity="center"
+                                android:textStyle="bold"
+                                android:textColor="#f9c339"
+                                android:id="@+id/ball8"/>
+                            <View
+                                android:layout_width="5dp"
+                                android:layout_height="30dp">
+                            </View>
+                            <TextView
+                                android:layout_width="30dp"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/texview_design_circular_ball"
+                                android:text="@string/run_by_ball"
+                                android:gravity="center"
+                                android:textStyle="bold"
+                                android:textColor="#f9c339"
+                                android:id="@+id/ball9"/>
+                            <View
+                                android:layout_width="5dp"
+                                android:layout_height="30dp">
+                            </View>
+                            <TextView
+                                android:layout_width="30dp"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/texview_design_circular_ball"
+                                android:text="@string/run_by_ball"
+                                android:gravity="center"
+                                android:textStyle="bold"
+                                android:textColor="#f9c339"
+                                android:id="@+id/ball10"/>
+                            <View
+                                android:layout_width="5dp"
+                                android:layout_height="30dp">
+                            </View>
+                            <TextView
+                                android:layout_width="30dp"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/texview_design_circular_ball"
+                                android:text="@string/run_by_ball"
+                                android:gravity="center"
+                                android:textStyle="bold"
+                                android:textColor="#f9c339"
+                                android:id="@+id/ball11"/>
+                            <View
+                                android:layout_width="5dp"
+                                android:layout_height="30dp">
+                            </View>
+                            <TextView
+                                android:layout_width="30dp"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/texview_design_circular_ball"
+                                android:text="@string/run_by_ball"
+                                android:gravity="center"
+                                android:textStyle="bold"
+                                android:textColor="#f9c339"
+                                android:id="@+id/ball12"/>
+                            <View
+                                android:layout_width="5dp"
+                                android:layout_height="30dp">
+                            </View>
+                            <TextView
+                                android:layout_width="30dp"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/texview_design_circular_ball"
+                                android:text="@string/run_by_ball"
+                                android:gravity="center"
+                                android:textStyle="bold"
+                                android:textColor="#f9c339"
+                                android:id="@+id/ball13"/>
 
                         </LinearLayout>
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="0dp"
-                            android:layout_weight="1">
 
-                        </View>
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="0dp"
-                            android:layout_weight="6"
-                            android:weightSum="35"
-                            android:orientation="horizontal">
-                            <View
-                                android:layout_width="0dp"
-                                android:layout_height="match_parent"
-                                android:layout_weight="1">
-
-                            </View>
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="match_parent"
-                                android:layout_weight="12"
-                                android:orientation="vertical"
-                                android:weightSum="19">
-                                <TextView
-                                    android:layout_width="match_parent"
-                                    android:layout_height="0dp"
-                                    android:layout_weight="6"
-                                    android:gravity="center_vertical"
-                                    android:text="Bowler"
-                                    android:textStyle="bold"
-                                    android:textSize="18sp"
-                                    android:textColor="#f9c339"/>
-                                <View
-                                    android:layout_width="match_parent"
-                                    android:layout_height="0dp"
-                                    android:layout_weight="1"></View>
-                                <TextView
-                                    android:layout_width="match_parent"
-                                    android:layout_height="0dp"
-                                    android:layout_weight="12"
-                                    android:gravity="center_vertical"
-                                    android:text="@string/empty_player"
-                                    android:id="@+id/nameBowlerTVID"
-                                    android:textStyle="bold"
-                                    android:textSize="15sp"
-                                    android:textColor="#ffffff"/>
-                            </LinearLayout>
-                            <View
-                                android:layout_width="0dp"
-                                android:layout_height="match_parent"
-                                android:layout_weight="1">
-
-                            </View>
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="match_parent"
-                                android:layout_weight="20"
-                                android:weightSum="44"
-                                android:orientation="horizontal">
-
-                                <LinearLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight="8"
-                                    android:weightSum="19"
-                                    android:orientation="vertical">
-                                    <TextView
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="6"
-                                        android:background="#757575"
-                                        android:text="O"
-                                        android:textStyle="bold"
-                                        android:textSize="15sp"
-                                        android:textColor="#f9c339"
-                                        android:gravity="center"/>
-                                    <View
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="1">
-
-                                    </View>
-                                    <TextView
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="12"
-                                        android:background="#757575"
-                                        android:text="@string/empty_stat"
-                                        android:id="@+id/overBowlerTVID"
-                                        android:textStyle="bold"
-                                        android:textSize="15sp"
-                                        android:textColor="#ffffff"
-                                        android:gravity="center"/>
-
-                                </LinearLayout>
-                                <View
-                                    android:layout_width="0dp"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight="1">
-
-                                </View>
-
-                                <LinearLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight="8"
-                                    android:weightSum="19"
-                                    android:orientation="vertical">
-                                    <TextView
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="6"
-                                        android:background="#757575"
-                                        android:text="R"
-                                        android:textStyle="bold"
-                                        android:textSize="15sp"
-                                        android:textColor="#f9c339"
-                                        android:gravity="center"/>
-                                    <View
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="1">
-
-                                    </View>
-                                    <TextView
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="12"
-                                        android:background="#757575"
-                                        android:text="@string/empty_stat"
-                                        android:textStyle="bold"
-                                        android:id="@+id/runGivenBowlerTVID"
-                                        android:textSize="15sp"
-                                        android:textColor="#ffffff"
-                                        android:gravity="center"/>
-
-                                </LinearLayout>
-
-
-
-                                <View
-                                    android:layout_width="0dp"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight="1">
-
-                                </View>
-
-                                <LinearLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight="6.5"
-                                    android:weightSum="19"
-                                    android:orientation="vertical">
-                                    <TextView
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="6"
-                                        android:background="#757575"
-                                        android:text="M"
-                                        android:textStyle="bold"
-                                        android:textSize="15sp"
-                                        android:textColor="#f9c339"
-                                        android:gravity="center"/>
-                                    <View
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="1">
-
-                                    </View>
-                                    <TextView
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="12"
-                                        android:background="#757575"
-                                        android:text="@string/empty_stat"
-                                        android:id="@+id/maidenOverBowlerTVID"
-                                        android:textStyle="bold"
-                                        android:textSize="15sp"
-                                        android:textColor="#ffffff"
-                                        android:gravity="center"/>
-
-                                </LinearLayout>
-
-
-
-                                <View
-                                    android:layout_width="0dp"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight="1">
-
-                                </View>
-
-                                <LinearLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight="6.5"
-                                    android:weightSum="19"
-                                    android:orientation="vertical">
-                                    <TextView
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="6"
-                                        android:background="#757575"
-                                        android:text="W"
-                                        android:textStyle="bold"
-                                        android:textSize="15sp"
-                                        android:textColor="#f9c339"
-                                        android:gravity="center"/>
-                                    <View
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="1">
-
-                                    </View>
-                                    <TextView
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="12"
-                                        android:background="#757575"
-                                        android:text="@string/empty_stat"
-                                        android:id="@+id/wicketTakenBowlerTVID"
-                                        android:textStyle="bold"
-                                        android:textSize="15sp"
-                                        android:textColor="#ffffff"
-                                        android:gravity="center"/>
-
-                                </LinearLayout>
-                                <View
-                                    android:layout_width="0dp"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight="1">
-
-                                </View>
-
-                                <LinearLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight="11"
-                                    android:weightSum="19"
-                                    android:orientation="vertical">
-                                    <TextView
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="6"
-                                        android:background="#757575"
-                                        android:text="ECO"
-                                        android:textStyle="bold"
-                                        android:textSize="15sp"
-                                        android:textColor="#f9c339"
-                                        android:gravity="center"/>
-                                    <View
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="1">
-
-                                    </View>
-                                    <TextView
-                                        android:layout_width="match_parent"
-                                        android:layout_height="0dp"
-                                        android:layout_weight="12"
-                                        android:background="#757575"
-                                        android:id="@+id/ecoBowlerTVID"
-                                        android:text="@string/empty_stat"
-                                        android:textStyle="bold"
-                                        android:textSize="15sp"
-                                        android:textColor="#ffffff"
-                                        android:gravity="center"/>
-
-                                </LinearLayout>
-                                <View
-                                    android:layout_width="0dp"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight="1">
-
-                                </View>
-                            </LinearLayout>
-
-                            <View
-                                android:layout_width="0dp"
-                                android:layout_height="match_parent"
-                                android:layout_weight="1">
-
-                            </View>
-
-                        </LinearLayout>
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="0dp"
-                            android:layout_weight="1">
-
-                        </View>
-
-                    </LinearLayout>
-                </android.support.v7.widget.CardView>
-
-            </LinearLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="25dp">
-            </View>
-
-
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Commentary"
-                android:gravity="center_vertical"
-                android:textStyle="bold"
-                android:textSize="25sp"
-                android:textColor="#ffffff"
-                android:padding="5dp"/>
-
-            <android.support.v7.widget.CardView
-                xmlns:card_view="http://schemas.android.com/apk/res-auto"
-                android:id="@+id/card_view_commentary"
-                android:layout_width="match_parent"
-                android:layout_height="350dp"
-                card_view:cardCornerRadius="10dp"
-                card_view:cardBackgroundColor="#05101b"
-                card_view:cardElevation="4dp"
-                card_view:cardMaxElevation="6dp">
+                    </HorizontalScrollView>
+                </LinearLayout>
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="5dp">
+
+                </View>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="250dp">
+                    <android.support.v7.widget.CardView
+                        xmlns:card_view="http://schemas.android.com/apk/res-auto"
+                        android:id="@+id/card_view_top"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        card_view:cardCornerRadius="10dp"
+                        card_view:cardBackgroundColor="#05101b"
+                        card_view:cardElevation="4dp"
+                        card_view:cardMaxElevation="6dp"
+                        >
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:weightSum="17"
+                            android:orientation="vertical"
+                            android:layout_gravity="center">
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1">
+
+                            </View>
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="8"
+                                android:weightSum="35"
+                                android:orientation="horizontal">
+                                <View
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="1">
+
+                                </View>
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="12"
+                                    android:weightSum="20"
+                                    android:orientation="vertical">
+                                    <TextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="0dp"
+                                        android:layout_weight="6"
+                                        android:text="Batsman"
+                                        android:gravity="center_vertical"
+                                        android:textStyle="bold"
+                                        android:textSize="18sp"
+                                        android:textColor="#f9c339"/>
+                                    <View
+                                        android:layout_width="match_parent"
+                                        android:layout_height="0dp"
+                                        android:layout_weight="1"></View>
+                                    <TextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="0dp"
+                                        android:layout_weight="6"
+                                        android:gravity="center_vertical"
+                                        android:id="@+id/batsmanStrikerTVID"
+                                        android:text="@string/empty_player"
+                                        android:textStyle="bold"
+                                        android:textSize="15sp"
+                                        android:textColor="#ffffff"/>
+                                    <View
+                                        android:layout_width="match_parent"
+                                        android:layout_height="0dp"
+                                        android:layout_weight="1">
+
+                                    </View>
+                                    <TextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="0dp"
+                                        android:layout_weight="6"
+                                        android:id="@+id/batsmanNonStrikerTVID"
+                                        android:gravity="center_vertical"
+                                        android:text="@string/empty_player"
+                                        android:textStyle="bold"
+                                        android:textSize="15sp"
+                                        android:textColor="#ffffff"/>
+
+                                </LinearLayout>
+                                <View
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="1">
+
+                                </View>
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="20"
+                                    android:weightSum="44"
+                                    android:orientation="horizontal">
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="8"
+                                        android:weightSum="20"
+                                        android:orientation="vertical">
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="6"
+                                            android:background="#757575"
+                                            android:text="@string/batsman_r"
+                                            android:textStyle="bold"
+                                            android:textSize="15sp"
+                                            android:textColor="@color/colorTableTextHeader"
+                                            android:gravity="center"/>
+                                        <View
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="1">
+
+                                        </View>
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="6"
+                                            android:background="#757575"
+                                            android:id="@+id/runStrikerBatsmanTVID"
+                                            android:text="@string/empty_stat"
+                                            android:textStyle="bold"
+                                            android:textSize="15sp"
+                                            android:textColor="#ffffff"
+                                            android:gravity="center"/>
+                                        <View
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="1">
+
+                                        </View>
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="6"
+                                            android:background="#757575"
+                                            android:id="@+id/runNonStrikerBatsmanTVID"
+                                            android:text="@string/empty_stat"
+                                            android:textStyle="bold"
+                                            android:textSize="15sp"
+                                            android:textColor="#ffffff"
+                                            android:gravity="center"/>
+
+                                    </LinearLayout>
+                                    <View
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="1">
+
+                                    </View>
+
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="8"
+                                        android:weightSum="20"
+                                        android:orientation="vertical">
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="6"
+                                            android:background="#757575"
+                                            android:text="@string/batsman_b"
+                                            android:textStyle="bold"
+                                            android:textSize="15sp"
+                                            android:textColor="@color/colorTableTextHeader"
+                                            android:gravity="center"/>
+                                        <View
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="1">
+
+                                        </View>
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="6"
+                                            android:background="#757575"
+                                            android:id="@+id/ballStrikerBatsmanTVID"
+                                            android:text="@string/empty_stat"
+                                            android:textStyle="bold"
+                                            android:textSize="15sp"
+                                            android:textColor="#ffffff"
+                                            android:gravity="center"/>
+                                        <View
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="1">
+
+                                        </View>
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="6"
+                                            android:background="#757575"
+                                            android:text="@string/empty_stat"
+                                            android:id="@+id/ballNonStrikerBatsmanTVID"
+                                            android:textStyle="bold"
+                                            android:textSize="15sp"
+                                            android:textColor="#ffffff"
+                                            android:gravity="center"/>
+
+                                    </LinearLayout>
+                                    <View
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="1">
+
+                                    </View>
+
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="6.5"
+                                        android:weightSum="20"
+                                        android:orientation="vertical">
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="6"
+                                            android:background="#757575"
+                                            android:text="@string/batsman_4"
+                                            android:textStyle="bold"
+                                            android:textSize="15sp"
+                                            android:textColor="@color/colorTableTextHeader"
+                                            android:gravity="center"/>
+                                        <View
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="1">
+
+                                        </View>
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="6"
+                                            android:background="#757575"
+                                            android:text="@string/empty_stat"
+                                            android:textStyle="bold"
+                                            android:id="@+id/strikerBatsmanFourTVID"
+                                            android:textSize="15sp"
+                                            android:textColor="#ffffff"
+                                            android:gravity="center"/>
+                                        <View
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="1">
+
+                                        </View>
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="6"
+                                            android:background="#757575"
+                                            android:text="@string/empty_stat"
+                                            android:id="@+id/nonStrikerBatsmanFourTVID"
+                                            android:textStyle="bold"
+                                            android:textSize="15sp"
+                                            android:textColor="#ffffff"
+                                            android:gravity="center"/>
+
+                                    </LinearLayout>
+                                    <View
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="1">
+
+                                    </View>
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="6.5"
+                                        android:weightSum="20"
+                                        android:orientation="vertical">
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="6"
+                                            android:background="#757575"
+                                            android:text="@string/batsman_6"
+                                            android:textStyle="bold"
+                                            android:textSize="15sp"
+                                            android:textColor="@color/colorTableTextHeader"
+                                            android:gravity="center"/>
+                                        <View
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="1">
+
+                                        </View>
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="6"
+                                            android:background="#757575"
+                                            android:text="@string/empty_stat"
+                                            android:textStyle="bold"
+                                            android:id="@+id/strikerBatsmanSixTVID"
+                                            android:textSize="15sp"
+                                            android:textColor="#ffffff"
+                                            android:gravity="center"/>
+                                        <View
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="1">
+
+                                        </View>
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="6"
+                                            android:background="#757575"
+                                            android:text="@string/empty_stat"
+                                            android:textStyle="bold"
+                                            android:id="@+id/nonStrikerBatsmanSixTVID"
+                                            android:textSize="15sp"
+                                            android:textColor="#ffffff"
+                                            android:gravity="center"/>
+
+                                    </LinearLayout>
+                                    <View
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="1">
+
+                                    </View>
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="11"
+                                        android:weightSum="20"
+                                        android:orientation="vertical">
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="6"
+                                            android:background="#757575"
+                                            android:text="@string/batsman_sr"
+                                            android:textStyle="bold"
+                                            android:textSize="15sp"
+                                            android:textColor="@color/colorTableTextHeader"
+                                            android:gravity="center"/>
+                                        <View
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="1">
+
+                                        </View>
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="6"
+                                            android:background="#757575"
+                                            android:id="@+id/strikerBatsmanSRTVID"
+                                            android:text="@string/empty_stat"
+                                            android:textStyle="bold"
+                                            android:textSize="15sp"
+                                            android:textColor="#ffffff"
+                                            android:gravity="center"/>
+                                        <View
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="1">
+
+                                        </View>
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="6"
+                                            android:background="#757575"
+                                            android:text="@string/empty_stat"
+                                            android:id="@+id/nonStrikerBatsmanSRTVID"
+                                            android:textStyle="bold"
+                                            android:textSize="15sp"
+                                            android:textColor="#ffffff"
+                                            android:gravity="center"/>
+
+                                    </LinearLayout>
+                                    <View
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="1">
+
+                                    </View>
+
+                                </LinearLayout>
+
+                                <View
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="1">
+
+                                </View>
+
+                            </LinearLayout>
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1">
+
+                            </View>
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="6"
+                                android:weightSum="35"
+                                android:orientation="horizontal">
+                                <View
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="1">
+
+                                </View>
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="12"
+                                    android:orientation="vertical"
+                                    android:weightSum="19">
+                                    <TextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="0dp"
+                                        android:layout_weight="6"
+                                        android:gravity="center_vertical"
+                                        android:text="Bowler"
+                                        android:textStyle="bold"
+                                        android:textSize="18sp"
+                                        android:textColor="#f9c339"/>
+                                    <View
+                                        android:layout_width="match_parent"
+                                        android:layout_height="0dp"
+                                        android:layout_weight="1"></View>
+                                    <TextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="0dp"
+                                        android:layout_weight="12"
+                                        android:gravity="center_vertical"
+                                        android:text="@string/empty_player"
+                                        android:id="@+id/nameBowlerTVID"
+                                        android:textStyle="bold"
+                                        android:textSize="15sp"
+                                        android:textColor="#ffffff"/>
+                                </LinearLayout>
+                                <View
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="1">
+
+                                </View>
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="20"
+                                    android:weightSum="44"
+                                    android:orientation="horizontal">
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="8"
+                                        android:weightSum="19"
+                                        android:orientation="vertical">
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="6"
+                                            android:background="#757575"
+                                            android:text="O"
+                                            android:textStyle="bold"
+                                            android:textSize="15sp"
+                                            android:textColor="#f9c339"
+                                            android:gravity="center"/>
+                                        <View
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="1">
+
+                                        </View>
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="12"
+                                            android:background="#757575"
+                                            android:text="@string/empty_stat"
+                                            android:id="@+id/overBowlerTVID"
+                                            android:textStyle="bold"
+                                            android:textSize="15sp"
+                                            android:textColor="#ffffff"
+                                            android:gravity="center"/>
+
+                                    </LinearLayout>
+                                    <View
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="1">
+
+                                    </View>
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="8"
+                                        android:weightSum="19"
+                                        android:orientation="vertical">
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="6"
+                                            android:background="#757575"
+                                            android:text="R"
+                                            android:textStyle="bold"
+                                            android:textSize="15sp"
+                                            android:textColor="#f9c339"
+                                            android:gravity="center"/>
+                                        <View
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="1">
+
+                                        </View>
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="12"
+                                            android:background="#757575"
+                                            android:text="@string/empty_stat"
+                                            android:textStyle="bold"
+                                            android:id="@+id/runGivenBowlerTVID"
+                                            android:textSize="15sp"
+                                            android:textColor="#ffffff"
+                                            android:gravity="center"/>
+
+                                    </LinearLayout>
+
+
+
+                                    <View
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="1">
+
+                                    </View>
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="6.5"
+                                        android:weightSum="19"
+                                        android:orientation="vertical">
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="6"
+                                            android:background="#757575"
+                                            android:text="M"
+                                            android:textStyle="bold"
+                                            android:textSize="15sp"
+                                            android:textColor="#f9c339"
+                                            android:gravity="center"/>
+                                        <View
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="1">
+
+                                        </View>
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="12"
+                                            android:background="#757575"
+                                            android:text="@string/empty_stat"
+                                            android:id="@+id/maidenOverBowlerTVID"
+                                            android:textStyle="bold"
+                                            android:textSize="15sp"
+                                            android:textColor="#ffffff"
+                                            android:gravity="center"/>
+
+                                    </LinearLayout>
+
+
+
+                                    <View
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="1">
+
+                                    </View>
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="6.5"
+                                        android:weightSum="19"
+                                        android:orientation="vertical">
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="6"
+                                            android:background="#757575"
+                                            android:text="W"
+                                            android:textStyle="bold"
+                                            android:textSize="15sp"
+                                            android:textColor="#f9c339"
+                                            android:gravity="center"/>
+                                        <View
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="1">
+
+                                        </View>
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="12"
+                                            android:background="#757575"
+                                            android:text="@string/empty_stat"
+                                            android:id="@+id/wicketTakenBowlerTVID"
+                                            android:textStyle="bold"
+                                            android:textSize="15sp"
+                                            android:textColor="#ffffff"
+                                            android:gravity="center"/>
+
+                                    </LinearLayout>
+                                    <View
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="1">
+
+                                    </View>
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="11"
+                                        android:weightSum="19"
+                                        android:orientation="vertical">
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="6"
+                                            android:background="#757575"
+                                            android:text="ECO"
+                                            android:textStyle="bold"
+                                            android:textSize="15sp"
+                                            android:textColor="#f9c339"
+                                            android:gravity="center"/>
+                                        <View
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="1">
+
+                                        </View>
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="0dp"
+                                            android:layout_weight="12"
+                                            android:background="#757575"
+                                            android:id="@+id/ecoBowlerTVID"
+                                            android:text="@string/empty_stat"
+                                            android:textStyle="bold"
+                                            android:textSize="15sp"
+                                            android:textColor="#ffffff"
+                                            android:gravity="center"/>
+
+                                    </LinearLayout>
+                                    <View
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="1">
+
+                                    </View>
+                                </LinearLayout>
+
+                                <View
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="1">
+
+                                </View>
+
+                            </LinearLayout>
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1">
+
+                            </View>
+
+                        </LinearLayout>
+                    </android.support.v7.widget.CardView>
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="25dp">
                 </View>
 
-                <ListView
-                    android:id="@+id/list_commentary"
-                    android:layout_width="fill_parent"
+
+
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:dividerHeight="1dp"
-                    android:focusable="false"
-                    android:focusedByDefault="false"/>
-            </android.support.v7.widget.CardView>
+                    android:text="Commentary"
+                    android:gravity="center"
+                    android:textStyle="bold"
+                    android:textSize="25sp"
+                    android:textColor="#ffffff"
+                    android:padding="5dp"/>
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="30dp">
+                <android.support.v7.widget.CardView
+                    xmlns:card_view="http://schemas.android.com/apk/res-auto"
+                    android:id="@+id/card_view_commentary"
+                    android:layout_width="match_parent"
+                    android:layout_height="350dp"
+                    card_view:cardCornerRadius="10dp"
+                    card_view:cardBackgroundColor="#05101b"
+                    card_view:cardElevation="4dp"
+                    card_view:cardMaxElevation="6dp">
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="5dp">
+                    </View>
 
-            </View>
+                    <ListView
+                        android:id="@+id/list_commentary"
+                        android:layout_width="fill_parent"
+                        android:layout_height="wrap_content"
+                        android:dividerHeight="1dp"
+                        android:focusable="false"
+                        android:focusedByDefault="false"/>
+                </android.support.v7.widget.CardView>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="30dp">
+
+                </View>
 
 
-        </LinearLayout>
-    </ScrollView >
+            </LinearLayout>
+        </ScrollView >
+
+    </LinearLayout>
+
+
 </LinearLayout>

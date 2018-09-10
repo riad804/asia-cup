@@ -1,13 +1,11 @@
 package tech.iotait.asiacup.activities;
 
-import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.net.wifi.WifiManager;
 import android.os.CountDownTimer;
 import android.os.Handler;
 import android.support.v4.app.FragmentManager;
-import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.ProgressBar;
@@ -15,14 +13,10 @@ import android.widget.ProgressBar;
 import java.util.Timer;
 import java.util.TimerTask;
 
-import dmax.dialog.SpotsDialog;
-import tech.iotait.asiacup.DataRequests.HttpsHelper;
-import tech.iotait.asiacup.DataRequests.ResponseCallback;
 import tech.iotait.asiacup.R;
-import tech.iotait.asiacup.dialogs.NoInternateAlert;
+import tech.iotait.asiacup.widgets.NoInternateAlert;
 import tech.iotait.asiacup.interfaces.ClickFromDialog;
 import tech.iotait.asiacup.interfaces.ConnectionListener;
-import tech.iotait.asiacup.models.player.Players;
 import tech.iotait.asiacup.utilities.ConnectionDetector;
 
 public class SplashActivity extends BaseActivity implements ConnectionListener, ClickFromDialog {
@@ -85,6 +79,7 @@ public class SplashActivity extends BaseActivity implements ConnectionListener, 
         new CountDownTimer(10000, 1000) {
             public void onTick(long millisUntilFinished) {
                 showLog("seconds remaining: " + millisUntilFinished / 1000);
+                showToast("Connecting Internet...." + millisUntilFinished / 1000);
             }
             public void onFinish() {
                 if (con.isConnected()){
@@ -102,7 +97,7 @@ public class SplashActivity extends BaseActivity implements ConnectionListener, 
     }
 
     private void splashHandler() {
-        final long period = 50;
+        final long period = 20;
         timer = new Timer();
         timer.schedule(new TimerTask() {
             @Override

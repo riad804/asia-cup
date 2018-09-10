@@ -11,6 +11,7 @@ public class AppPreferences {
     private static final String PID_ID = "pid_id";
     private static final String COUNTRY = "country";
     private static final String COUNTDOWNTIME = "countDownTime";
+    private static final String UPCOMING_MATCH = "Upcoming";
 
     public AppPreferences(Context context) {
         this.context = context;
@@ -40,14 +41,26 @@ public class AppPreferences {
     }
 
 
-    public void setTimeLong(long time) {
+    public void setTimeLong(String time) {
         SharedPreferences.Editor editor = preferences.edit();
-        editor.putLong(COUNTDOWNTIME, time);
+        editor.putString(COUNTDOWNTIME, time);
         editor.apply();
         editor.commit();
     }
 
-    public Long getTimeLong(){
-        return preferences.getLong(COUNTDOWNTIME, 0);
+    public String getTimeLong(){
+        return preferences.getString(COUNTDOWNTIME, "");
+    }
+
+
+    public void setUpcomingMatch(String matches) {
+        SharedPreferences.Editor editor = preferences.edit();
+        editor.putString(UPCOMING_MATCH, matches);
+        editor.apply();
+        editor.commit();
+    }
+
+    public String getUpcomingMatch(){
+        return preferences.getString(UPCOMING_MATCH, "");
     }
 }

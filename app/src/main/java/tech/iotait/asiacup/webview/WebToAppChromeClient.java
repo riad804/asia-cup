@@ -10,6 +10,7 @@ import android.graphics.Color;
 import android.os.Build;
 import android.os.Message;
 import android.support.v4.widget.SwipeRefreshLayout;
+import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.PermissionRequest;
@@ -29,26 +30,20 @@ import tech.iotait.asiacup.utilities.Constants;
  */
 public class WebToAppChromeClient extends WebChromeClient {
 
-    protected Activity activity;
-    protected FrameLayout container;
-    protected WebView popupView;
+    private Activity activity;
+    private FrameLayout container;
+    private WebView popupView;
 
-    protected AdvancedWebView browser;
-    public SwipeRefreshLayout swipeLayout;
-    public ProgressBar progressBar;
+    private AdvancedWebView browser;
+    private SwipeRefreshLayout swipeLayout;
+    private ProgressBar progressBar;
 
-    public View mCustomView;
-    public WebChromeClient.CustomViewCallback mCustomViewCallback;
+    private View mCustomView;
+    private WebChromeClient.CustomViewCallback mCustomViewCallback;
     private int mOriginalSystemUiVisibility;
     private int mOriginalOrientation;
 
-    public WebToAppChromeClient(
-            Activity activity,
-            FrameLayout container,
-            AdvancedWebView browser,
-            SwipeRefreshLayout swipeLayout,
-            ProgressBar progressBar)
-    {
+    public WebToAppChromeClient(Activity activity, FrameLayout container, AdvancedWebView browser, SwipeRefreshLayout swipeLayout, ProgressBar progressBar) {
         super();
         this.activity = activity;
         this.container = container;
@@ -69,8 +64,8 @@ public class WebToAppChromeClient extends WebChromeClient {
         this.popupView.setWebChromeClient(this);
         this.popupView.setWebViewClient(new WebToAppWebClient(this.activity, popupView));
         this.popupView.setLayoutParams(new RelativeLayout.LayoutParams(
-                RelativeLayout.LayoutParams.FILL_PARENT,
-                RelativeLayout.LayoutParams.FILL_PARENT
+                RelativeLayout.LayoutParams.MATCH_PARENT,
+                RelativeLayout.LayoutParams.MATCH_PARENT
         ));
         this.container.addView(this.popupView);
 
@@ -116,7 +111,7 @@ public class WebToAppChromeClient extends WebChromeClient {
 
     @Override
     public void onPermissionRequest(PermissionRequest request) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             request.grant(request.getResources());
         }
     }
@@ -124,24 +119,22 @@ public class WebToAppChromeClient extends WebChromeClient {
     // Setting the title
     @Override
     public void onReceivedTitle(WebView view, String title) {
-        ((LiveTvActivity) activity).setTitle(browser.getTitle());
+        ((LiveTvActivity) this.activity).setTitle(browser.getTitle());
     }
 
     @SuppressWarnings("unused")
     @Override
     public Bitmap getDefaultVideoPoster() {
-        if (activity == null) {
+        if (this.activity == null) {
             return null;
         }
 
-        return BitmapFactory.decodeResource(activity.getApplicationContext().getResources(), R.drawable.vert_loading);
+        return BitmapFactory.decodeResource(this.activity.getApplicationContext().getResources(), R.drawable.vert_loading);
     }
 
     @SuppressLint("InlinedApi")
-    @TargetApi(Build.VERSION_CODES.HONEYCOMB)
     @Override
-    public void onShowCustomView(View view,
-                                 WebChromeClient.CustomViewCallback callback) {
+    public void onShowCustomView(View view, WebChromeClient.CustomViewCallback callback) {
         // if a view already exists then immediately terminate the new one
         if (mCustomView != null) {
             onHideCustomView();
@@ -151,25 +144,27 @@ public class WebToAppChromeClient extends WebChromeClient {
         // 1. Stash the current state
         mCustomView = view;
         mCustomView.setBackgroundColor(Color.BLACK);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.HONEYCOMB) {
-            mOriginalSystemUiVisibility = activity.getWindow()
-                    .getDecorView().getSystemUiVisibility();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            mOriginalSystemUiVisibility = this.activity.getWindow().getDecorView().getSystemUiVisibility();
         }
-        mOriginalOrientation = activity.getRequestedOrientation();
+        mOriginalOrientation = this.activity.getRequestedOrientation();
 
         // 2. Stash the custom view callback
         mCustomViewCallback = callback;
 
         // 3. Add the custom view to the view hierarchy
-        FrameLayout decor = (FrameLayout) activity.getWindow()
-                .getDecorView();
+        FrameLayout decor = (FrameLayout) this.activity.getWindow().getDecorView();
         decor.addView(mCustomView, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT));
 
         // 4. Change the state of the window
-        activity
-                .getWindow()
+//        try {
+//        } catch (Exception e){
+//            Log.e("WebChromeClient", e.getMessage());
+//        }
+
+        this.activity.getWindow()
                 .getDecorView()
                 .setSystemUiVisibility(
                         View.SYSTEM_UI_FLAG_LAYOUT_STABLE
@@ -178,30 +173,25 @@ public class WebToAppChromeClient extends WebChromeClient {
                                 | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
                                 | View.SYSTEM_UI_FLAG_FULLSCREEN
                                 | View.SYSTEM_UI_FLAG_IMMERSIVE);
-        activity
-                .setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
+        this.activity.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
     }
 
-    @TargetApi(Build.VERSION_CODES.HONEYCOMB)
     @Override
     public void onHideCustomView() {
         // 1. Remove the custom view
-        FrameLayout decor = (FrameLayout) activity.getWindow()
-                .getDecorView();
+        FrameLayout decor = (FrameLayout) this.activity.getWindow().getDecorView();
         decor.removeView(mCustomView);
         mCustomView = null;
 
         // 2. Restore the state to it's original form
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.HONEYCOMB) {
-            activity.getWindow().getDecorView()
-                    .setSystemUiVisibility(mOriginalSystemUiVisibility);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            this.activity.getWindow().getDecorView().setSystemUiVisibility(mOriginalSystemUiVisibility);
         }
-        activity.setRequestedOrientation(mOriginalOrientation);
+        this.activity.setRequestedOrientation(mOriginalOrientation);
 
         // 3. Call the custom view callback
         mCustomViewCallback.onCustomViewHidden();
         mCustomViewCallback = null;
-
     }
 
     public View getCustomView(){

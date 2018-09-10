@@ -1,6 +1,7 @@
 package tech.iotait.asiacup.activities;
 
 import android.support.v4.app.FragmentActivity;
+import android.support.v4.app.FragmentManager;
 import android.support.v4.view.PagerAdapter;
 import android.support.v4.view.ViewPager;
 import android.support.v7.app.AppCompatActivity;
@@ -11,8 +12,14 @@ import java.util.ArrayList;
 
 import tech.iotait.asiacup.R;
 import tech.iotait.asiacup.adapters.ScreenSlidePagerAdapter;
+import tech.iotait.asiacup.interfaces.ClickFromDialog;
+import tech.iotait.asiacup.interfaces.ConnectionListener;
+import tech.iotait.asiacup.utilities.ConnectionDetector;
+import tech.iotait.asiacup.utilities.WifiConnection;
+import tech.iotait.asiacup.widgets.NoInternateAlert;
 
-public class ScreenSlidePagerActivity extends FragmentActivity implements ViewPager.OnPageChangeListener {
+public class ScreenSlidePagerActivity extends FragmentActivity implements ViewPager.OnPageChangeListener, ConnectionListener, ClickFromDialog {
+    private ConnectionDetector con;
     private int position;
     private int num_pages;
     private ViewPager mPager;
@@ -26,6 +33,14 @@ public class ScreenSlidePagerActivity extends FragmentActivity implements ViewPa
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_screen_slide_pager);
+
+        con = new ConnectionDetector(this, this);
+        con.isConnectingToInternet();
+
+        if (!con.isConnected()){
+            this.finish();
+        }
+
 
         position = getIntent().getExtras().getInt("position", 0);
         num_pages = getIntent().getExtras().getInt("pages", 0);
@@ -70,5 +85,45 @@ public class ScreenSlidePagerActivity extends FragmentActivity implements ViewPa
     @Override
     public void onPageScrollStateChanged(int i) {
 
+    }
+
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        if (!con.isConnected()){
+            showAlertDialog("Connection Error!!");
+        }
+    }
+
+    @Override
+    public void onClickContinue() {
+
+    }
+
+    @Override
+    public void onClickFinish() {
+        this.finish();
+    }
+
+    @Override
+    public void onClickWifiCon() {
+        new WifiConnection(this);
+    }
+
+    @Override
+    public void onConnectionSuccess() {
+    }
+
+    @Override
+    public void onConnectionFail(String errorMsg) {
+        showAlertDialog(errorMsg);
+    }
+
+    private void showAlertDialog(String errorMsg) {
+        FragmentManager fm = getSupportFragmentManager();
+        NoInternateAlert alertDialog = new NoInternateAlert("Alert", errorMsg, this);
+        alertDialog.show(fm, "fragment_alert");
     }
 }

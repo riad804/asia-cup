@@ -1,4 +1,4 @@
-package tech.iotait.asiacup.dialogs;
+package tech.iotait.asiacup.widgets;
 
 import android.annotation.SuppressLint;
 import android.app.Dialog;
@@ -29,7 +29,7 @@ public class NoInternateAlert extends DialogFragment {
 //        String msg = getArguments().getString("msg");
         AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(getActivity());
         alertDialogBuilder.setTitle(title);
-        alertDialogBuilder.setMessage(msg + "\n\nCross check your internet connectivity and try again.");
+        alertDialogBuilder.setMessage(msg + "\n\nPlease check your internet connectivity and try again.");
         alertDialogBuilder.setPositiveButton("Wifi",  new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
@@ -47,7 +47,7 @@ public class NoInternateAlert extends DialogFragment {
             }
         });
 
-        alertDialogBuilder.setNeutralButton("Cancel", new DialogInterface.OnClickListener() {
+        alertDialogBuilder.setNeutralButton("Continue", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
                 dialog.dismiss();

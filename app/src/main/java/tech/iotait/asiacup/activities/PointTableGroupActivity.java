@@ -5,6 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
+import android.support.v7.widget.Toolbar;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -19,6 +20,7 @@ import retrofit2.converter.gson.GsonConverterFactory;
 import tech.iotait.asiacup.models.model_siam.PointTableResponse;
 import tech.iotait.asiacup.interfaces.PointTableService;
 import tech.iotait.asiacup.R;
+import tech.iotait.asiacup.utilities.DrawerUtil;
 
 public class PointTableGroupActivity extends AppCompatActivity {
 
@@ -38,9 +40,15 @@ public class PointTableGroupActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_point_table_group);
-
         this.context=this;
+
+        Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+//        getSupportActionBar().setTitle(R.string.title_history);
+        new DrawerUtil().getDrawer(this, toolbar);
+
         loadingDialog = new SpotsDialog.Builder().setContext(this).setTheme(R.style.Custom).build();
+        loadingDialog.setCancelable(false);
         loadingDialog.show();
 
         init();
@@ -196,7 +204,8 @@ public class PointTableGroupActivity extends AppCompatActivity {
                             });
                         }
 
-                        loadingDialog.dismiss();
+                        if (loadingDialog.isShowing())
+                            loadingDialog.dismiss();
                     }catch (Exception e){
                         showToast("Something went wrong.");
                         loadActivity();
@@ -208,7 +217,8 @@ public class PointTableGroupActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<PointTableResponse> call, Throwable t) {
-                loadingDialog.dismiss();
+                if (loadingDialog.isShowing())
+                    loadingDialog.dismiss();
                 showToast("Something went wrong. Please check your network.");
                 loadActivity();
 

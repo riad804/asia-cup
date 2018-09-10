@@ -8,6 +8,7 @@ import android.content.Intent;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.net.Uri;
+import android.util.Log;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
@@ -19,11 +20,10 @@ import tech.iotait.asiacup.utilities.Constants;
 
 public class WebToAppWebClient extends WebViewClient {
 
-    Activity activity;
-    WebView browser;
+    private Activity activity;
+    private WebView browser;
 
-    public WebToAppWebClient(Activity activity, WebView browser)
-    {
+    public WebToAppWebClient(Activity activity, WebView browser) {
         super();
         this.activity = activity;
         this.browser = browser;
@@ -34,26 +34,24 @@ public class WebToAppWebClient extends WebViewClient {
         if (urlShouldOpenExternally(url)) {
             // Load new URL Don't override URL Link
             try {
-                view.getContext().startActivity(
-                        new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+                view.getContext().startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
             } catch(ActivityNotFoundException e) {
                 if (url.startsWith("intent://")) {
-                    view.getContext().startActivity(
-                            new Intent(Intent.ACTION_VIEW, Uri.parse(url.replace("intent://", "http://"))));
+                    view.getContext().startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url.replace("intent://", "http://"))));
                 } else {
                     Toast.makeText(activity, activity.getResources().getString(R.string.no_app_message), Toast.LENGTH_LONG).show();
                 }
             }
 
             return true;
-        } else if (url.endsWith(".mp4") || url.endsWith(".avi")
-                || url.endsWith(".flv")) {
+        } else if (url.endsWith(".mp4") || url.endsWith(".avi") || url.endsWith(".flv")) {
             try {
                 Intent intent = new Intent(Intent.ACTION_VIEW);
                 intent.setDataAndType(Uri.parse(url), "video/mp4");
                 view.getContext().startActivity(intent);
             } catch (Exception e) {
                 // error
+                Log.d("Web Client", e.getMessage());
             }
 
             return true;
@@ -64,6 +62,7 @@ public class WebToAppWebClient extends WebViewClient {
                 view.getContext().startActivity(intent);
             } catch (Exception e) {
                 // error
+                Log.d("Web Client", e.getMessage());
             }
 
             return true;
@@ -80,9 +79,9 @@ public class WebToAppWebClient extends WebViewClient {
 
     // handeling errors
     @Override
-    public void onReceivedError(WebView view, int errorCode,
-                                String description, String failingUrl) {
+    public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
 
+        Log.d("Web Client", String.valueOf(errorCode));
         if (hasConnectivity("", false)) {
             AlertDialog.Builder builder = new AlertDialog.Builder(
                     activity);

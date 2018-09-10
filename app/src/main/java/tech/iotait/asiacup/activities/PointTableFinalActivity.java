@@ -3,8 +3,10 @@ package tech.iotait.asiacup.activities;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
+import android.support.v4.app.FragmentManager;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
+import android.support.v7.widget.Toolbar;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -16,11 +18,20 @@ import retrofit2.Callback;
 import retrofit2.Response;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
+import tech.iotait.asiacup.interfaces.ClickFromDialog;
+import tech.iotait.asiacup.interfaces.ConnectionListener;
 import tech.iotait.asiacup.models.model_siam.PointTableResponse;
 import tech.iotait.asiacup.interfaces.PointTableService;
 import tech.iotait.asiacup.R;
+import tech.iotait.asiacup.utilities.ConnectionDetector;
+import tech.iotait.asiacup.utilities.DrawerUtil;
+import tech.iotait.asiacup.utilities.WifiConnection;
+import tech.iotait.asiacup.widgets.NoInternateAlert;
 
-public class PointTableFinalActivity extends AppCompatActivity {
+public class PointTableFinalActivity extends AppCompatActivity implements ConnectionListener, ClickFromDialog {
+
+
+    private ConnectionDetector con;
 
      TextView sf_country1_name, coun1_match, coun1_winn, coun1_lost, coun1_draw, coun1_pt, coun1_nrr;
      TextView sf_country2_name, coun2_match, coun2_winn, coun2_lost, coun2_draw, coun2_pt, coun2_nrr;
@@ -38,8 +49,22 @@ public class PointTableFinalActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_point_table_final);
         this.context=this;
+
+        Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+//        getSupportActionBar().setTitle(R.string.title_history);
+        new DrawerUtil().getDrawer(this, toolbar);
+
+        con = new ConnectionDetector(this, this);
+        con.isConnectingToInternet();
+
+        if (!con.isConnected()){
+            this.finish();
+        }
+
         //loadingDialog = new SpotsDialog(context, R.style.Custom);
         loadingDialog = new SpotsDialog.Builder().setContext(this).setTheme(R.style.Custom).build();
+        loadingDialog.setCancelable(false);
         loadingDialog.show();
         init();
         loadData();
@@ -140,8 +165,8 @@ public class PointTableFinalActivity extends AppCompatActivity {
                         f_team1.setText(items.getItems().get(10).getName());
                         f_team2.setText(items.getItems().get(11).getName());
 
-
-                        loadingDialog.dismiss();
+                        if(loadingDialog.isShowing())
+                            loadingDialog.dismiss();
 
 
 
@@ -165,7 +190,8 @@ public class PointTableFinalActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<PointTableResponse> call, Throwable t) {
-                loadingDialog.dismiss();
+                if(loadingDialog.isShowing())
+                   loadingDialog.dismiss();
                 showToast("Something went wrong. Please check your network.");
                 loadActivity();
 
@@ -186,4 +212,44 @@ public class PointTableFinalActivity extends AppCompatActivity {
         this.startActivity(refresh);
         this.finish();
     }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        if (!con.isConnected()){
+            showAlertDialog("Connection Error!!");
+        }
+    }
+
+    @Override
+    public void onClickContinue() {
+
+    }
+
+    @Override
+    public void onClickFinish() {
+        this.finish();
+    }
+
+    @Override
+    public void onClickWifiCon() {
+        new WifiConnection(this);
+    }
+
+    @Override
+    public void onConnectionSuccess() {
+    }
+
+    @Override
+    public void onConnectionFail(String errorMsg) {
+        showAlertDialog(errorMsg);
+    }
+
+    private void showAlertDialog(String errorMsg) {
+        FragmentManager fm = getSupportFragmentManager();
+        NoInternateAlert alertDialog = new NoInternateAlert("Alert", errorMsg, this);
+        alertDialog.show(fm, "fragment_alert");
+    }
+
 }

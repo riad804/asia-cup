@@ -33,6 +33,7 @@ import android.os.Message;
 import android.support.v4.app.Fragment;
 import android.util.AttributeSet;
 import android.util.Base64;
+import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -214,13 +215,17 @@ public class AdvancedWebView extends WebView {
 		try {
 			((ViewGroup) getParent()).removeView(this);
 		}
-		catch (Exception e) { }
+		catch (Exception e) {
+			Log.d("Advanced Web", e.getMessage());
+		}
 
 		// then try to remove all child views from this view
 		try {
 			removeAllViews();
 		}
-		catch (Exception e) { }
+		catch (Exception e) {
+			Log.d("Advanced Web", e.getMessage());
+		}
 
 		// and finally destroy this view
 		destroy();

@@ -3,6 +3,7 @@ package tech.iotait.asiacup.activities;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.support.v4.app.Fragment;
+import android.support.v4.app.FragmentManager;
 import android.support.v4.app.FragmentTransaction;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
@@ -28,12 +29,19 @@ import tech.iotait.asiacup.RetrofitConfig.DataApi;
 import tech.iotait.asiacup.RetrofitConfig.RetrofitClient;
 import tech.iotait.asiacup.adapters.CountryListAdapter;
 import tech.iotait.asiacup.fragments.TeamListFragment;
+import tech.iotait.asiacup.interfaces.ClickFromDialog;
+import tech.iotait.asiacup.interfaces.ConnectionListener;
 import tech.iotait.asiacup.models.countryList.Countries;
 import tech.iotait.asiacup.models.countryList.Country;
+import tech.iotait.asiacup.utilities.ConnectionDetector;
+import tech.iotait.asiacup.utilities.WifiConnection;
+import tech.iotait.asiacup.widgets.NoInternateAlert;
 
-public class TeamListActivity extends BaseActivity implements View.OnClickListener, ResponseCallback<Countries> {
+public class TeamListActivity extends BaseActivity implements View.OnClickListener, ResponseCallback<Countries>, ConnectionListener, ClickFromDialog {
 
     private Context context;
+    private ConnectionDetector con;
+
     private RecyclerView countryLists;
 
     private HttpsHelper httpsHelper;
@@ -50,6 +58,12 @@ public class TeamListActivity extends BaseActivity implements View.OnClickListen
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setToolBar(toolbar);
 
+        con = new ConnectionDetector(this, this);
+        con.isConnectingToInternet();
+
+        if (!con.isConnected()){
+            this.finish();
+        }
 
         countryLists = findViewById(R.id.countryLists);
 
@@ -109,4 +123,45 @@ public class TeamListActivity extends BaseActivity implements View.OnClickListen
         }
         return super.onOptionsItemSelected(item);
     }
+
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        if (!con.isConnected()){
+            showAlertDialog("Connection Error!!");
+        }
+    }
+
+    @Override
+    public void onClickContinue() {
+
+    }
+
+    @Override
+    public void onClickFinish() {
+        this.finish();
+    }
+
+    @Override
+    public void onClickWifiCon() {
+        new WifiConnection(this);
+    }
+
+    @Override
+    public void onConnectionSuccess() {
+    }
+
+    @Override
+    public void onConnectionFail(String errorMsg) {
+        showAlertDialog(errorMsg);
+    }
+
+    private void showAlertDialog(String errorMsg) {
+        FragmentManager fm = getSupportFragmentManager();
+        NoInternateAlert alertDialog = new NoInternateAlert("Alert", errorMsg, this);
+        alertDialog.show(fm, "fragment_alert");
+    }
+
 }

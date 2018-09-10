@@ -46,6 +46,7 @@ public class PlayerListAdapter extends RecyclerView.Adapter<PlayerListAdapter.Vi
     public void onBindViewHolder(PlayerListAdapter.ViewHolder holder, int i) {
         if (!(players.get(i).getName().equals("") || players.get(i).getName() == null)){
             holder.player_name.setText(players.get(i).getName());
+            holder.player_role.setText(players.get(i).getRole());
         }
 
         if (players.get(i).getUrl().equals("")){
@@ -73,11 +74,13 @@ public class PlayerListAdapter extends RecyclerView.Adapter<PlayerListAdapter.Vi
     public class ViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
         private ImageView player_photo;
         private TextView player_name;
+        private TextView player_role;
 
         public ViewHolder(View itemView) {
             super(itemView);
             player_photo = itemView.findViewById(R.id.player_photo);
             player_name = itemView.findViewById(R.id.player_name);
+            player_role = itemView.findViewById(R.id.player_role);
 
             itemView.setOnClickListener(this);
         }

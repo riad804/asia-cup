@@ -177,20 +177,23 @@ public class WebFragment extends Fragment implements AdvancedWebView.Listener, S
     @SuppressLint("NewApi")
     @Override
     public void onPause() {
-        super.onPause();
         browser.onPause();
+        browser.pauseTimers();
+        super.onPause();
     }
 
     @Override
     public void onDestroy() {
-        super.onDestroy();
         browser.onDestroy();
+        browser = null;
+        super.onDestroy();
     }
 
     @SuppressLint("NewApi")
     @Override
     public void onResume() {
         super.onResume();
+        browser.pauseTimers();
         browser.onResume();
     }
 
