@@ -24,6 +24,7 @@ import com.mikepenz.materialdrawer.model.interfaces.IDrawerItem;
 import com.mikepenz.materialdrawer.model.interfaces.IProfile;
 
 import tech.iotait.asiacup.R;
+import tech.iotait.asiacup.activities.AboutActivity;
 import tech.iotait.asiacup.activities.HomeActivity;
 import tech.iotait.asiacup.activities.LiveMatchActivity;
 import tech.iotait.asiacup.activities.LiveTvActivity;
@@ -99,9 +100,9 @@ public class DrawerUtil {
                         new PrimaryDrawerItem().withName("Point Table").withIcon(R.drawable.news).withIdentifier(4).withSelectable(true),
                         new PrimaryDrawerItem().withName("Live Score").withIcon(R.drawable.livescore).withIdentifier(5).withSelectable(true),
                         new PrimaryDrawerItem().withName("Highlights").withIcon(R.drawable.highlight).withIdentifier(6).withSelectable(true),
-                        new PrimaryDrawerItem().withName("Live TV").withIcon(R.drawable.livetv).withIdentifier(7).withSelectable(true),
-                        new PrimaryDrawerItem().withName("Share").withIcon(R.drawable.ic_share).withIdentifier(8).withSelectable(true),
-                        new PrimaryDrawerItem().withName("About").withIcon(R.drawable.about).withIdentifier(9).withSelectable(true)
+                        new PrimaryDrawerItem().withName("Live TV").withIcon(R.drawable.livetv).withIdentifier(7).withSelectable(false),
+                        new PrimaryDrawerItem().withName("Share").withIcon(R.drawable.ic_share).withIdentifier(8).withSelectable(false),
+                        new PrimaryDrawerItem().withName("About").withIcon(R.drawable.about).withIdentifier(9).withSelectable(false)
                 )
                 .withOnDrawerItemClickListener(new Drawer.OnDrawerItemClickListener() {
                     @Override
@@ -138,8 +139,9 @@ public class DrawerUtil {
                                     view.getContext().startActivity(Intent.createChooser(shareIntent, view.getContext().getResources().getText(R.string.send_to)));
                                     break;
                                 case 9 :
+                                    intent = new Intent(view.getContext(), AboutActivity.class);
                                     break;
-                                default :
+                                default:
                                     break;
                             }
 
@@ -158,7 +160,7 @@ public class DrawerUtil {
 //                            }
 
                             if (intent != null) {
-                                if (position != 7){
+                                if (position != 7 && position != 9){
                                     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                                 }
                                 view.getContext().startActivity(intent);

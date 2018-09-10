@@ -133,8 +133,6 @@
     <string name="ad_id_banner">ca-app-pub-3308762105790676/9531817778</string>
 
 
-
-
     <string name="previous">Previous</string>
     <string name="next">Next</string>
     <string name="stop">Stop</string>
@@ -175,4 +173,6 @@
     <string name="rate_message">We hope you enjoy using %1$s. Would you like to help us by rating us in the Store?</string>
     <string name="rate_title">Enjoying our app?</string>
     <string name="send_to">Share</string>
+
+    <string name="copy_right" translatable="false">Copyrights © %1$d</string>
 </resources>
