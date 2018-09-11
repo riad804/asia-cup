@@ -63,4 +63,21 @@
 
     <include layout="@layout/content_scrolling" />
 
+    <RelativeLayout
+        android:id="@+id/adViewH"
+        android:layout_width="match_parent"
+        android:orientation="vertical"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_gravity="bottom|end">
+
+        <com.google.android.gms.ads.AdView
+            android:id="@+id/adView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:adSize="SMART_BANNER"
+            app:adUnitId="@string/ad_id_banner"/>
+    </RelativeLayout>
+
+
 </android.support.design.widget.CoordinatorLayout>

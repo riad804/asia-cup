@@ -45,9 +45,12 @@
             android:name="com.google.android.gms.ads.AdActivity"
             android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"
             android:theme="@android:style/Theme.Translucent" />
+
         <activity
             android:name=".activities.LiveTvActivity"
             android:configChanges="orientation|screenSize" />
+
+        <activity android:name=".activities.AboutActivity"/>
 
         <!-- receiver -->
         <receiver android:name=".services.MyNotificationPublisher">
@@ -58,7 +61,6 @@
             </intent-filter>
         </receiver>
 
-        <activity android:name=".activities.AboutActivity"></activity>
     </application>
 
 </manifest>

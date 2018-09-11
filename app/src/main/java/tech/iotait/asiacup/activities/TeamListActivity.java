@@ -15,6 +15,11 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 
+import com.google.android.gms.ads.AdListener;
+import com.google.android.gms.ads.AdLoader;
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.formats.UnifiedNativeAd;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,6 +27,7 @@ import dmax.dialog.SpotsDialog;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
+import tech.iotait.asiacup.BaseApp;
 import tech.iotait.asiacup.DataRequests.HttpsHelper;
 import tech.iotait.asiacup.DataRequests.ResponseCallback;
 import tech.iotait.asiacup.R;
@@ -41,6 +47,16 @@ import tech.iotait.asiacup.widgets.NoInternateAlert;
 public class TeamListActivity extends BaseActivity implements View.OnClickListener, ResponseCallback<Countries>, ConnectionListener, ClickFromDialog {
 
     private Context context;
+
+
+    //Ad implements
+    private AdLoader adLoader;
+    public static final int NUMBER_OF_ADS = 3;
+
+    private List<Object> mRecyclerViewItems = new ArrayList<>();
+    private List<UnifiedNativeAd> mNativeAds = new ArrayList<>();
+
+
     private ConnectionDetector con;
 
     private RecyclerView countryLists;
@@ -79,6 +95,7 @@ public class TeamListActivity extends BaseActivity implements View.OnClickListen
 
         loadingDialog.show();
         httpsHelper.getCountryList(this);
+
     }
 
     @Override
@@ -94,8 +111,16 @@ public class TeamListActivity extends BaseActivity implements View.OnClickListen
     @Override
     public void onSuccess(Countries data) {
         Log.d(TAG(), data.getCountries().get(0).getName());
-        generateDataList(data);
+
+        mRecyclerViewItems.addAll(data.getCountries());
+
+        // Update the RecyclerView item's list with native ads.
+        loadNativeAds();
+
+        generateDataList(mRecyclerViewItems);
+
         loadingDialog.dismiss();
+
     }
 
     @Override
@@ -104,30 +129,57 @@ public class TeamListActivity extends BaseActivity implements View.OnClickListen
         showLog("Something went wrong...");
     }
 
-    private void generateDataList(Countries countries) {
-        listAdapter = new CountryListAdapter(context, countries.getCountries());
-        countryLists.setAdapter(listAdapter);
+    private void loadNativeAds() {
+        AdLoader.Builder builder = new AdLoader.Builder(this, this.getResources().getString(R.string.ad_id_rewarded));
+        adLoader = builder.forUnifiedNativeAd(
+                new UnifiedNativeAd.OnUnifiedNativeAdLoadedListener() {
+                    @Override
+                    public void onUnifiedNativeAdLoaded(UnifiedNativeAd unifiedNativeAd) {
+                        // A native ad loaded successfully, check if the ad loader has finished loading
+                        // and if so, insert the ads into the list.
+                        mNativeAds.add(unifiedNativeAd);
+                        if (!adLoader.isLoading()) {
+                            insertAdsInMenuItems();
+                        }
+                    }
+                }).withAdListener(
+                new AdListener() {
+                    @Override
+                    public void onAdFailedToLoad(int errorCode) {
+                        // A native ad failed to load, check if the ad loader has finished loading
+                        // and if so, insert the ads into the list.
+                        Log.e("MainActivity", "The previous native ad failed to load. Attempting to" + " load another.");
+                        if (!adLoader.isLoading()) {
+                            insertAdsInMenuItems();
+                        }
+                    }
+                }).build();
+
+        // Load the Native ads.
+        adLoader.loadAds(new AdRequest.Builder()
+                .addTestDevice(AdRequest.DEVICE_ID_EMULATOR)
+                .addTestDevice("9739E8EAFF4E19B64944B72F568F8E47")
+                .build(), NUMBER_OF_ADS);
     }
 
-//    @Override
-//    public boolean onCreateOptionsMenu(Menu menu) {
-//        // Inflate the menu; this adds items to the action bar if it is present.
-////        getMenuInflater().inflate(R.menu.menu_add_transaction, menu);
-//        return true;
-//    }
-//
-//    @Override
-//    public boolean onOptionsItemSelected(MenuItem item) {
-//        int id = item.getItemId();
-//
-//        switch (id){
-//            case android.R.id.home :
-//                finish();
-//                break;
-//        }
-//        return super.onOptionsItemSelected(item);
-//    }
 
+    private void insertAdsInMenuItems() {
+        if (mNativeAds.size() <= 0) {
+            return;
+        }
+
+        int offset = (mRecyclerViewItems.size() / mNativeAds.size()) + 1;
+        int index = 0;
+        for (UnifiedNativeAd ad : mNativeAds) {
+            mRecyclerViewItems.add(index, ad);
+            index = index + offset;
+        }
+    }
+
+    private void generateDataList(List<Object> objectList) {
+        listAdapter = new CountryListAdapter(context, objectList);
+        countryLists.setAdapter(listAdapter);
+    }
 
     @Override
     protected void onResume() {

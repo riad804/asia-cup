@@ -1,0 +1,812 @@
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  SIGSEGV (0xb) at pc=0x00007fdec03a6497, pid=21839, tid=0x00007fdebc674700
+#
+# JRE version: OpenJDK Runtime Environment (8.0_152-b01) (build 1.8.0_152-release-1024-b01)
+# Java VM: OpenJDK 64-Bit Server VM (25.152-b01 mixed mode linux-amd64 compressed oops)
+# Problematic frame:
+# V  [libjvm.so+0x3dd497]  PhaseChaitin::gather_lrg_masks(bool) [clone .constprop.210]+0x3f7
+#
+# Failed to write core dump. Core dumps have been disabled. To enable core dumping, try "ulimit -c unlimited" before starting Java again
+#
+# If you would like to submit a bug report, please visit:
+#   http://bugreport.java.com/bugreport/crash.jsp
+#
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x00007fdeb80b4800):  JavaThread "C2 CompilerThread0" daemon [_thread_in_native, id=21849, stack(0x00007fdebc574000,0x00007fdebc675000)]
+
+siginfo: si_signo: 11 (SIGSEGV), si_code: 1 (SEGV_MAPERR), si_addr: 0x00007fdd8fe9ba60
+
+Registers:
+RAX=0x00007fde8c769920, RBX=0x0000000000000073, RCX=0x0000000000000000, RDX=0xffffffffc0dcc850
+RSP=0x00007fdebc670850, RBP=0x00007fdebc6708c0, RSI=0x0000000000000016, RDI=0x00007fde7837abd0
+R8 =0x0000000000000000, R9 =0x0000000000000000, R10=0x0000000000000000, R11=0x0000000000000000
+R12=0x0000000000000000, R13=0x00007fde7837abd0, R14=0x0000000000000073, R15=0x00007fdebc670bb0
+RIP=0x00007fdec03a6497, EFLAGS=0x0000000000010206, CSGSFS=0x002b000000000033, ERR=0x0000000000000004
+  TRAPNO=0x000000000000000e
+
+Top of Stack: (sp=0x00007fdebc670850)
+0x00007fdebc670850:   00007fdebc670880 000001bdc05aa1b6
+0x00007fdebc670860:   ffffffff00000016 00007fde7827c520
+0x00007fdebc670870:   00007fdec0e8e480 00007fdec0e8e480
+0x00007fdebc670880:   00007fde0000007c 00007fde8d495b40
+0x00007fdebc670890:   00007fde00000000 00007fdebc670940
+0x00007fdebc6708a0:   00007fdec0e99c00 00007fde8c10eb20
+0x00007fdebc6708b0:   00007fdebc6709b0 00007fdebc670bb0
+0x00007fdebc6708c0:   00007fdebc670b00 00007fdec03ab53a
+0x00007fdebc6708d0:   00007fdebc6709e0 00007fdec06e6f7c
+0x00007fdebc6708e0:   00007fdebc670910 00007fdebc670970
+0x00007fdebc6708f0:   00000000000003d8 00007fde8c10ef08
+0x00007fdebc670900:   00007fde8c10eb30 00007fdebc670a10
+0x00007fdebc670910:   0000000000000002 00007fde8c04df60
+0x00007fdebc670920:   00007fde8c04df60 00007fde8c04df70
+0x00007fdebc670930:   00007fde8c04e348 00000000000003d8
+0x00007fdebc670940:   00007fde00000002 00007fde8c10eb20
+0x00007fdebc670950:   00007fde8cfe33b0 00007fde8cfe5760
+0x00007fdebc670960:   00007fde8cfeb398 0000000000a00808
+0x00007fdebc670970:   00007fde0000000c 00007fdebc672fc0
+0x00007fdebc670980:   00007fde6bdcc020 00007fdec0295b00
+0x00007fdebc670990:   00007fde8d480cb0 00007fde00003861
+0x00007fdebc6709a0:   00007fdebc670940 00007fde8c10eb30
+0x00007fdebc6709b0:   000000000000000a 00007fdebc672fc0
+0x00007fdebc6709c0:   00007fde8c41da20 00007fde8ca41da0
+0x00007fdebc6709d0:   00007fde642203b0 00007fde64224c58
+0x00007fdebc6709e0:   00007fde8c74a068 00007fdebc670b20
+0x00007fdebc6709f0:   00007fdebc670cc0 00007fde00001481
+0x00007fdebc670a00:   00007fdebc670940 00007fdec058329d
+0x00007fdebc670a10:   00007fdec0e4c390 00007fde0000000d
+0x00007fdebc670a20:   00007fdebc672fc0 00007fdebc670bb0
+0x00007fdebc670a30:   00007fde00003c20 00007fdebc670bb0
+0x00007fdebc670a40:   00007fdebc670ab0 00007fdebc670a80 
+
+Instructions: (pc=0x00007fdec03a6497)
+0x00007fdec03a6477:   44 39 75 c0 0f 86 27 01 00 00 49 8b 45 08 44 89
+0x00007fdec03a6487:   f3 48 8b 04 d8 48 63 50 28 49 8b 87 28 01 00 00
+0x00007fdec03a6497:   44 8b 24 90 45 85 e4 74 d3 44 3b 75 a4 0f 84 e6
+0x00007fdec03a64a7:   00 00 00 49 8b 47 70 4b 8d 14 64 44 89 f6 4c 89 
+
+Register to memory mapping:
+
+RAX=0x00007fde8c769920 is an unknown value
+RBX=0x0000000000000073 is an unknown value
+RCX=0x0000000000000000 is an unknown value
+RDX=0xffffffffc0dcc850 is an unknown value
+RSP=0x00007fdebc670850 is pointing into the stack for thread: 0x00007fdeb80b4800
+RBP=0x00007fdebc6708c0 is pointing into the stack for thread: 0x00007fdeb80b4800
+RSI=0x0000000000000016 is an unknown value
+RDI=0x00007fde7837abd0 is an unknown value
+R8 =0x0000000000000000 is an unknown value
+R9 =0x0000000000000000 is an unknown value
+R10=0x0000000000000000 is an unknown value
+R11=0x0000000000000000 is an unknown value
+R12=0x0000000000000000 is an unknown value
+R13=0x00007fde7837abd0 is an unknown value
+R14=0x0000000000000073 is an unknown value
+R15=0x00007fdebc670bb0 is pointing into the stack for thread: 0x00007fdeb80b4800
+
+
+Stack: [0x00007fdebc574000,0x00007fdebc675000],  sp=0x00007fdebc670850,  free space=1010k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [libjvm.so+0x3dd497]  PhaseChaitin::gather_lrg_masks(bool) [clone .constprop.210]+0x3f7
+V  [libjvm.so+0x3e253a]  PhaseChaitin::Register_Allocate()+0x5da
+V  [libjvm.so+0x468cc8]  Compile::Code_Gen()+0x258
+V  [libjvm.so+0x469fbe]  Compile::Compile(ciEnv*, C2Compiler*, ciMethod*, int, bool, bool, bool)+0x113e
+V  [libjvm.so+0x3c6458]  C2Compiler::compile_method(ciEnv*, ciMethod*, int)+0x1c8
+V  [libjvm.so+0x472652]  CompileBroker::invoke_compiler_on_method(CompileTask*)+0x8c2
+V  [libjvm.so+0x4734d8]  CompileBroker::compiler_thread_loop()+0x4e8
+V  [libjvm.so+0x998d78]  JavaThread::thread_main_inner()+0xd8
+V  [libjvm.so+0x850032]  java_start(Thread*)+0xf2
+C  [libpthread.so.0+0x76ba]  start_thread+0xca
+
+
+Current CompileTask:
+C2:   2700 1156       4       java.net.URLClassLoader$1::run (5 bytes)
+
+
+---------------  P R O C E S S  ---------------
+
+Java Threads: ( => current thread )
+  0x00007fde643af800 JavaThread "Cache worker for file hash cache (/home/riad/AndroidStudioProjects/AsiaCup/.gradle/4.4/fileHashes)" [_thread_blocked, id=21865, stack(0x00007fde7c1f5000,0x00007fde7c2f6000)]
+  0x00007fde642c2800 JavaThread "File lock request listener" [_thread_in_native, id=21864, stack(0x00007fde7c4f6000,0x00007fde7c5f7000)]
+  0x00007fde641e4800 JavaThread "Cache worker for file hash cache (/home/riad/.gradle/caches/4.4/fileHashes)" [_thread_blocked, id=21863, stack(0x00007fde7c5f7000,0x00007fde7c6f8000)]
+  0x00007fde64029800 JavaThread "Stdin handler" [_thread_blocked, id=21862, stack(0x00007fde7c8f8000,0x00007fde7c9f9000)]
+  0x00007fde6401f800 JavaThread "Asynchronous log dispatcher for DefaultDaemonConnection: socket connection from /127.0.0.1:33243 to /127.0.0.1:47452" [_thread_blocked, id=21861, stack(0x00007fde7c9f9000,0x00007fde7cafa000)]
+  0x00007fde7000c800 JavaThread "Daemon worker" [_thread_in_Java, id=21858, stack(0x00007fde7cafa000,0x00007fde7cbfb000)]
+  0x00007fde7000c000 JavaThread "Cancel handler" [_thread_blocked, id=21857, stack(0x00007fde7cbfb000,0x00007fde7ccfc000)]
+  0x00007fde70005800 JavaThread "Handler for socket connection from /127.0.0.1:33243 to /127.0.0.1:47452" [_thread_in_native, id=21856, stack(0x00007fde7ccfc000,0x00007fde7cdfd000)]
+  0x00007fde74015800 JavaThread "Daemon" [_thread_blocked, id=21855, stack(0x00007fde7cdfd000,0x00007fde7cefe000)]
+  0x00007fdeb8daf000 JavaThread "Daemon periodic checks" [_thread_blocked, id=21854, stack(0x00007fde7cefe000,0x00007fde7cfff000)]
+  0x00007fdeb8d8e000 JavaThread "Incoming local TCP Connector on port 33243" [_thread_in_native, id=21853, stack(0x00007fdea4105000,0x00007fdea4206000)]
+  0x00007fdeb80ba000 JavaThread "Service Thread" daemon [_thread_blocked, id=21851, stack(0x00007fdebc372000,0x00007fdebc473000)]
+  0x00007fdeb80b7000 JavaThread "C1 CompilerThread1" daemon [_thread_blocked, id=21850, stack(0x00007fdebc473000,0x00007fdebc574000)]
+=>0x00007fdeb80b4800 JavaThread "C2 CompilerThread0" daemon [_thread_in_native, id=21849, stack(0x00007fdebc574000,0x00007fdebc675000)]
+  0x00007fdeb80b3000 JavaThread "Signal Dispatcher" daemon [_thread_blocked, id=21848, stack(0x00007fdebc675000,0x00007fdebc776000)]
+  0x00007fdeb8080000 JavaThread "Finalizer" daemon [_thread_blocked, id=21847, stack(0x00007fdebc776000,0x00007fdebc877000)]
+  0x00007fdeb807b800 JavaThread "Reference Handler" daemon [_thread_blocked, id=21846, stack(0x00007fdebc877000,0x00007fdebc978000)]
+  0x00007fdeb800a800 JavaThread "main" [_thread_blocked, id=21840, stack(0x00007fdec19d3000,0x00007fdec1ad4000)]
+
+Other Threads:
+  0x00007fdeb8074000 VMThread [stack: 0x00007fdebc978000,0x00007fdebca79000] [id=21845]
+  0x00007fdeb80bc800 WatcherThread [stack: 0x00007fdebc271000,0x00007fdebc372000] [id=21852]
+
+VM state:not at safepoint (normal execution)
+
+VM Mutex/Monitor currently owned by a thread: None
+
+Heap:
+ PSYoungGen      total 36864K, used 26807K [0x00000000e0000000, 0x00000000e4800000, 0x0000000100000000)
+  eden space 31744K, 68% used [0x00000000e0000000,0x00000000e1534ed0,0x00000000e1f00000)
+  from space 5120K, 99% used [0x00000000e1f00000,0x00000000e23f90f0,0x00000000e2400000)
+  to   space 5120K, 0% used [0x00000000e4300000,0x00000000e4300000,0x00000000e4800000)
+ ParOldGen       total 84992K, used 1580K [0x00000000a0000000, 0x00000000a5300000, 0x00000000e0000000)
+  object space 84992K, 1% used [0x00000000a0000000,0x00000000a018b040,0x00000000a5300000)
+ Metaspace       used 15507K, capacity 15818K, committed 16000K, reserved 1062912K
+  class space    used 2234K, capacity 2371K, committed 2432K, reserved 1048576K
+
+Card table byte_map: [0x00007fdebe55a000,0x00007fdebe85b000] byte_map_base: 0x00007fdebe05a000
+
+Marking Bits: (ParMarkBitMap*) 0x00007fdec0ea3440
+ Begin Bits: [0x00007fdea6000000, 0x00007fdea7800000)
+ End Bits:   [0x00007fdea7800000, 0x00007fdea9000000)
+
+Polling page: 0x00007fdec1af7000
+
+CodeCache: size=245760Kb used=4125Kb max_used=4125Kb free=241634Kb
+ bounds [0x00007fdea9000000, 0x00007fdea9410000, 0x00007fdeb8000000]
+ total_blobs=1613 nmethods=1257 adapters=272
+ compilation: enabled
+
+Compilation events (10 events):
+Event: 2.625 Thread 0x00007fdeb80b7000 1259       3       java.io.ByteArrayOutputStream::<init> (7 bytes)
+Event: 2.625 Thread 0x00007fdeb80b7000 nmethod 1259 0x00007fdea9407c90 code [0x00007fdea9407e00, 0x00007fdea9407f88]
+Event: 2.630 Thread 0x00007fdeb80b7000 1260       2       java.lang.String::<init> (38 bytes)
+Event: 2.631 Thread 0x00007fdeb80b7000 nmethod 1260 0x00007fdea9408010 code [0x00007fdea94081a0, 0x00007fdea9408428]
+Event: 2.632 Thread 0x00007fdeb80b7000 1261       3       org.gradle.internal.service.DefaultServiceRegistry$ParentServices::wrap (10 bytes)
+Event: 2.633 Thread 0x00007fdeb80b7000 nmethod 1261 0x00007fdea9408550 code [0x00007fdea94086c0, 0x00007fdea9408950]
+Event: 2.633 Thread 0x00007fdeb80b7000 1262       3       java.util.IdentityHashMap::maskNull (12 bytes)
+Event: 2.633 Thread 0x00007fdeb80b7000 nmethod 1262 0x00007fdea9408a50 code [0x00007fdea9408bc0, 0x00007fdea9408d50]
+Event: 2.633 Thread 0x00007fdeb80b7000 1263       3       org.gradle.internal.service.DefaultServiceRegistry$ParameterizedTypeSpec::isSatisfiedBy (9 bytes)
+Event: 2.633 Thread 0x00007fdeb80b7000 nmethod 1263 0x00007fdea9408dd0 code [0x00007fdea9408f40, 0x00007fdea94091e8]
+
+GC Heap History (6 events):
+Event: 0.932 GC heap before
+{Heap before GC invocations=1 (full 0):
+ PSYoungGen      total 36864K, used 31744K [0x00000000e0000000, 0x00000000e2900000, 0x0000000100000000)
+  eden space 31744K, 100% used [0x00000000e0000000,0x00000000e1f00000,0x00000000e1f00000)
+  from space 5120K, 0% used [0x00000000e2400000,0x00000000e2400000,0x00000000e2900000)
+  to   space 5120K, 0% used [0x00000000e1f00000,0x00000000e1f00000,0x00000000e2400000)
+ ParOldGen       total 84992K, used 0K [0x00000000a0000000, 0x00000000a5300000, 0x00000000e0000000)
+  object space 84992K, 0% used [0x00000000a0000000,0x00000000a0000000,0x00000000a5300000)
+ Metaspace       used 6440K, capacity 6638K, committed 6784K, reserved 1056768K
+  class space    used 794K, capacity 875K, committed 896K, reserved 1048576K
+Event: 0.937 GC heap after
+Heap after GC invocations=1 (full 0):
+ PSYoungGen      total 36864K, used 3929K [0x00000000e0000000, 0x00000000e2900000, 0x0000000100000000)
+  eden space 31744K, 0% used [0x00000000e0000000,0x00000000e0000000,0x00000000e1f00000)
+  from space 5120K, 76% used [0x00000000e1f00000,0x00000000e22d6528,0x00000000e2400000)
+  to   space 5120K, 0% used [0x00000000e2400000,0x00000000e2400000,0x00000000e2900000)
+ ParOldGen       total 84992K, used 8K [0x00000000a0000000, 0x00000000a5300000, 0x00000000e0000000)
+  object space 84992K, 0% used [0x00000000a0000000,0x00000000a0002000,0x00000000a5300000)
+ Metaspace       used 6440K, capacity 6638K, committed 6784K, reserved 1056768K
+  class space    used 794K, capacity 875K, committed 896K, reserved 1048576K
+}
+Event: 1.355 GC heap before
+{Heap before GC invocations=2 (full 0):
+ PSYoungGen      total 36864K, used 35673K [0x00000000e0000000, 0x00000000e2900000, 0x0000000100000000)
+  eden space 31744K, 100% used [0x00000000e0000000,0x00000000e1f00000,0x00000000e1f00000)
+  from space 5120K, 76% used [0x00000000e1f00000,0x00000000e22d6528,0x00000000e2400000)
+  to   space 5120K, 0% used [0x00000000e2400000,0x00000000e2400000,0x00000000e2900000)
+ ParOldGen       total 84992K, used 8K [0x00000000a0000000, 0x00000000a5300000, 0x00000000e0000000)
+  object space 84992K, 0% used [0x00000000a0000000,0x00000000a0002000,0x00000000a5300000)
+ Metaspace       used 10169K, capacity 10472K, committed 10752K, reserved 1058816K
+  class space    used 1360K, capacity 1486K, committed 1536K, reserved 1048576K
+Event: 1.367 GC heap after
+Heap after GC invocations=2 (full 0):
+ PSYoungGen      total 36864K, used 4939K [0x00000000e0000000, 0x00000000e4800000, 0x0000000100000000)
+  eden space 31744K, 0% used [0x00000000e0000000,0x00000000e0000000,0x00000000e1f00000)
+  from space 5120K, 96% used [0x00000000e2400000,0x00000000e28d2c58,0x00000000e2900000)
+  to   space 5120K, 0% used [0x00000000e1f00000,0x00000000e1f00000,0x00000000e2400000)
+ ParOldGen       total 84992K, used 8K [0x00000000a0000000, 0x00000000a5300000, 0x00000000e0000000)
+  object space 84992K, 0% used [0x00000000a0000000,0x00000000a0002000,0x00000000a5300000)
+ Metaspace       used 10169K, capacity 10472K, committed 10752K, reserved 1058816K
+  class space    used 1360K, capacity 1486K, committed 1536K, reserved 1048576K
+}
+Event: 2.253 GC heap before
+{Heap before GC invocations=3 (full 0):
+ PSYoungGen      total 36864K, used 36683K [0x00000000e0000000, 0x00000000e4800000, 0x0000000100000000)
+  eden space 31744K, 100% used [0x00000000e0000000,0x00000000e1f00000,0x00000000e1f00000)
+  from space 5120K, 96% used [0x00000000e2400000,0x00000000e28d2c58,0x00000000e2900000)
+  to   space 5120K, 0% used [0x00000000e1f00000,0x00000000e1f00000,0x00000000e2400000)
+ ParOldGen       total 84992K, used 8K [0x00000000a0000000, 0x00000000a5300000, 0x00000000e0000000)
+  object space 84992K, 0% used [0x00000000a0000000,0x00000000a0002000,0x00000000a5300000)
+ Metaspace       used 13557K, capacity 13898K, committed 14208K, reserved 1060864K
+  class space    used 1904K, capacity 2051K, committed 2176K, reserved 1048576K
+Event: 2.260 GC heap after
+Heap after GC invocations=3 (full 0):
+ PSYoungGen      total 36864K, used 5092K [0x00000000e0000000, 0x00000000e4800000, 0x0000000100000000)
+  eden space 31744K, 0% used [0x00000000e0000000,0x00000000e0000000,0x00000000e1f00000)
+  from space 5120K, 99% used [0x00000000e1f00000,0x00000000e23f90f0,0x00000000e2400000)
+  to   space 5120K, 0% used [0x00000000e4300000,0x00000000e4300000,0x00000000e4800000)
+ ParOldGen       total 84992K, used 1580K [0x00000000a0000000, 0x00000000a5300000, 0x00000000e0000000)
+  object space 84992K, 1% used [0x00000000a0000000,0x00000000a018b040,0x00000000a5300000)
+ Metaspace       used 13557K, capacity 13898K, committed 14208K, reserved 1060864K
+  class space    used 1904K, capacity 2051K, committed 2176K, reserved 1048576K
+}
+
+Deoptimization events (10 events):
+Event: 1.055 Thread 0x00007fdeb800a800 Uncommon trap: reason=unstable_if action=reinterpret pc=0x00007fdea923cb60 method=java.util.HashMap.getNode(ILjava/lang/Object;)Ljava/util/HashMap$Node; @ 62
+Event: 1.055 Thread 0x00007fdeb800a800 Uncommon trap: reason=class_check action=maybe_recompile pc=0x00007fdea927fad4 method=java.util.HashMap.putVal(ILjava/lang/Object;Ljava/lang/Object;ZZ)Ljava/lang/Object; @ 91
+Event: 1.056 Thread 0x00007fdeb800a800 Uncommon trap: reason=class_check action=maybe_recompile pc=0x00007fdea927fad4 method=java.util.HashMap.putVal(ILjava/lang/Object;Ljava/lang/Object;ZZ)Ljava/lang/Object; @ 91
+Event: 1.091 Thread 0x00007fdeb800a800 Uncommon trap: reason=unstable_if action=reinterpret pc=0x00007fdea923fd64 method=java.lang.ThreadLocal$ThreadLocalMap.getEntry(Ljava/lang/ThreadLocal;)Ljava/lang/ThreadLocal$ThreadLocalMap$Entry; @ 21
+Event: 1.243 Thread 0x00007fdeb800a800 Uncommon trap: reason=bimorphic action=maybe_recompile pc=0x00007fdea92c4190 method=java.util.HashMap.putVal(ILjava/lang/Object;Ljava/lang/Object;ZZ)Ljava/lang/Object; @ 203
+Event: 1.534 Thread 0x00007fde7000c800 Uncommon trap: reason=bimorphic action=maybe_recompile pc=0x00007fdea92c4190 method=java.util.HashMap.putVal(ILjava/lang/Object;Ljava/lang/Object;ZZ)Ljava/lang/Object; @ 203
+Event: 1.534 Thread 0x00007fde7000c800 Uncommon trap: reason=bimorphic action=maybe_recompile pc=0x00007fdea92c4190 method=java.util.HashMap.putVal(ILjava/lang/Object;Ljava/lang/Object;ZZ)Ljava/lang/Object; @ 203
+Event: 1.534 Thread 0x00007fde7000c800 Uncommon trap: reason=bimorphic action=maybe_recompile pc=0x00007fdea92c4190 method=java.util.HashMap.putVal(ILjava/lang/Object;Ljava/lang/Object;ZZ)Ljava/lang/Object; @ 203
+Event: 1.555 Thread 0x00007fde7000c800 Uncommon trap: reason=class_check action=maybe_recompile pc=0x00007fdea924225c method=java.util.regex.Matcher.match(II)Z @ 86
+Event: 2.247 Thread 0x00007fde7000c800 Uncommon trap: reason=class_check action=maybe_recompile pc=0x00007fdea924225c method=java.util.regex.Matcher.match(II)Z @ 86
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (10 events):
+Event: 1.455 Thread 0x00007fde70005800 Exception <a 'java/lang/NoSuchMethodError': <clinit>> (0x00000000e03b4f00) thrown at [/usr/local/google/home/ralucas/source/AOSP-openjdk-git/jdk8u/hotspot/src/share/vm/prims/jni.cpp, line 1613]
+Event: 1.456 Thread 0x00007fde70005800 Exception <a 'java/lang/NoSuchMethodError': <clinit>> (0x00000000e03be558) thrown at [/usr/local/google/home/ralucas/source/AOSP-openjdk-git/jdk8u/hotspot/src/share/vm/prims/jni.cpp, line 1613]
+Event: 1.458 Thread 0x00007fde70005800 Exception <a 'java/lang/NoSuchMethodError': <clinit>> (0x00000000e03c8d98) thrown at [/usr/local/google/home/ralucas/source/AOSP-openjdk-git/jdk8u/hotspot/src/share/vm/prims/jni.cpp, line 1613]
+Event: 1.467 Thread 0x00007fde70005800 Exception <a 'java/lang/NoSuchMethodError': <clinit>> (0x00000000e04204d8) thrown at [/usr/local/google/home/ralucas/source/AOSP-openjdk-git/jdk8u/hotspot/src/share/vm/prims/jni.cpp, line 1613]
+Event: 1.472 Thread 0x00007fde70005800 Exception <a 'java/lang/NoSuchMethodError': <clinit>> (0x00000000e044ee30) thrown at [/usr/local/google/home/ralucas/source/AOSP-openjdk-git/jdk8u/hotspot/src/share/vm/prims/jni.cpp, line 1613]
+Event: 1.478 Thread 0x00007fde70005800 Exception <a 'java/lang/NoSuchMethodError': <clinit>> (0x00000000e0482968) thrown at [/usr/local/google/home/ralucas/source/AOSP-openjdk-git/jdk8u/hotspot/src/share/vm/prims/jni.cpp, line 1613]
+Event: 1.479 Thread 0x00007fde70005800 Exception <a 'java/lang/NoSuchMethodError': <clinit>> (0x00000000e0490518) thrown at [/usr/local/google/home/ralucas/source/AOSP-openjdk-git/jdk8u/hotspot/src/share/vm/prims/jni.cpp, line 1613]
+Event: 1.481 Thread 0x00007fde70005800 Exception <a 'java/lang/NoSuchMethodError': <clinit>> (0x00000000e04b4d48) thrown at [/usr/local/google/home/ralucas/source/AOSP-openjdk-git/jdk8u/hotspot/src/share/vm/prims/jni.cpp, line 1613]
+Event: 1.494 Thread 0x00007fde7000c800 Exception <a 'java/lang/NoSuchMethodError': <clinit>> (0x00000000e05b1148) thrown at [/usr/local/google/home/ralucas/source/AOSP-openjdk-git/jdk8u/hotspot/src/share/vm/prims/jni.cpp, line 1613]
+Event: 1.495 Thread 0x00007fde7000c800 Exception <a 'java/lang/NoSuchMethodError': <clinit>> (0x00000000e05b93d0) thrown at [/usr/local/google/home/ralucas/source/AOSP-openjdk-git/jdk8u/hotspot/src/share/vm/prims/jni.cpp, line 1613]
+
+Events (10 events):
+Event: 2.691 loading class org/gradle/initialization/buildsrc/BuildSrcBuildListenerFactory
+Event: 2.691 loading class org/gradle/initialization/buildsrc/BuildSrcBuildListenerFactory done
+Event: 2.691 loading class org/gradle/initialization/buildsrc/BuildSrcProjectConfigurationAction
+Event: 2.691 loading class org/gradle/initialization/buildsrc/BuildSrcProjectConfigurationAction done
+Event: 2.691 loading class org/gradle/configuration/project/PluginsProjectConfigureActions
+Event: 2.691 loading class org/gradle/configuration/project/PluginsProjectConfigureActions done
+Event: 2.692 loading class org/gradle/configuration/project/ProjectConfigureAction
+Event: 2.692 loading class org/gradle/configuration/project/ProjectConfigureAction done
+Event: 2.692 loading class org/gradle/initialization/buildsrc/GroovyBuildSrcProjectConfigurationAction
+Event: 2.692 loading class org/gradle/initialization/buildsrc/GroovyBuildSrcProjectConfigurationAction done
+
+
+Dynamic libraries:
+00400000-00401000 r-xp 00000000 08:02 23205105                           /home/riad/android-studio/jre/bin/java
+00600000-00601000 r--p 00000000 08:02 23205105                           /home/riad/android-studio/jre/bin/java
+00601000-00602000 rw-p 00001000 08:02 23205105                           /home/riad/android-studio/jre/bin/java
+02367000-02388000 rw-p 00000000 00:00 0                                  [heap]
+a0000000-a5300000 rw-p 00000000 00:00 0 
+a5300000-e0000000 ---p 00000000 00:00 0 
+e0000000-e4800000 rw-p 00000000 00:00 0 
+e4800000-100000000 ---p 00000000 00:00 0 
+100000000-100260000 rw-p 00000000 00:00 0 
+100260000-140000000 ---p 00000000 00:00 0 
+7fde64000000-7fde645d1000 rw-p 00000000 00:00 0 
+7fde645d1000-7fde68000000 ---p 00000000 00:00 0 
+7fde6bdcc000-7fde6c000000 rw-p 00000000 00:00 0 
+7fde6c000000-7fde6c021000 rw-p 00000000 00:00 0 
+7fde6c021000-7fde70000000 ---p 00000000 00:00 0 
+7fde70000000-7fde70021000 rw-p 00000000 00:00 0 
+7fde70021000-7fde74000000 ---p 00000000 00:00 0 
+7fde74000000-7fde74076000 rw-p 00000000 00:00 0 
+7fde74076000-7fde78000000 ---p 00000000 00:00 0 
+7fde78000000-7fde783eb000 rw-p 00000000 00:00 0 
+7fde783eb000-7fde7c000000 ---p 00000000 00:00 0 
+7fde7c1f5000-7fde7c1f8000 ---p 00000000 00:00 0 
+7fde7c1f8000-7fde7c436000 rw-p 00000000 00:00 0 
+7fde7c436000-7fde7c4f6000 ---p 00000000 00:00 0 
+7fde7c4f6000-7fde7c4f9000 ---p 00000000 00:00 0 
+7fde7c4f9000-7fde7c5f7000 rw-p 00000000 00:00 0 
+7fde7c5f7000-7fde7c5fa000 ---p 00000000 00:00 0 
+7fde7c5fa000-7fde7c8f8000 rw-p 00000000 00:00 0 
+7fde7c8f8000-7fde7c8fb000 ---p 00000000 00:00 0 
+7fde7c8fb000-7fde7c9f9000 rw-p 00000000 00:00 0 
+7fde7c9f9000-7fde7c9fc000 ---p 00000000 00:00 0 
+7fde7c9fc000-7fde7cafa000 rw-p 00000000 00:00 0 
+7fde7cafa000-7fde7cafd000 ---p 00000000 00:00 0 
+7fde7cafd000-7fde7cbfb000 rw-p 00000000 00:00 0 
+7fde7cbfb000-7fde7cbfe000 ---p 00000000 00:00 0 
+7fde7cbfe000-7fde7ccfc000 rw-p 00000000 00:00 0 
+7fde7ccfc000-7fde7ccff000 ---p 00000000 00:00 0 
+7fde7ccff000-7fde7cdfd000 rw-p 00000000 00:00 0 
+7fde7cdfd000-7fde7ce00000 ---p 00000000 00:00 0 
+7fde7ce00000-7fde7cefe000 rw-p 00000000 00:00 0 
+7fde7cefe000-7fde7cf01000 ---p 00000000 00:00 0 
+7fde7cf01000-7fde80000000 rw-p 00000000 00:00 0 
+7fde80000000-7fde80021000 rw-p 00000000 00:00 0 
+7fde80021000-7fde84000000 ---p 00000000 00:00 0 
+7fde84000000-7fde84021000 rw-p 00000000 00:00 0 
+7fde84021000-7fde88000000 ---p 00000000 00:00 0 
+7fde88000000-7fde88021000 rw-p 00000000 00:00 0 
+7fde88021000-7fde8c000000 ---p 00000000 00:00 0 
+7fde8c000000-7fde8d779000 rw-p 00000000 00:00 0 
+7fde8d779000-7fde90000000 ---p 00000000 00:00 0 
+7fde90000000-7fde90021000 rw-p 00000000 00:00 0 
+7fde90021000-7fde94000000 ---p 00000000 00:00 0 
+7fde94000000-7fde94021000 rw-p 00000000 00:00 0 
+7fde94021000-7fde98000000 ---p 00000000 00:00 0 
+7fde98000000-7fde98021000 rw-p 00000000 00:00 0 
+7fde98021000-7fde9c000000 ---p 00000000 00:00 0 
+7fde9c000000-7fde9c021000 rw-p 00000000 00:00 0 
+7fde9c021000-7fdea0000000 ---p 00000000 00:00 0 
+7fdea0000000-7fdea0021000 rw-p 00000000 00:00 0 
+7fdea0021000-7fdea4000000 ---p 00000000 00:00 0 
+7fdea40fe000-7fdea4105000 r--s 00000000 08:02 3279485                    /usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache
+7fdea4105000-7fdea4108000 ---p 00000000 00:00 0 
+7fdea4108000-7fdea4206000 rw-p 00000000 00:00 0 
+7fdea4206000-7fdea420b000 r--s 0009a000 08:02 23335719                   /home/riad/android-studio/jre/jre/lib/jsse.jar
+7fdea420b000-7fdea440b000 rw-p 00000000 00:00 0 
+7fdea440b000-7fdea4414000 r-xp 00000000 08:02 23335673                   /home/riad/android-studio/jre/jre/lib/amd64/libmanagement.so
+7fdea4414000-7fdea4613000 ---p 00009000 08:02 23335673                   /home/riad/android-studio/jre/jre/lib/amd64/libmanagement.so
+7fdea4613000-7fdea4614000 r--p 00008000 08:02 23335673                   /home/riad/android-studio/jre/jre/lib/amd64/libmanagement.so
+7fdea4614000-7fdea4615000 rw-p 00009000 08:02 23335673                   /home/riad/android-studio/jre/jre/lib/amd64/libmanagement.so
+7fdea4615000-7fdea4617000 r--s 00007000 08:02 26085741                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-tooling-api-builders-4.4.jar
+7fdea4617000-7fdea461b000 r--s 00014000 08:02 26085726                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-testing-native-4.4.jar
+7fdea461b000-7fdea461d000 r--s 00009000 08:02 26085830                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/hamcrest-core-1.3.jar
+7fdea461d000-7fdea4622000 r--s 0005a000 08:02 26085787                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/bsh-2.0b6.jar
+7fdea4622000-7fdea4624000 r--s 00006000 08:02 26085826                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/jcommander-1.12.jar
+7fdea4624000-7fdea462a000 r--s 00033000 08:02 26085827                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/snakeyaml-1.6.jar
+7fdea462a000-7fdea4633000 r--s 00089000 08:02 26085785                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/testng-6.3.1.jar
+7fdea4633000-7fdea463b000 r--s 00045000 08:02 26085786                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/junit-4.12.jar
+7fdea463b000-7fdea463f000 r--s 00019000 08:02 26085747                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-testing-jvm-4.4.jar
+7fdea463f000-7fdea4647000 r--s 00030000 08:02 26085753                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-testing-base-4.4.jar
+7fdea4647000-7fdea464e000 r--s 00043000 08:02 26085780                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/bcpg-jdk15on-1.58.jar
+7fdea464e000-7fdea4650000 r--s 0000c000 08:02 26085724                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-signing-4.4.jar
+7fdea4650000-7fdea4652000 r--s 00007000 08:02 26085732                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-scala-4.4.jar
+7fdea4652000-7fdea4653000 r--s 00004000 08:02 26085763                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-resources-sftp-4.4.jar
+7fdea4653000-7fdea4661000 r--s 00087000 08:02 26085795                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/aws-java-sdk-core-1.11.6.jar
+7fdea4661000-7fdea4668000 r--s 00057000 08:02 26085794                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/aws-java-sdk-kms-1.11.6.jar
+7fdea4668000-7fdea4675000 r--s 0008e000 08:02 26085793                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/aws-java-sdk-s3-1.11.6.jar
+7fdea4675000-7fdea4677000 r--s 00004000 08:02 26085758                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-resources-s3-4.4.jar
+7fdea4677000-7fdea4687000 r--s 00088000 08:02 26085799                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/joda-time-2.8.2.jar
+7fdea4687000-7fdea4699000 r--s 0011e000 08:02 26085798                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/jackson-databind-2.8.9.jar
+7fdea4699000-7fdea469c000 r--s 0000b000 08:02 26085797                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/jackson-annotations-2.8.9.jar
+7fdea469c000-7fdea46a0000 r--s 00042000 08:02 26085796                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/jackson-core-2.8.9.jar
+7fdea46a0000-7fdea46a1000 r--s 00001000 08:02 26085770                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/google-http-client-jackson2-1.22.0.jar
+7fdea46a1000-7fdea46aa000 r--s 0004f000 08:02 26085771                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/google-http-client-1.22.0.jar
+7fdea46aa000-7fdea46ac000 r--s 0000d000 08:02 26085769                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/google-oauth-client-1.22.0.jar
+7fdea46ac000-7fdea46b1000 r--s 0002c000 08:02 26085768                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/google-api-client-1.22.0.jar
+7fdea46b1000-7fdea46b4000 r--s 00016000 08:02 26085767                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/google-api-services-storage-v1-rev78-1.22.0.jar
+7fdea46b4000-7fdea46b6000 r--s 00003000 08:02 26085759                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-resources-gcs-4.4.jar
+7fdea46b6000-7fdea46b8000 r--s 00010000 08:02 26085754                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-reporting-4.4.jar
+7fdea46b8000-7fdea46ba000 r--s 00005000 08:02 26085755                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-publish-4.4.jar
+7fdea46ba000-7fdea46bc000 r--s 00009000 08:02 26085773                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/commons-cli-1.2.jar
+7fdea46bc000-7fdea46c2000 r--s 00038000 08:02 26085740                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-plugins-4.4.jar
+7fdea46c2000-7fdea46c4000 r--s 00009000 08:02 26085728                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-plugin-development-4.4.jar
+7fdea46c4000-7fdea46cb000 r--s 0002e000 08:02 26085735                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-platform-play-4.4.jar
+7fdea46cb000-7fdea46dc000 r--s 00069000 08:02 26085751                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-platform-native-4.4.jar
+7fdea46dc000-7fdea46e0000 r--s 0001b000 08:02 26085750                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-platform-jvm-4.4.jar
+7fdea46e0000-7fdea46e7000 r--s 00028000 08:02 26085756                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-platform-base-4.4.jar
+7fdea46e7000-7fdea4712000 r--s 00247000 08:02 26085774                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/biz.aQute.bndlib-3.4.0.jar
+7fdea4712000-7fdea4713000 r--s 00004000 08:02 26085723                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-osgi-4.4.jar
+7fdea4713000-7fdea4716000 r--s 0000c000 08:02 26085777                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/pmaven-groovy-0.8-20100325.jar
+7fdea4716000-7fdea4717000 r--s 00004000 08:02 26085776                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/pmaven-common-0.8-20100325.jar
+7fdea4717000-7fdea471d000 r--s 00025000 08:02 26085729                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-maven-4.4.jar
+7fdea471d000-7fdea4720000 r--s 0000b000 08:02 26085746                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-language-scala-4.4.jar
+7fdea4720000-7fdea4729000 r--s 00036000 08:02 26085727                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-language-native-4.4.jar
+7fdea4729000-7fdea472b000 r--s 00005000 08:02 26085749                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-language-jvm-4.4.jar
+7fdea472b000-7fdea4732000 r--s 00030000 08:02 26085748                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-language-java-4.4.jar
+7fdea4732000-7fdea4735000 r--s 0000a000 08:02 26085745                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-language-groovy-4.4.jar
+7fdea4735000-7fdea473c000 r--s 00035000 08:02 26085783                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/simple-4.1.21.jar
+7fdea473c000-7fdea4748000 r--s 00100000 08:02 26085781                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/rhino-1.7R3.jar
+7fdea4748000-7fdea474c000 r--s 00011000 08:02 26085736                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-javascript-4.4.jar
+7fdea474c000-7fdea474f000 r--s 00011000 08:02 26085738                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-jacoco-4.4.jar
+7fdea474f000-7fdea4753000 r--s 0000e000 08:02 26085737                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-ivy-4.4.jar
+7fdea4753000-7fdea4754000 r--s 00002000 08:02 26085730                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-ide-play-4.4.jar
+7fdea4754000-7fdea4755000 r--s 00011000 08:02 26085784                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/dd-plist-1.20.jar
+7fdea4755000-7fdea475b000 r--s 00027000 08:02 26085725                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-ide-native-4.4.jar
+7fdea475b000-7fdea4765000 r--s 00056000 08:02 26085731                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-ide-4.4.jar
+7fdea4765000-7fdea4767000 r--s 00007000 08:02 26085734                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-ear-4.4.jar
+7fdea4767000-7fdea4769000 r--s 00005000 08:02 26085766                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/jatl-0.2.2.jar
+7fdea4769000-7fdea476f000 r--s 00039000 08:02 26085752                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-diagnostics-4.4.jar
+7fdea476f000-7fdea4771000 r--s 0000b000 08:02 26085743                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-composite-builds-4.4.jar
+7fdea4771000-7fdea4776000 r--s 00026000 08:02 26085721                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-code-quality-4.4.jar
+7fdea4776000-7fdea477b000 r--s 00022000 08:02 26085739                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-build-init-4.4.jar
+7fdea477b000-7fdea4782000 r--s 0005d000 08:02 26085733                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-build-comparison-4.4.jar
+7fdea4782000-7fdea4783000 r--s 00002000 08:02 26085760                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-build-cache-http-4.4.jar
+7fdea4783000-7fdea4785000 r--s 00008000 08:02 26085722                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-antlr-4.4.jar
+7fdea4785000-7fdea4787000 r--s 00004000 08:02 26085744                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-announce-4.4.jar
+7fdea4787000-7fdea4789000 r--s 00009000 08:02 26085653                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/gradle-kotlin-dsl-tooling-builders-0.13.1.jar
+7fdea4789000-7fdea478c000 r--s 0000b000 08:02 26085757                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-plugin-use-4.4.jar
+7fdea478c000-7fdea478d000 r--s 00000000 08:02 26085662                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/gradle-runtime-api-info-4.4.jar
+7fdea478d000-7fdea4790000 r--s 0001c000 08:02 26085789                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/nekohtml-1.9.14.jar
+7fdea4790000-7fdea47a9000 r--s 00135000 08:02 26085790                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/xercesImpl-2.11.0.jar
+7fdea47a9000-7fdea47ac000 r--s 0000c000 08:02 26085762                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-resources-http-4.4.jar
+7fdea47ac000-7fdea47b3000 r--s 00049000 08:02 26085828                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/httpcore-4.4.4.jar
+7fdea47b3000-7fdea47b9000 r--s 00033000 08:02 26085779                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/commons-codec-1.6.jar
+7fdea47b9000-7fdea47bf000 r--s 0005b000 08:02 26085788                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/jcifs-1.3.17.jar
+7fdea47bf000-7fdea47cc000 r--s 000a4000 08:02 26085772                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/httpclient-4.4.1.jar
+7fdea47cc000-7fdea47ef000 r--s 00223000 08:02 26085829                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/org.eclipse.jgit-4.5.3.201708160445-r.jar
+7fdea47ef000-7fdea47f0000 r--s 00005000 08:02 26085765                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-version-control-4.4.jar
+7fdea47f0000-7fdea4843000 r--s 00373000 08:02 26085801                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/bcprov-jdk15on-1.58.jar
+7fdea4843000-7fdea4847000 r--s 0001d000 08:02 26085800                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/xbean-reflect-3.4.jar
+7fdea4847000-7fdea485d000 r-xp 00000000 08:02 21631446                   /lib/x86_64-linux-gnu/libgcc_s.so.1
+7fdea485d000-7fdea4a5c000 ---p 00016000 08:02 21631446                   /lib/x86_64-linux-gnu/libgcc_s.so.1
+7fdea4a5c000-7fdea4a5d000 rw-p 00015000 08:02 21631446                   /lib/x86_64-linux-gnu/libgcc_s.so.1
+7fdea4a5d000-7fdea4bcf000 r-xp 00000000 08:02 3016838                    /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.21
+7fdea4bcf000-7fdea4dcf000 ---p 00172000 08:02 3016838                    /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.21
+7fdea4dcf000-7fdea4dd9000 r--p 00172000 08:02 3016838                    /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.21
+7fdea4dd9000-7fdea4ddb000 rw-p 0017c000 08:02 3016838                    /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.21
+7fdea4ddb000-7fdea4ddf000 rw-p 00000000 00:00 0 
+7fdea4ddf000-7fdea4de4000 r-xp 00000000 08:02 23593471                   /home/riad/.gradle/native/25/linux-amd64/libnative-platform.so
+7fdea4de4000-7fdea4fe3000 ---p 00005000 08:02 23593471                   /home/riad/.gradle/native/25/linux-amd64/libnative-platform.so
+7fdea4fe3000-7fdea4fe4000 rw-p 00004000 08:02 23593471                   /home/riad/.gradle/native/25/linux-amd64/libnative-platform.so
+7fdea4fe4000-7fdea4ff5000 r-xp 00000000 08:02 23335697                   /home/riad/android-studio/jre/jre/lib/amd64/libnio.so
+7fdea4ff5000-7fdea51f4000 ---p 00011000 08:02 23335697                   /home/riad/android-studio/jre/jre/lib/amd64/libnio.so
+7fdea51f4000-7fdea51f5000 r--p 00010000 08:02 23335697                   /home/riad/android-studio/jre/jre/lib/amd64/libnio.so
+7fdea51f5000-7fdea51f6000 rw-p 00011000 08:02 23335697                   /home/riad/android-studio/jre/jre/lib/amd64/libnio.so
+7fdea51f6000-7fdea520c000 r-xp 00000000 08:02 23335676                   /home/riad/android-studio/jre/jre/lib/amd64/libnet.so
+7fdea520c000-7fdea540c000 ---p 00016000 08:02 23335676                   /home/riad/android-studio/jre/jre/lib/amd64/libnet.so
+7fdea540c000-7fdea540d000 r--p 00016000 08:02 23335676                   /home/riad/android-studio/jre/jre/lib/amd64/libnet.so
+7fdea540d000-7fdea540e000 rw-p 00017000 08:02 23335676                   /home/riad/android-studio/jre/jre/lib/amd64/libnet.so
+7fdea540e000-7fdea55f0000 r--s 01a42000 08:02 26085655                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/kotlin-compiler-embeddable-1.1.51.jar
+7fdea55f0000-7fdea6000000 r--p 00000000 08:02 3021629                    /usr/lib/locale/locale-archive
+7fdea6000000-7fdea9000000 rw-p 00000000 00:00 0 
+7fdea9000000-7fdea9410000 rwxp 00000000 00:00 0 
+7fdea9410000-7fdeb8000000 ---p 00000000 00:00 0 
+7fdeb8000000-7fdeb8db3000 rw-p 00000000 00:00 0 
+7fdeb8db3000-7fdebc000000 ---p 00000000 00:00 0 
+7fdebc000000-7fdebc001000 r--s 00000000 08:02 26085665                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/gradle-installation-beacon-4.4.jar
+7fdebc001000-7fdebc003000 r--s 0000a000 08:02 26085802                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/maven-settings-3.0.4.jar
+7fdebc003000-7fdebc006000 r--s 00008000 08:02 26085803                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/maven-settings-builder-3.0.4.jar
+7fdebc006000-7fdebc009000 r--s 00034000 08:02 26085804                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/plexus-utils-2.1.jar
+7fdebc009000-7fdebc00b000 r--s 0000d000 08:02 26085805                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/plexus-interpolation-1.14.jar
+7fdebc00b000-7fdebc00d000 r--s 00000000 08:02 26085778                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/plexus-component-annotations-1.5.5.jar
+7fdebc00d000-7fdebc014000 r--s 0002e000 08:02 26085806                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/plexus-container-default-1.5.5.jar
+7fdebc014000-7fdebc016000 r--s 0000a000 08:02 26085807                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/plexus-classworlds-2.4.jar
+7fdebc016000-7fdebc018000 r--s 00002000 08:02 26085808                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/plexus-cipher-1.7.jar
+7fdebc018000-7fdebc019000 r--s 00006000 08:02 26085809                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/plexus-sec-dispatcher-1.3.jar
+7fdebc019000-7fdebc01f000 r--s 0003f000 08:02 26085810                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/maven-compat-3.0.4.jar
+7fdebc01f000-7fdebc023000 r--s 00021000 08:02 26085811                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/maven-model-builder-3.0.4.jar
+7fdebc023000-7fdebc025000 r--s 00026000 08:02 26085812                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/maven-model-3.0.4.jar
+7fdebc025000-7fdebc027000 r--s 0000b000 08:02 26085813                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/maven-artifact-3.0.4.jar
+7fdebc027000-7fdebc029000 r--s 00006000 08:02 26085814                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/maven-repository-metadata-3.0.4.jar
+7fdebc029000-7fdebc02b000 r--s 0000b000 08:02 26085815                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/maven-plugin-api-3.0.4.jar
+7fdebc02b000-7fdebc02d000 r--s 0000c000 08:02 26085816                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/maven-aether-provider-3.0.4.jar
+7fdebc02d000-7fdebc02e000 r--s 00002000 08:02 26085817                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/wagon-file-2.4.jar
+7fdebc02e000-7fdebc02f000 r--s 00002000 08:02 26085818                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/wagon-http-2.4.jar
+7fdebc02f000-7fdebc031000 r--s 0000b000 08:02 26085819                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/wagon-provider-api-2.4.jar
+7fdebc031000-7fdebc032000 r--s 00007000 08:02 26085820                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/wagon-http-shared4-2.4.jar
+7fdebc032000-7fdebc035000 r--s 00013000 08:02 26085821                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/aether-api-1.13.1.jar
+7fdebc035000-7fdebc038000 r--s 0001d000 08:02 26085822                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/aether-impl-1.13.1.jar
+7fdebc038000-7fdebc039000 r--s 00003000 08:02 26085823                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/aether-spi-1.13.1.jar
+7fdebc039000-7fdebc03d000 r--s 0001c000 08:02 26085824                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/aether-util-1.13.1.jar
+7fdebc03d000-7fdebc03f000 r--s 00006000 08:02 26085825                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/aether-connector-wagon-1.13.1.jar
+7fdebc03f000-7fdebc04b000 r--s 0007d000 08:02 26085775                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/maven-core-3.0.4.jar
+7fdebc04b000-7fdebc050000 r--s 00034000 08:02 26085782                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gson-2.7.jar
+7fdebc050000-7fdebc055000 r--s 00040000 08:02 26085792                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/jsch-0.1.54.jar
+7fdebc055000-7fdebc064000 r--s 000d9000 08:02 26085791                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/ivy-2.2.0.jar
+7fdebc064000-7fdebc08a000 r--s 00133000 08:02 26085761                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-dependency-management-4.4.jar
+7fdebc08a000-7fdebc08d000 r--s 0000d000 08:02 26085764                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/plugins/gradle-workers-4.4.jar
+7fdebc08d000-7fdebc08e000 r--s 00006000 08:02 26085664                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/gradle-wrapper-4.4.jar
+7fdebc08e000-7fdebc09c000 r--s 00046000 08:02 26085663                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/gradle-tooling-api-4.4.jar
+7fdebc09c000-7fdebc09d000 r--s 00002000 08:02 26085660                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/kotlin-stdlib-jre8-1.1.51.jar
+7fdebc09d000-7fdebc09e000 r--s 00000000 08:02 26085659                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/kotlin-stdlib-jre7-1.1.51.jar
+7fdebc09e000-7fdebc0ad000 r--s 000c9000 08:02 26085658                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/kotlin-stdlib-1.1.51.jar
+7fdebc0ad000-7fdebc0af000 r--s 00002000 08:02 26085657                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/kotlin-sam-with-receiver-compiler-plugin-1.1.51.jar
+7fdebc0af000-7fdebc0e2000 r--s 0022b000 08:02 26085656                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/kotlin-reflect-1.1.51.jar
+7fdebc0e2000-7fdebc0e3000 r--s 00000000 08:02 26085654                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/gradle-kotlin-dsl-tooling-models-0.13.1.jar
+7fdebc0e3000-7fdebc0e5000 r--s 00003000 08:02 26085651                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/annotations-13.0.jar
+7fdebc0e5000-7fdebc0f0000 r--s 00082000 08:02 26085652                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/gradle-kotlin-dsl-0.13.1.jar
+7fdebc0f0000-7fdebc0f4000 r--s 00012000 08:02 26085669                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/gradle-build-cache-4.4.jar
+7fdebc0f4000-7fdebc0fa000 r--s 0002e000 08:02 26085673                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/gradle-persistent-cache-4.4.jar
+7fdebc0fa000-7fdebc0fe000 r--s 00014000 08:02 26085672                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/gradle-resources-4.4.jar
+7fdebc0fe000-7fdebc0ff000 r--s 00003000 08:02 26085680                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/gradle-build-option-4.4.jar
+7fdebc0ff000-7fdebc101000 r--s 00005000 08:02 26085681                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/gradle-cli-4.4.jar
+7fdebc101000-7fdebc103000 r--s 00003000 08:02 26085688                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/jcl-over-slf4j-1.7.10.jar
+7fdebc103000-7fdebc104000 r--s 00005000 08:02 26085687                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/log4j-over-slf4j-1.7.10.jar
+7fdebc104000-7fdebc106000 r--s 00000000 08:02 26085686                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/jul-to-slf4j-1.7.10.jar
+7fdebc106000-7fdebc10d000 r--s 0002f000 08:02 26085670                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/gradle-logging-4.4.jar
+7fdebc10d000-7fdebc11d000 r--s 00082000 08:02 26085676                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/gradle-model-core-4.4.jar
+7fdebc11d000-7fdebc11f000 r--s 00006000 08:02 26085677                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/gradle-base-services-groovy-4.4.jar
+7fdebc11f000-7fdebc121000 r--s 00007000 08:02 26085675                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/gradle-model-groovy-4.4.jar
+7fdebc121000-7fdebc122000 r--s 00002000 08:02 26085701                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/gradle-docs-4.4.jar
+7fdebc122000-7fdebc12b000 r--s 0002d000 08:02 26085700                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/xml-apis-1.4.01.jar
+7fdebc12b000-7fdebc135000 r--s 00078000 08:02 26085699                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/commons-compress-1.14.jar
+7fdebc135000-7fdebc142000 r--s 00083000 08:02 26085697                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/commons-collections-3.2.2.jar
+7fdebc142000-7fdebc143000 r--s 00000000 08:02 26085696                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/javax.inject-1.jar
+7fdebc143000-7fdebc1b3000 r--s 00646000 08:02 26085694                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/groovy-all-2.4.12.jar
+7fdebc1b3000-7fdebc1b6000 r--s 00023000 08:02 26085702                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/jansi-1.14.jar
+7fdebc1b6000-7fdebc1b7000 r--s 00004000 08:02 26085704                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/native-platform-freebsd-amd64-libcpp-0.14.jar
+7fdebc1b7000-7fdebc1b8000 r--s 00004000 08:02 26085705                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/native-platform-freebsd-amd64-libstdcpp-0.14.jar
+7fdebc1b8000-7fdebc1b9000 r--s 00004000 08:02 26085706                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/native-platform-freebsd-i386-libcpp-0.14.jar
+7fdebc1b9000-7fdebc1ba000 r--s 00003000 08:02 26085707                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/native-platform-freebsd-i386-libstdcpp-0.14.jar
+7fdebc1ba000-7fdebc1bb000 r--s 00002000 08:02 26085708                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/native-platform-linux-amd64-0.14.jar
+7fdebc1bb000-7fdebc1bc000 r--s 00002000 08:02 26085709                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/native-platform-linux-i386-0.14.jar
+7fdebc1bc000-7fdebc1be000 r--s 00002000 08:02 26085710                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/native-platform-osx-amd64-0.14.jar
+7fdebc1be000-7fdebc1bf000 r--s 00003000 08:02 26085711                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/native-platform-osx-i386-0.14.jar
+7fdebc1bf000-7fdebc1c1000 r--s 0000b000 08:02 26085712                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/native-platform-windows-amd64-0.14.jar
+7fdebc1c1000-7fdebc1c2000 r--s 0000b000 08:02 26085713                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/native-platform-windows-i386-0.14.jar
+7fdebc1c2000-7fdebc1c3000 r--s 00001000 08:02 26085714                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/native-platform-linux-amd64-ncurses5-0.14.jar
+7fdebc1c3000-7fdebc1c4000 r--s 00001000 08:02 26085715                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/native-platform-linux-amd64-ncurses6-0.14.jar
+7fdebc1c4000-7fdebc1c5000 r--s 00001000 08:02 26085716                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/native-platform-linux-i386-ncurses5-0.14.jar
+7fdebc1c5000-7fdebc1c6000 r--s 00001000 08:02 26085717                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/native-platform-linux-i386-ncurses6-0.14.jar
+7fdebc1c6000-7fdebc1ca000 r--s 00012000 08:02 26085698                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/native-platform-0.14.jar
+7fdebc1ca000-7fdebc1cd000 r--s 0000c000 08:02 26085674                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/gradle-native-4.4.jar
+7fdebc1cd000-7fdebc1cf000 r--s 0000f000 08:02 26085683                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/reflectasm-1.07-shaded.jar
+7fdebc1cf000-7fdebc1d1000 r--s 00000000 08:02 26085718                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/minlog-1.2.jar
+7fdebc1d1000-7fdebc1d3000 r--s 00007000 08:02 26085719                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/objenesis-1.2.jar
+7fdebc1d3000-7fdebc1d7000 r--s 00026000 08:02 26085682                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/kryo-2.20.jar
+7fdebc1d7000-7fdebc1dd000 r--s 0002b000 08:02 26085678                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/gradle-messaging-4.4.jar
+7fdebc1dd000-7fdebc1df000 r--s 00006000 08:02 26085671                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/gradle-process-services-4.4.jar
+7fdebc1df000-7fdebc1e1000 r--s 00000000 08:02 26085667                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/gradle-jvm-services-4.4.jar
+7fdebc1e1000-7fdebc1e2000 r--s 00000000 08:02 26085693                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/jcip-annotations-1.0.jar
+7fdebc1e2000-7fdebc1e7000 r--s 00041000 08:02 26085692                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/commons-lang-2.6.jar
+7fdebc1e7000-7fdebc1ea000 r--s 00006000 08:02 26085691                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/jsr305-1.3.9.jar
+7fdebc1ea000-7fdebc212000 r--s 001cf000 08:02 26085690                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/guava-jdk5-17.0.jar
+7fdebc212000-7fdebc216000 r--s 00027000 08:02 26085685                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/commons-io-2.2.jar
+7fdebc216000-7fdebc235000 r--s 001d5000 08:02 26085695                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/ant-1.9.9.jar
+7fdebc235000-7fdebc271000 r--s 00204000 08:02 26085666                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/gradle-core-4.4.jar
+7fdebc271000-7fdebc272000 ---p 00000000 00:00 0 
+7fdebc272000-7fdebc372000 rw-p 00000000 00:00 0 
+7fdebc372000-7fdebc375000 ---p 00000000 00:00 0 
+7fdebc375000-7fdebc473000 rw-p 00000000 00:00 0 
+7fdebc473000-7fdebc476000 ---p 00000000 00:00 0 
+7fdebc476000-7fdebc574000 rw-p 00000000 00:00 0 
+7fdebc574000-7fdebc577000 ---p 00000000 00:00 0 
+7fdebc577000-7fdebc675000 rw-p 00000000 00:00 0 
+7fdebc675000-7fdebc678000 ---p 00000000 00:00 0 
+7fdebc678000-7fdebc776000 rw-p 00000000 00:00 0 
+7fdebc776000-7fdebc779000 ---p 00000000 00:00 0 
+7fdebc779000-7fdebc877000 rw-p 00000000 00:00 0 
+7fdebc877000-7fdebc87a000 ---p 00000000 00:00 0 
+7fdebc87a000-7fdebc978000 rw-p 00000000 00:00 0 
+7fdebc978000-7fdebc979000 ---p 00000000 00:00 0 
+7fdebc979000-7fdebd412000 rw-p 00000000 00:00 0 
+7fdebd412000-7fdebd5e2000 r--s 03c46000 08:02 23335713                   /home/riad/android-studio/jre/jre/lib/rt.jar
+7fdebd5e2000-7fdebe158000 rw-p 00000000 00:00 0 
+7fdebe158000-7fdebe159000 ---p 00000000 00:00 0 
+7fdebe159000-7fdebe259000 rw-p 00000000 00:00 0 
+7fdebe259000-7fdebe25a000 ---p 00000000 00:00 0 
+7fdebe25a000-7fdebe384000 rw-p 00000000 00:00 0 
+7fdebe384000-7fdebe55a000 ---p 00000000 00:00 0 
+7fdebe55a000-7fdebe584000 rw-p 00000000 00:00 0 
+7fdebe584000-7fdebe75a000 ---p 00000000 00:00 0 
+7fdebe75a000-7fdebe77e000 rw-p 00000000 00:00 0 
+7fdebe77e000-7fdebe85a000 ---p 00000000 00:00 0 
+7fdebe85a000-7fdebe86c000 rw-p 00000000 00:00 0 
+7fdebe86c000-7fdebec1b000 ---p 00000000 00:00 0 
+7fdebec1b000-7fdebec35000 r-xp 00000000 08:02 23335672                   /home/riad/android-studio/jre/jre/lib/amd64/libzip.so
+7fdebec35000-7fdebee35000 ---p 0001a000 08:02 23335672                   /home/riad/android-studio/jre/jre/lib/amd64/libzip.so
+7fdebee35000-7fdebee36000 r--p 0001a000 08:02 23335672                   /home/riad/android-studio/jre/jre/lib/amd64/libzip.so
+7fdebee36000-7fdebee37000 rw-p 0001b000 08:02 23335672                   /home/riad/android-studio/jre/jre/lib/amd64/libzip.so
+7fdebee37000-7fdebee42000 r-xp 00000000 08:02 21631507                   /lib/x86_64-linux-gnu/libnss_files-2.23.so
+7fdebee42000-7fdebf041000 ---p 0000b000 08:02 21631507                   /lib/x86_64-linux-gnu/libnss_files-2.23.so
+7fdebf041000-7fdebf042000 r--p 0000a000 08:02 21631507                   /lib/x86_64-linux-gnu/libnss_files-2.23.so
+7fdebf042000-7fdebf043000 rw-p 0000b000 08:02 21631507                   /lib/x86_64-linux-gnu/libnss_files-2.23.so
+7fdebf043000-7fdebf049000 rw-p 00000000 00:00 0 
+7fdebf049000-7fdebf054000 r-xp 00000000 08:02 21631517                   /lib/x86_64-linux-gnu/libnss_nis-2.23.so
+7fdebf054000-7fdebf253000 ---p 0000b000 08:02 21631517                   /lib/x86_64-linux-gnu/libnss_nis-2.23.so
+7fdebf253000-7fdebf254000 r--p 0000a000 08:02 21631517                   /lib/x86_64-linux-gnu/libnss_nis-2.23.so
+7fdebf254000-7fdebf255000 rw-p 0000b000 08:02 21631517                   /lib/x86_64-linux-gnu/libnss_nis-2.23.so
+7fdebf255000-7fdebf26b000 r-xp 00000000 08:02 21631501                   /lib/x86_64-linux-gnu/libnsl-2.23.so
+7fdebf26b000-7fdebf46a000 ---p 00016000 08:02 21631501                   /lib/x86_64-linux-gnu/libnsl-2.23.so
+7fdebf46a000-7fdebf46b000 r--p 00015000 08:02 21631501                   /lib/x86_64-linux-gnu/libnsl-2.23.so
+7fdebf46b000-7fdebf46c000 rw-p 00016000 08:02 21631501                   /lib/x86_64-linux-gnu/libnsl-2.23.so
+7fdebf46c000-7fdebf46e000 rw-p 00000000 00:00 0 
+7fdebf46e000-7fdebf476000 r-xp 00000000 08:02 21631503                   /lib/x86_64-linux-gnu/libnss_compat-2.23.so
+7fdebf476000-7fdebf675000 ---p 00008000 08:02 21631503                   /lib/x86_64-linux-gnu/libnss_compat-2.23.so
+7fdebf675000-7fdebf676000 r--p 00007000 08:02 21631503                   /lib/x86_64-linux-gnu/libnss_compat-2.23.so
+7fdebf676000-7fdebf677000 rw-p 00008000 08:02 21631503                   /lib/x86_64-linux-gnu/libnss_compat-2.23.so
+7fdebf677000-7fdebf6a4000 r-xp 00000000 08:02 23335680                   /home/riad/android-studio/jre/jre/lib/amd64/libjava.so
+7fdebf6a4000-7fdebf8a3000 ---p 0002d000 08:02 23335680                   /home/riad/android-studio/jre/jre/lib/amd64/libjava.so
+7fdebf8a3000-7fdebf8a4000 r--p 0002c000 08:02 23335680                   /home/riad/android-studio/jre/jre/lib/amd64/libjava.so
+7fdebf8a4000-7fdebf8a6000 rw-p 0002d000 08:02 23335680                   /home/riad/android-studio/jre/jre/lib/amd64/libjava.so
+7fdebf8a6000-7fdebf8b6000 r-xp 00000000 08:02 23335668                   /home/riad/android-studio/jre/jre/lib/amd64/libverify.so
+7fdebf8b6000-7fdebfab5000 ---p 00010000 08:02 23335668                   /home/riad/android-studio/jre/jre/lib/amd64/libverify.so
+7fdebfab5000-7fdebfab7000 r--p 0000f000 08:02 23335668                   /home/riad/android-studio/jre/jre/lib/amd64/libverify.so
+7fdebfab7000-7fdebfab8000 rw-p 00011000 08:02 23335668                   /home/riad/android-studio/jre/jre/lib/amd64/libverify.so
+7fdebfab8000-7fdebfabf000 r-xp 00000000 08:02 21631562                   /lib/x86_64-linux-gnu/librt-2.23.so
+7fdebfabf000-7fdebfcbe000 ---p 00007000 08:02 21631562                   /lib/x86_64-linux-gnu/librt-2.23.so
+7fdebfcbe000-7fdebfcbf000 r--p 00006000 08:02 21631562                   /lib/x86_64-linux-gnu/librt-2.23.so
+7fdebfcbf000-7fdebfcc0000 rw-p 00007000 08:02 21631562                   /lib/x86_64-linux-gnu/librt-2.23.so
+7fdebfcc0000-7fdebfdc8000 r-xp 00000000 08:02 21631478                   /lib/x86_64-linux-gnu/libm-2.23.so
+7fdebfdc8000-7fdebffc7000 ---p 00108000 08:02 21631478                   /lib/x86_64-linux-gnu/libm-2.23.so
+7fdebffc7000-7fdebffc8000 r--p 00107000 08:02 21631478                   /lib/x86_64-linux-gnu/libm-2.23.so
+7fdebffc8000-7fdebffc9000 rw-p 00108000 08:02 21631478                   /lib/x86_64-linux-gnu/libm-2.23.so
+7fdebffc9000-7fdec0bc5000 r-xp 00000000 08:02 23335690                   /home/riad/android-studio/jre/jre/lib/amd64/server/libjvm.so
+7fdec0bc5000-7fdec0dc5000 ---p 00bfc000 08:02 23335690                   /home/riad/android-studio/jre/jre/lib/amd64/server/libjvm.so
+7fdec0dc5000-7fdec0e65000 r--p 00bfc000 08:02 23335690                   /home/riad/android-studio/jre/jre/lib/amd64/server/libjvm.so
+7fdec0e65000-7fdec0e8e000 rw-p 00c9c000 08:02 23335690                   /home/riad/android-studio/jre/jre/lib/amd64/server/libjvm.so
+7fdec0e8e000-7fdec0ed2000 rw-p 00000000 00:00 0 
+7fdec0ed2000-7fdec0eea000 r-xp 00000000 08:02 21631554                   /lib/x86_64-linux-gnu/libpthread-2.23.so
+7fdec0eea000-7fdec10e9000 ---p 00018000 08:02 21631554                   /lib/x86_64-linux-gnu/libpthread-2.23.so
+7fdec10e9000-7fdec10ea000 r--p 00017000 08:02 21631554                   /lib/x86_64-linux-gnu/libpthread-2.23.so
+7fdec10ea000-7fdec10eb000 rw-p 00018000 08:02 21631554                   /lib/x86_64-linux-gnu/libpthread-2.23.so
+7fdec10eb000-7fdec10ef000 rw-p 00000000 00:00 0 
+7fdec10ef000-7fdec10f2000 r-xp 00000000 08:02 21631432                   /lib/x86_64-linux-gnu/libdl-2.23.so
+7fdec10f2000-7fdec12f1000 ---p 00003000 08:02 21631432                   /lib/x86_64-linux-gnu/libdl-2.23.so
+7fdec12f1000-7fdec12f2000 r--p 00002000 08:02 21631432                   /lib/x86_64-linux-gnu/libdl-2.23.so
+7fdec12f2000-7fdec12f3000 rw-p 00003000 08:02 21631432                   /lib/x86_64-linux-gnu/libdl-2.23.so
+7fdec12f3000-7fdec14b3000 r-xp 00000000 08:02 21631408                   /lib/x86_64-linux-gnu/libc-2.23.so
+7fdec14b3000-7fdec16b3000 ---p 001c0000 08:02 21631408                   /lib/x86_64-linux-gnu/libc-2.23.so
+7fdec16b3000-7fdec16b7000 r--p 001c0000 08:02 21631408                   /lib/x86_64-linux-gnu/libc-2.23.so
+7fdec16b7000-7fdec16b9000 rw-p 001c4000 08:02 21631408                   /lib/x86_64-linux-gnu/libc-2.23.so
+7fdec16b9000-7fdec16bd000 rw-p 00000000 00:00 0 
+7fdec16bd000-7fdec16d3000 r-xp 00000000 08:02 23205093                   /home/riad/android-studio/jre/lib/amd64/jli/libjli.so
+7fdec16d3000-7fdec18d2000 ---p 00016000 08:02 23205093                   /home/riad/android-studio/jre/lib/amd64/jli/libjli.so
+7fdec18d2000-7fdec18d3000 r--p 00015000 08:02 23205093                   /home/riad/android-studio/jre/lib/amd64/jli/libjli.so
+7fdec18d3000-7fdec18d4000 rw-p 00016000 08:02 23205093                   /home/riad/android-studio/jre/lib/amd64/jli/libjli.so
+7fdec18d4000-7fdec18fa000 r-xp 00000000 08:02 21631380                   /lib/x86_64-linux-gnu/ld-2.23.so
+7fdec18fa000-7fdec1906000 r--s 00032000 08:02 26085668                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/gradle-core-api-4.4.jar
+7fdec1906000-7fdec1911000 r--s 0005b000 08:02 26085679                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/gradle-base-services-4.4.jar
+7fdec1911000-7fdec19d3000 rw-p 00000000 00:00 0 
+7fdec19d3000-7fdec19d6000 ---p 00000000 00:00 0 
+7fdec19d6000-7fdec1ad8000 rw-p 00000000 00:00 0 
+7fdec1ad8000-7fdec1ad9000 r--s 00007000 08:02 26085689                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/slf4j-api-1.7.10.jar
+7fdec1ad9000-7fdec1ae1000 r--s 000bd000 08:02 26085684                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/asm-debug-all-6.0_ALPHA.jar
+7fdec1ae1000-7fdec1ae2000 r--s 00004000 08:02 26085703                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/ant-launcher-1.9.9.jar
+7fdec1ae2000-7fdec1aee000 r--s 0005f000 08:02 26085661                   /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/gradle-launcher-4.4.jar
+7fdec1aee000-7fdec1af6000 rw-s 00000000 08:02 13379735                   /tmp/hsperfdata_riad/21839
+7fdec1af6000-7fdec1af7000 rw-p 00000000 00:00 0 
+7fdec1af7000-7fdec1af8000 r--p 00000000 00:00 0 
+7fdec1af8000-7fdec1af9000 rw-p 00000000 00:00 0 
+7fdec1af9000-7fdec1afa000 r--p 00025000 08:02 21631380                   /lib/x86_64-linux-gnu/ld-2.23.so
+7fdec1afa000-7fdec1afb000 rw-p 00026000 08:02 21631380                   /lib/x86_64-linux-gnu/ld-2.23.so
+7fdec1afb000-7fdec1afc000 rw-p 00000000 00:00 0 
+7ffd65a8e000-7ffd65aaf000 rw-p 00000000 00:00 0                          [stack]
+7ffd65b01000-7ffd65b04000 r--p 00000000 00:00 0                          [vvar]
+7ffd65b04000-7ffd65b06000 r-xp 00000000 00:00 0                          [vdso]
+ffffffffff600000-ffffffffff601000 r-xp 00000000 00:00 0                  [vsyscall]
+
+VM Arguments:
+jvm_args: -Xmx1536m -Dfile.encoding=UTF-8 -Duser.country=US -Duser.language=en -Duser.variant 
+java_command: org.gradle.launcher.daemon.bootstrap.GradleDaemon 4.4
+java_class_path (initial): /home/riad/.gradle/wrapper/dists/gradle-4.4-all/9br9xq1tocpiv8o6njlyu5op1/gradle-4.4/lib/gradle-launcher-4.4.jar
+Launcher Type: SUN_STANDARD
+
+Environment Variables:
+PATH=/home/riad/bin:/home/riad/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+SHELL=/bin/bash
+DISPLAY=:0
+
+Signal Handlers:
+SIGSEGV: [libjvm.so+0x9edb30], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGBUS: [libjvm.so+0x9edb30], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGFPE: [libjvm.so+0x84e800], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGPIPE: [libjvm.so+0x84e800], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGXFSZ: [libjvm.so+0x84e800], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGILL: [libjvm.so+0x84e800], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGUSR1: SIG_DFL, sa_mask[0]=00000000000000000000000000000000, sa_flags=none
+SIGUSR2: [libjvm.so+0x84e6d0], sa_mask[0]=00100000000000000000000000000000, sa_flags=SA_RESTART|SA_SIGINFO
+SIGHUP: SIG_IGN, sa_mask[0]=00000000000000000000000000000000, sa_flags=none
+SIGINT: [libjvm.so+0x84e8c0], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGTERM: [libjvm.so+0x84e8c0], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGQUIT: [libjvm.so+0x84e8c0], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+
+
+---------------  S Y S T E M  ---------------
+
+OS:DISTRIB_ID=Ubuntu
+DISTRIB_RELEASE=16.04
+DISTRIB_CODENAME=xenial
+DISTRIB_DESCRIPTION="Ubuntu 16.04.5 LTS"
+
+uname:Linux 4.15.0-33-generic #36~16.04.1-Ubuntu SMP Wed Aug 15 17:21:05 UTC 2018 x86_64
+libc:glibc 2.23 NPTL 2.23 
+rlimit: STACK 8192k, CORE 0k, NPROC 30504, NOFILE 1048576, AS infinity
+load average:3.64 2.36 1.53
+
+/proc/meminfo:
+MemTotal:        8066812 kB
+MemFree:         1866556 kB
+MemAvailable:    3079704 kB
+Buffers:          179236 kB
+Cached:          1675224 kB
+SwapCached:          108 kB
+Active:          4762956 kB
+Inactive:        1117436 kB
+Active(anon):    3813568 kB
+Inactive(anon):   695784 kB
+Active(file):     949388 kB
+Inactive(file):   421652 kB
+Unevictable:         368 kB
+Mlocked:             368 kB
+SwapTotal:       8286204 kB
+SwapFree:        8280816 kB
+Dirty:             45588 kB
+Writeback:             0 kB
+AnonPages:       4026268 kB
+Mapped:           526368 kB
+Shmem:            483384 kB
+Slab:             176724 kB
+SReclaimable:     122796 kB
+SUnreclaim:        53928 kB
+KernelStack:       14560 kB
+PageTables:        68712 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:    12319608 kB
+Committed_AS:   14557748 kB
+VmallocTotal:   34359738367 kB
+VmallocUsed:           0 kB
+VmallocChunk:          0 kB
+HardwareCorrupted:     0 kB
+AnonHugePages:     20480 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+CmaTotal:              0 kB
+CmaFree:               0 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+DirectMap4k:      221788 kB
+DirectMap2M:     8065024 kB
+DirectMap1G:     1048576 kB
+
+
+CPU:total 2 (initial active 2) (2 cores per cpu, 1 threads per core) family 6 model 60 stepping 3, cmov, cx8, fxsr, mmx, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, clmul, erms, lzcnt, tsc, tscinvbit
+
+/proc/cpuinfo:
+processor	: 0
+vendor_id	: GenuineIntel
+cpu family	: 6
+model		: 60
+model name	: Intel(R) Pentium(R) CPU G3240 @ 3.10GHz
+stepping	: 3
+microcode	: 0x25
+cpu MHz		: 2988.966
+cache size	: 3072 KB
+physical id	: 0
+siblings	: 2
+core id		: 0
+cpu cores	: 2
+apicid		: 0
+initial apicid	: 0
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 13
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg cx16 xtpr pdcm pcid sse4_1 sse4_2 movbe popcnt tsc_deadline_timer xsave rdrand lahf_lm abm cpuid_fault invpcid_single pti ssbd ibrs ibpb stibp tpr_shadow vnmi flexpriority ept vpid fsgsbase tsc_adjust erms invpcid xsaveopt dtherm arat pln pts flush_l1d
+bugs		: cpu_meltdown spectre_v1 spectre_v2 spec_store_bypass l1tf
+bogomips	: 6185.69
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 39 bits physical, 48 bits virtual
+power management:
+
+processor	: 1
+vendor_id	: GenuineIntel
+cpu family	: 6
+model		: 60
+model name	: Intel(R) Pentium(R) CPU G3240 @ 3.10GHz
+stepping	: 3
+microcode	: 0x25
+cpu MHz		: 2950.763
+cache size	: 3072 KB
+physical id	: 0
+siblings	: 2
+core id		: 1
+cpu cores	: 2
+apicid		: 2
+initial apicid	: 2
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 13
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg cx16 xtpr pdcm pcid sse4_1 sse4_2 movbe popcnt tsc_deadline_timer xsave rdrand lahf_lm abm cpuid_fault invpcid_single pti ssbd ibrs ibpb stibp tpr_shadow vnmi flexpriority ept vpid fsgsbase tsc_adjust erms invpcid xsaveopt dtherm arat pln pts flush_l1d
+bugs		: cpu_meltdown spectre_v1 spectre_v2 spec_store_bypass l1tf
+bogomips	: 6185.69
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 39 bits physical, 48 bits virtual
+power management:
+
+
+
+Memory: 4k page, physical 8066812k(1866432k free), swap 8286204k(8280816k free)
+
+vm_info: OpenJDK 64-Bit Server VM (25.152-b01) for linux-amd64 JRE (1.8.0_152-release-1024-b01), built by "builder" with gcc 4.8.4
+
+time: Wed Sep 12 01:54:51 2018
+elapsed time: 2 seconds (0d 0h 0m 2s)
+

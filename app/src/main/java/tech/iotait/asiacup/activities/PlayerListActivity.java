@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.support.design.widget.CollapsingToolbarLayout;
 import android.support.v4.app.FragmentManager;
 import android.support.v4.app.FragmentTransaction;
+import android.support.v4.widget.NestedScrollView;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.support.v7.widget.GridLayoutManager;
@@ -15,9 +16,14 @@ import android.support.v7.widget.Toolbar;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import com.google.android.gms.ads.AdListener;
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.AdView;
 import com.jakewharton.picasso.OkHttp3Downloader;
 import com.squareup.picasso.Picasso;
 
@@ -46,6 +52,8 @@ public class PlayerListActivity extends BaseActivity implements ResponseCallback
     private Context context;
     private ConnectionDetector con;
     private RecyclerView playerLists;
+
+    private AdView adView;
 
     private HttpsHelper httpsHelper;
     protected AlertDialog loadingDialog;
@@ -122,6 +130,35 @@ public class PlayerListActivity extends BaseActivity implements ResponseCallback
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setToolBar(toolbar);
         collapsingToolbar.setExpandedTitleColor(getResources().getColor(android.R.color.transparent));
+
+        //Adview banner
+        adView = findViewById(R.id.adView);
+        AdRequest adRequest = new AdRequest.Builder()
+                .addTestDevice(AdRequest.DEVICE_ID_EMULATOR)
+                .addTestDevice("9739E8EAFF4E19B64944B72F568F8E47")
+                .build();
+        adView.loadAd(adRequest);
+        adView.setAdListener(new AdListener() {
+            @Override
+            public void onAdLoaded() {
+            }
+
+            @Override
+            public void onAdFailedToLoad(int errorCode) {
+            }
+
+            @Override
+            public void onAdOpened() {
+            }
+
+            @Override
+            public void onAdLeftApplication() {
+            }
+
+            @Override
+            public void onAdClosed() {
+            }
+        });
 
     }
 

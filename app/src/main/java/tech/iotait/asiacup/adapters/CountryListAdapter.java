@@ -7,11 +7,18 @@ import android.os.Parcelable;
 import android.support.annotation.NonNull;
 import android.support.v7.widget.RecyclerView;
 import android.view.LayoutInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.RatingBar;
 import android.widget.TextView;
 
+import com.google.android.gms.ads.formats.MediaView;
+import com.google.android.gms.ads.formats.NativeAd;
+import com.google.android.gms.ads.formats.UnifiedNativeAd;
+import com.google.android.gms.ads.formats.UnifiedNativeAdView;
 import com.jakewharton.picasso.OkHttp3Downloader;
 import com.squareup.picasso.OkHttpDownloader;
 import com.squareup.picasso.Picasso;
@@ -27,40 +34,70 @@ import tech.iotait.asiacup.fragments.PlayerListFragment;
 import tech.iotait.asiacup.models.countryList.Countries;
 import tech.iotait.asiacup.models.countryList.Country;
 import tech.iotait.asiacup.models.countryList.Player;
+import tech.iotait.asiacup.widgets.populateNativeAdView;
 
-public class CountryListAdapter extends RecyclerView.Adapter<CountryListAdapter.ViewHolder> {
+public class CountryListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private Context context;
-    private List<Country> countries;
+    private List<Object> recyclerItems;
 
-    public CountryListAdapter(Context context, List<Country> countries) {
+    // A menu item view type.
+    private static final int ITEM_VIEW_TYPE = 0;
+
+    // The unified native ad view type.
+    private static final int UNIFIED_NATIVE_AD_VIEW_TYPE = 1;
+
+    public CountryListAdapter(Context context, List<Object> recyclerItems) {
         this.context = context;
-        this.countries = countries;
+        this.recyclerItems = recyclerItems;
     }
 
     @Override
-    public CountryListAdapter.ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
+    public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup viewGroup, int viewType) {
         LayoutInflater layoutInflater = LayoutInflater.from(context);
-        View view = layoutInflater.inflate(R.layout.country_list_item, viewGroup, false);
-        return new ViewHolder(view);
+
+        switch (viewType) {
+            case UNIFIED_NATIVE_AD_VIEW_TYPE:
+                View view1 = layoutInflater.inflate(R.layout.native_express_ad_container, viewGroup, false);
+                return new UnifiedNativeAdViewHolder(view1);
+            case ITEM_VIEW_TYPE:
+                // Fall through.
+            default:
+                View view2 = layoutInflater.inflate(R.layout.country_list_item, viewGroup, false);
+                return new ViewHolder(view2);
+        }
     }
 
     @Override
-    public void onBindViewHolder(CountryListAdapter.ViewHolder holder, int i) {
-        holder.country_name.setText(countries.get(i).getName());
+    public void onBindViewHolder(RecyclerView.ViewHolder holder, int position) {
+        int viewType = getItemViewType(position);
+        switch (viewType) {
+            case UNIFIED_NATIVE_AD_VIEW_TYPE:
+                UnifiedNativeAd nativeAd = (UnifiedNativeAd) recyclerItems.get(position);
+                new populateNativeAdView(nativeAd, ((UnifiedNativeAdViewHolder) holder).getAdView());
+                break;
+            case ITEM_VIEW_TYPE:
+                // fall through
+            default:
+                ViewHolder viewHolder = ((ViewHolder) holder);
+                Country country = ((Country) recyclerItems.get(position));
 
-        Picasso.Builder builder = new Picasso.Builder(context);
-        builder.downloader(new OkHttp3Downloader(context));
-        builder.build().load(countries.get(i).getUrl())
-                .placeholder(R.drawable.ic_flag)
-                .error(R.drawable.ic_flag)
-                .into(holder.country_photo);
+                // Get the menu item image resource ID.
+                viewHolder.country_name.setText(country.getName());
 
-        holder.position = countries.get(i).getId();
+                Picasso.Builder builder = new Picasso.Builder(context);
+                builder.downloader(new OkHttp3Downloader(context));
+                builder.build().load(country.getUrl())
+                        .placeholder(R.drawable.ic_flag)
+                        .error(R.drawable.ic_flag)
+                        .into(viewHolder.country_photo);
+
+                viewHolder.position = country.getId();
+        }
     }
 
     @Override
     public int getItemCount() {
-        return countries.size();
+        return recyclerItems.size();
     }
 
     public class ViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
@@ -78,12 +115,25 @@ public class CountryListAdapter extends RecyclerView.Adapter<CountryListAdapter.
 
         @Override
         public void onClick(View v) {
+            Country country = (Country) recyclerItems.get(this.getAdapterPosition());
+
             Intent intent = new Intent(context, PlayerListActivity.class);
-            intent.putExtra("position", countries.get(getAdapterPosition()).getId());
-            intent.putExtra("country", countries.get(getAdapterPosition()).getName());
-            intent.putExtra("flag", countries.get(getAdapterPosition()).getUrl());
+            intent.putExtra("position", country.getId());
+            intent.putExtra("country", country.getName());
+            intent.putExtra("flag", country.getUrl());
 //            intent.putExtra("players", (Serializable) countries.get(getAdapterPosition()).getPlayers());
             context.startActivity(intent);
         }
+    }
+
+    @Override
+    public int getItemViewType(int position) {
+        Object recyclerViewItem = recyclerItems.get(position);
+
+        if (recyclerViewItem instanceof UnifiedNativeAd) {
+            return UNIFIED_NATIVE_AD_VIEW_TYPE;
+        }
+
+        return ITEM_VIEW_TYPE;
     }
 }

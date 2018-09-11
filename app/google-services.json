@@ -1,0 +1,73 @@
+{
+  "project_info": {
+    "project_number": "1089185349007",
+    "firebase_url": "https://fir-1c421.firebaseio.com",
+    "project_id": "fir-1c421",
+    "storage_bucket": "fir-1c421.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1089185349007:android:09fd1f5636b56a68",
+        "android_client_info": {
+          "package_name": "com.datatrixsoft.firebase"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1089185349007-6aq8dn1i1g8rco661or0sjtl9q2c2qdb.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDJGQBT1BPB8zjYKgOBbBKp9DdVF3v-gi8"
+        }
+      ],
+      "services": {
+        "analytics_service": {
+          "status": 1
+        },
+        "appinvite_service": {
+          "status": 1,
+          "other_platform_oauth_client": []
+        },
+        "ads_service": {
+          "status": 2
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1089185349007:android:c3fb5c1164d5ada7",
+        "android_client_info": {
+          "package_name": "tech.iotait.asiacup"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1089185349007-6aq8dn1i1g8rco661or0sjtl9q2c2qdb.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDJGQBT1BPB8zjYKgOBbBKp9DdVF3v-gi8"
+        }
+      ],
+      "services": {
+        "analytics_service": {
+          "status": 1
+        },
+        "appinvite_service": {
+          "status": 1,
+          "other_platform_oauth_client": []
+        },
+        "ads_service": {
+          "status": 2
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

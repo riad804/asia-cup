@@ -128,11 +128,6 @@
     <string name="empty_stat">---</string>
 
 
-    <!-- admob strings -->
-    <string name="ad_id_full">ca-app-pub-3308762105790676~6411255445</string>
-    <string name="ad_id_banner">ca-app-pub-3308762105790676/9531817778</string>
-
-
     <string name="previous">Previous</string>
     <string name="next">Next</string>
     <string name="stop">Stop</string>
@@ -175,4 +170,14 @@
     <string name="send_to">Share</string>
 
     <string name="copy_right" translatable="false">Copyrights © %1$d</string>
+
+
+
+    <!-- admob strings -->
+    <string name="app_id">ca-app-pub-3829048586619443~1464554634</string>
+    <string name="ad_id_full">ca-app-pub-3829048586619443/1045752235</string>
+    <string name="ad_id_banner">ca-app-pub-3829048586619443/9445495744</string>
+    <!--<string name="ad_id_native">ca-app-pub-3940256099942544/2247696110</string>-->
+    <string name="ad_id_rewarded">ca-app-pub-3829048586619443/2111421898</string>
+
 </resources>

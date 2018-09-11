@@ -13,6 +13,7 @@ public class BaseApp extends Application {
     public void onCreate() {
         instance = this;
         super.onCreate();
+        MobileAds.initialize(this, getContext().getString(R.string.app_id));
     }
 
     public static BaseApp getInstance() {
@@ -21,6 +22,11 @@ public class BaseApp extends Application {
 
     public static Context getContext(){
         return instance;
+    }
+
+    public void AppSdkInit (Context context){
+        // Initialize the Mobile Ads SDK.
+        MobileAds.initialize(context, context.getResources().getString(R.string.app_id));
     }
 
     public void fullScreenAd(Context context){
